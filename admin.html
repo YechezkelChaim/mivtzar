@@ -757,7 +757,7 @@ const REDEEM = [["שעה", 1], ["4 שעות", 4], ["יום", 24], ["שבוע", 1
 async function giveGrant(deviceId, type, mins, redeemHours, requestId) {
   const rid = (requestId || ("g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))).replace(/[^A-Za-z0-9_]/g, "");
   const g = { type, durationMs: mins * 60000, redeemBy: Date.now() + redeemHours * 3600000, createdAt: Date.now(),
-    label: type === "open_all" ? "פתיחת כל המכשיר" : "פתיחת חנות האפליקציות" };
+    label: type === "open_all" ? "פתיחת כל המכשיר" : type === "remove" ? "הסרת מבצר" : "פתיחת חנות האפליקציות" };
   await updateDoc(doc(db, "devices", deviceId), { ["grants." + rid]: g });
   return rid;
 }
@@ -825,9 +825,9 @@ function watchRequests() {
           ok.textContent = "אישור הסרה ל-" + m + " דקות";
           ok.className = "danger";
           ok.onclick = async () => {
-            if (!confirm("לאשר הסרה של מבצר במכשיר \"" + (devNames[r.deviceId] || "המכשיר") + "\" ל-" + m + " דקות?")) return;
+            if (!confirm("לאשר הסרה של מבצר במכשיר \"" + (devNames[r.deviceId] || "המכשיר") + "\" ל-" + m + " דקות? הזמן יתחיל רק כשהלקוח ילחץ \"הפעל עכשיו\".")) return;
             try {
-              await updateDoc(doc(db, "devices", r.deviceId), { removeUntil: Date.now() + m * 60000 });
+              await giveGrant(r.deviceId, "remove", m, 24, r.id);
               await updateDoc(doc(db, "requests", r.id), { status: "approved", durationMs: m * 60000, answeredAt: Date.now() });
             } catch (e) { alert("לא הצליח: " + e.message); }
           };
@@ -873,6 +873,11 @@ function watchRequests() {
         el.querySelectorAll("button[data-ms]").forEach(b => b.remove());
         el.querySelector(".w").textContent = (r.reason ? "סיבה: " + r.reason + " · " : "") + "⛔ חסום תמיד במבצר – אי אפשר לאשר. אפשר רק לדחות.";
       }
+      if (["app", "site", "play"].includes(r.type) && !never) {
+        const w = el.querySelector(".w");
+        w.textContent = (w.textContent ? w.textContent + " · " : "") + "אישור לשעה או ליום: הזמן מתחיל כשהלקוח לוחץ \"הפעל עכשיו\". \"לתמיד\" נכנס לתוקף מיד.";
+      }
+      if (r.type === "remove") el.querySelector(".w").textContent = "הזמן יתחיל רק כשהלקוח ילחץ \"הפעל עכשיו והסר\" בטלפון שלו.";
       el.querySelectorAll("button[data-ms],button[data-no]").forEach(b => b.onclick = async () => {
         el.querySelectorAll("button").forEach(x => x.disabled = true);
         try {
@@ -938,7 +943,7 @@ function render() {
   const ru = cur.removeUntil || 0;
   $("remst").textContent = ru > Date.now()
     ? "✓ ההסרה מאושרת עד " + new Date(ru).toLocaleTimeString("he-IL", {hour: "2-digit", minute: "2-digit"}) + ". הלקוח מקיש 5 פעמים על הסמל במבצר ולוחץ \"הסרת מבצר\"."
-    : "אחרי האישור, בזמן שבחרת, הלקוח יכול להקיש 5 פעמים על הסמל במבצר וללחוץ \"הסרת מבצר\". בסוף הזמן ההגנה חוזרת להיות נעולה.";
+    : "אחרי האישור הלקוח מקבל הודעה, והזמן מתחיל רק כשהוא לוחץ \"הפעל עכשיו והסר\". בסוף הזמן ההגנה חוזרת להיות נעולה.";
   $("rel").textContent = cur.released ? "החזרה לשירות (הפעלה מחדש)" : "שחרור המכשיר";
   $("rel").className = cur.released ? "" : "danger";
   $("relst").textContent = cur.released
@@ -1069,8 +1074,9 @@ $("cpindel").onclick = async () => {
 };
 document.querySelectorAll("[data-rem]").forEach(b => b.onclick = async () => {
   const m = Number(b.dataset.rem);
-  if (!confirm("לאשר ל\"" + (cur.name || "המכשיר") + "\" להסיר את מבצר ב-" + m + " הדקות הקרובות?")) return;
-  await save({ removeUntil: Date.now() + m * 60000 });
+  if (!confirm("לאשר ל\"" + (cur.name || "המכשיר") + "\" להסיר את מבצר ל-" + m + " דקות? הזמן יתחיל רק כשהלקוח ילחץ \"הפעל עכשיו והסר\" בטלפון.")) return;
+  try { await giveGrant(cur.id, "remove", m, 24); const mm = $("dmsg"); mm.className = "msg ok"; mm.textContent = "✓ האישור נשלח. הזמן יתחיל כשהלקוח ילחץ."; }
+  catch (e) { alert("לא הצליח: " + e.message); }
 });
 $("revoke").onclick = async () => {
   if (!confirm("לבטל את כל האישורים במכשיר \"" + (cur.name || "המכשיר") + "\"? אפליקציות ואתרים שאושרו ייחסמו שוב.")) return;

@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "domains": [
   {
    "d": "gov.il",
@@ -1077,302 +1077,432 @@
   {
    "p": "com.google.android.apps.walletnfcrel",
    "name": "Google Wallet",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "גישה מהירה ומאובטחת לכל מה שצריך באופן יומיומי כמו תשלום ללא מגע ושמירת כרטיסים",
+   "icon": "https://play-lh.googleusercontent.com/zd5pb7c2r_TXGBPSQyNN_Kq_WzsjhEqX8sdyl0CkEAjshnbscd71SmLPh1L_xVCcckP2LOC2ZpB1n23Q8NuRvA=s0-br30"
   },
   {
    "p": "com.bnhp.payments.paymentsapp",
    "name": "bit ביט",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "bit - אפליקציה חדשנית להעברת כסף, מעבירים כסף בקלות ובמהירות לאנשי הקשר בטלפון.",
+   "icon": "https://play-lh.googleusercontent.com/yLiYAO2BTwmHdMDaDaTXC_4OZlSTkCjAJ_FKwLi-mKH0kmMe9-5Z-i8V1OdtGRtkGDukrHGjOwbqpHYUhUM2qQ=s0-br30",
+   "f": 1
   },
   {
    "p": "com.ideomobile.leumicard",
    "name": "max",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "הטבות, הלוואות, פעולות ותשלומים",
+   "icon": "https://play-lh.googleusercontent.com/MNXLJfB3LWb2MsTvkeZqpR1Q87qYMDbRplOoCXsmpBW3wXwBqgoWQhISa8oZV0_Ct-KofCI-mQcKhEo1jqur=s0-br30"
   },
   {
    "p": "com.otsar.nativeapp",
    "name": "אוצר החייל",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אוצר החייל מציג חוויה ייחודית וחדשנית לניהול חשבונך.",
+   "icon": "https://play-lh.googleusercontent.com/ibJ39eKL2RSPqbISrqzbXFI99Du96CkWey05rC7ZIKFtZppSwBFYQ8abYZNseEXScLqNzsR_GFGAiXQnjLsfx20=s0-br30"
   },
   {
    "p": "com.ideomobile.discount",
    "name": "בנק דיסקונט",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציית בנק דיסקונט מאפשרת לצפות במידע ולבצע פעולות בחשבון בקלות ובנוחות",
+   "icon": "https://play-lh.googleusercontent.com/CmNuEiCwyaSZcO1SeUquWBfkPfpFtzp-RqShWRw29xYohV_6EVDX8qYzKVZFGZ9HLFLaSM1yPyvDknCOxtXa=s0-br30"
   },
   {
    "p": "com.ideomobile.hapoalim",
    "name": "בנק הפועלים - ניהול החשבון",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציה מתקדמת לניהול החשבון בסלולר, המציעה חוויה בנקאית ייחודית לפעילות הלקוח.",
+   "icon": "https://play-lh.googleusercontent.com/XRZlkSAPDTjrqZ4KxaTjkRBNP7QTJOId0-eM2Nox7Z8pIVm4e_dsyIHu_h9KrzKNLVeFPoqu-9v1RgDwUHFAOw=s0-br30"
   },
   {
    "p": "com.bnhp.businessapp",
    "name": "בנק הפועלים - פועלים לעסקים",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "האפליקציה החדשה של בנק הפועלים ללקוחות העסקיים - \"פועלים לעסקים\".",
+   "icon": "https://play-lh.googleusercontent.com/XfgcXAKX1RacTsd6_cjovSD5K_ik6K-bFDIcK3_KwRbMI9al20yBbqIiPITuBQVFCU2zYDvzaVu-6qlMBeU4rQ=s0-br30"
   },
   {
    "p": "il.co.yahav.mobbanking",
    "name": "בנק יהב - ניהול חשבון",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "בנק יהב מציג אפליקציה חדשה ומתקדמת לניהול החשבון בסלולר.",
+   "icon": "https://play-lh.googleusercontent.com/MEicjgcZqVEt8iyr6AdEOC8y2WtKNN-XhbcVYvXl2EJ5ZzSVY7-OhasOpXv8tCsyyVNvHMXviXnT5H0nlCaciA=s0-br30"
   },
   {
    "p": "com.masad.nativeapp",
    "name": "בנק מסד",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "בנק מסד מציג חוויה ייחודית וחדשנית לניהול חשבונך.",
+   "icon": "https://play-lh.googleusercontent.com/v_ucRfEqz7pUE60y9ucHgf7DUygKrqovpBP7YtLZ_ceH9xhIQy_bjd20g2u45G0Q_f7CVZyFWsDiTXoHcgmH=s0-br30"
   },
   {
    "p": "com.ideomobile.mercantile",
    "name": "בנק מרכנתיל, مركنتيل",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציית בנק מרכנתיל מאפשרת לצפות במידע ולבצע פעולות בחשבון בקלות ובנוחות",
+   "icon": "https://play-lh.googleusercontent.com/iK71h8CJmKhMczToQHXSuPQjE2Eo52pUtlrFEZv0qJJmNiLSBZm9wN-hviHhSeclPX6GvmQZzYzhztPnt4zS0-M=s0-br30"
   },
   {
    "p": "com.ideomobile.DiscountBusiness",
    "name": "דיסקונט עסקים+",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציית עסקים + של בנק דיסקונט מאפשרת לצפות במידע ולבצע פעולות בחשבון בקלות",
+   "icon": "https://play-lh.googleusercontent.com/Puad2ZCM4Rs20D5miWtYq1fRcic7Semt4DNSagYLU_sJNU5uDjvH77mX3ImOczQ7FIhABFsSYqcCQG-ZYl0AEw=s0-br30"
   },
   {
    "p": "com.fibi.nativeapp",
    "name": "הבנק הבינלאומי",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "הבנק הבינלאומי מציג חוויה ייחודית וחדשנית לניהול חשבונך.",
+   "icon": "https://play-lh.googleusercontent.com/QSsaAcgFRqZccnc0wRrIzD6Ym7n1LRaRZl-vPXvtt3IGi7eiweo8iIt-O-VEY-sGvbGqVrW4UVfLxJDknD2f2g=s0-br30"
   },
   {
    "p": "il.co.isracard.MobileDashboard",
    "name": "ישראכרט עסקים",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "ישראכרט עסקים למובייל מאפשרת פעולות, בירורים, נתונים אנליטים ומידע על עסקאות",
+   "icon": "https://play-lh.googleusercontent.com/7lNFA_t9ceQcn0yoTJY0ZZiBiEYBX7lJ_1aO8NK35aKNPqOORV26cdwoY6zlWbuBv8Dr7iq2Pfr6T4MwyP8fuQ=s0-br30"
   },
   {
    "p": "com.onoapps.cal4u",
    "name": "כאל- הטבות, מידע, אשראי",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "פעולות, תשלום בנייד (pay), הטבות, הלוואות ומידע מחכים לכם באפליקציית כאל!",
+   "icon": "https://play-lh.googleusercontent.com/f0GN5jiiiw3-6bFYzXv0VtjvAB48xj2BfDdWQe8jORhW_7rCNz1TzM2khK228QIyizeIYKJb_6ArGOpeHww_NQ=s0-br30"
   },
   {
    "p": "com.leumi.leumiwallet",
    "name": "לאומי",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציית לאומי",
+   "icon": "https://play-lh.googleusercontent.com/cHusKgkYy4iAkFcbyaVonzzyip7jH8dgoYDOH9Vw6pnRIi6U53TaXpkos8ksUPTl4fLKpjHA6qkP8tmnhlg7_Q=s0-br30"
   },
   {
    "p": "com.MizrahiTefahot.nh",
    "name": "מזרחי טפחות - ניהול חשבון",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "מלבד השירות הטוב שאנו מציעים, קיימים מידע ופעולות באפליקציה שלנו שחשוב שתכירו",
+   "icon": "https://play-lh.googleusercontent.com/r3sD4866lVNROdx3FRWkhvI97X-1jBODlB_dClnCBEmuVzEq7gDZxjEdDiUf3VSpSAlP6vE4_K1GM6eVPNTB=s0-br30"
   },
   {
    "p": "com.payboxapp",
    "name": "פייבוקס ארנק דיגיטלי - PayBox",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "האפליקציה המובילה להעברת כספים, תשלום ואיסוף כסף דרך הטלפון, בעזרת ארנק וירטואלי",
+   "icon": "https://play-lh.googleusercontent.com/6XVOiwqZT3MY0SfcOF9-pF4pJwe-xO6GxxvkbaatFiOqWbo4Q3xWv3faWW-YEOD8a9TZ8CmovrI9hHV3PvB59A=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.bankjerusalem",
    "name": "בנק ירושלים",
-   "c": "בנקים ותשלומים"
+   "c": "בנקים ותשלומים",
+   "d": "אפליקציית בנק ירושלים מאפשרת לך לנהל את חשבונך בקלות ובנוחות.",
+   "icon": "https://play-lh.googleusercontent.com/7MiKbLi1TZyGQIJRfC6Vlmni25C7tOuon4x1dkxGfgQcMDx4j3EVV4FIc-Nz-PACySwd2VyIZgSf2W6LgBwROg=s0-br30"
   },
   {
    "p": "com.harel",
    "name": "הראל",
-   "c": "ביטוח ופנסיה"
+   "c": "ביטוח ופנסיה",
+   "d": "הראל רפואה אישית on line - ייעוץ עם רופאים מומחים באמצעות שיחת וידאו און ליין",
+   "icon": "https://play-lh.googleusercontent.com/d664thAzAJmBqJaN8phU3OEX5_oHFOwJJG0W31vtltVpYpf00i64j1pFBpTy5q60cfj3MrdwAG20jyy8C-A1xCk=s0-br30"
   },
   {
    "p": "com.migdal.migdalcustomers",
    "name": "מגדל",
-   "c": "ביטוח ופנסיה"
+   "c": "ביטוח ופנסיה",
+   "d": "אפליקציית מגדל - כל המידע על המוצרים שלך במגדל ומגוון פעולות אונליין עצמיות 24/7",
+   "icon": "https://play-lh.googleusercontent.com/s395LyAGZhj1fMTNeP7g0efcQaxeWeC37NDd2Ibk9cff2BoNLhcJPuwQ_K5b6pESdteRBYPbKkwSSFce6dJJ-g=s0-br30"
   },
   {
    "p": "com.menora_myway",
    "name": "מנורה ON",
-   "c": "ביטוח ופנסיה"
+   "c": "ביטוח ופנסיה",
+   "d": "אפליקציית ביטוח מנורה ON - מהיום משלמים על הביטוח רק כשמשתמשים!",
+   "icon": "https://play-lh.googleusercontent.com/A1vylykqNZQgXRQAnpLgDB0ajTe4gpw1KF6oWeUDfzSevNKKQft4RRpSZ-0yJc5_h91j5K5CFEa4ACopvB1-dg=s0-br30"
   },
   {
    "p": "com.nineoneone",
    "name": "כלל ביטוח",
-   "c": "ביטוח ופנסיה"
+   "c": "ביטוח ופנסיה",
+   "d": "האפליקציה המשודרגת של \"כלל ביטוח ופיננסים\" מעניקה חווית שירות מתקדמת",
+   "icon": "https://play-lh.googleusercontent.com/IsRy_yMmFkEqAB7Uo8bDiX6O03iQISB-u_TPPZoktPmwPbVPTGhYLKuaMvdYznlyWr0xKNwWBfIfIyn1K3G3gg=s0-br30"
   },
   {
    "p": "clalit.android",
    "name": "כללית",
-   "c": "קופות חולים ובריאות"
+   "c": "קופות חולים ובריאות",
+   "d": "איזה כיף! אנחנו שמחים להשיק את אפליקציית כללית החדשה והמפתיעה.",
+   "icon": "https://play-lh.googleusercontent.com/9yi7wfvW6zHrbuKcLavv1p6j2-yHBwFRMNkmXBEitvMHt2Na8NgdJf1XreJ_G0Qz4fPqi0rVwDNjlRyy_s1Bjw=s0-br30"
   },
   {
    "p": "leumit.mobile",
    "name": "לאומית",
-   "c": "קופות חולים ובריאות"
+   "c": "קופות חולים ובריאות",
+   "d": "לאומית שירותי בריאות",
+   "icon": "https://play-lh.googleusercontent.com/I18h1nk7665CbRAjlO3E_ybqwrBquv5lcJNbTkJVXzdq7akd4uvrIdoPXk_4KrZ6Z-luOTRIhqwXidGF7SFhSt4=s0-br30"
   },
   {
    "p": "org.meuhedet.android",
    "name": "מאוחדת",
-   "c": "קופות חולים ובריאות"
+   "c": "קופות חולים ובריאות",
+   "d": "ברוכים הבאים לאפליקציה החדשה של מאוחדת קחו את שירותי האונליין שלנו אתכם לכל מקום",
+   "icon": "https://play-lh.googleusercontent.com/k4ZD3DIcGNiCpSpLSUCljxUiwGRArf0hD8ckeJHNIUjRUVVhBPEqpp-DoMgQpFRSdqpmh3ZGBqu8yE9oGlkKnA=s0-br30"
   },
   {
    "p": "com.ideomobile.maccabi",
    "name": "מכבי שירותי בריאות",
-   "c": "קופות חולים ובריאות"
+   "c": "קופות חולים ובריאות",
+   "d": "אפליקציית מכבי שירותי בריאות מאפשרת צפייה במידע וביצוע פעולות עבורך ועבור המשפחה",
+   "icon": "https://play-lh.googleusercontent.com/ASYkyXxblv8Fu3gbqOktWzNJz4nJSqlOjAtgi6AYlp_yHvGwl2nDKQ67WU4fRFnqaEArm4RT8peJVDNn-4lz=s0-br30"
   },
   {
    "p": "com.moblin.superpharm",
    "name": "סופר-פארם - יש פה הכל",
-   "c": "קופות חולים ובריאות"
+   "c": "קופות חולים ובריאות",
+   "d": "קנייה בקליק של מאות אלפי מוצרים עם מבצעים, קופונים ובמשלוח עד הבית",
+   "icon": "https://play-lh.googleusercontent.com/s_4KtLSXJRdUDZVWwiHilzb6AayNzhM3jZLgwKeggXrBhMTJsROguZg2s7lBGHYxpalbJCed9WVJCinWRUs8ZA=s0-br30"
   },
   {
    "p": "il.org.mda.mymada",
    "name": "מד\"א שלי",
-   "c": "חירום והצלה"
+   "c": "חירום והצלה",
+   "d": "האפליקציה הרשמית של מד\"א",
+   "icon": "https://play-lh.googleusercontent.com/FoDFcN5zj0P7LBLnMiOm9v9iocFEUaXB0uW0dar8WreP_HYgowzjaOguD0D7vuPGWe3ZG5GGJgOy6F5uIEniEA=s0-br30"
   },
   {
    "p": "com.alert.meserhadash",
    "name": "פיקוד העורף",
-   "c": "חירום והצלה"
+   "c": "חירום והצלה",
+   "d": "היישומון הרשמי של פיקוד העורף המספק התרעה ומידע מציל חיים בשעת חירום",
+   "icon": "https://play-lh.googleusercontent.com/oZtUiwvjSaJNhDtIBWqTsx8CP99yujDxmsAobC_cScmQ6dLteilp00xGK39etxIliJ3WY-dHxnkw3zxYyhT3kFw=s0-br30"
   },
   {
    "p": "com.red.alert",
    "name": "צבע אדום - התרעות בזמן אמת",
-   "c": "חירום והצלה"
+   "c": "חירום והצלה",
+   "d": "אפליקציית ההתרעות האמינה ביותר.",
+   "icon": "https://play-lh.googleusercontent.com/ezZtrJwEMDPvniTiLxOOA56B4N5hv4uTxOoPfcP6S_6OBjHEYlXF3OD8f0Zh08smAJD6_yDXd-c1wdObwDMs=s0-br30",
+   "pop": 1
   },
   {
    "p": "ii.co.hotmobile.HotMobileApp",
    "name": "My HOT mobile",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "HOTmobile מציגה את אפליקציית my HOT mobile.",
+   "icon": "https://play-lh.googleusercontent.com/bU_TfdTMRqTghFTn06gIeX4SdK33y7m2k-xW3KnmuehRyIGyo7MisqlYLbhweVgaX1Bi3BvbdDK2EKa7hWhquw=s0-br30"
   },
   {
    "p": "com.govil.mygov",
    "name": "MyGov",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "אזור אישי ממשלתי היא אפליקציה חדשה שמנגישה שירותים דיגיטליים לתושבים",
+   "icon": "https://play-lh.googleusercontent.com/HW_6Gx6naBfloCkicGmyjdvEeudJaoDiq4cbJ3reF1O8Bmf3Z6THXdgSUl95Q9sJLHmE8oHFbgjSsiLau3u3dQ=s0-br30",
+   "f": 1
   },
   {
    "p": "il.co.orange.app.myorange",
    "name": "MyPartner",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "כל הפעולות והמידע בחשבון Partner במקום אחד. פשוט, נגיש וחוסך זמן.",
+   "icon": "https://play-lh.googleusercontent.com/c6gQyP4iwbF9hGc-3snCt7RCvmU5lhcRuvtvzHTRCADlxJ7zXFdzPjtx4JuedAGOuy_e50GVv7FZfl_chqFTHQ=s0-br30"
   },
   {
    "p": "com.b144",
    "name": "b144 עסקים אנשים קופונים",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "b144 אפליקציית החיפוש המובילה והמתקדמת בישראל של בזק, מאפשרת חיפוש עסקים ואנשים.",
+   "icon": "https://play-lh.googleusercontent.com/i83t2rDVKrrqo7nsdc_rO6pBpRhabIGVYHEK7AEfDbk8Rydn2ak3NXMaHvZJ4jJwe01faMj2ijsMqQQy983q=s0-br30"
   },
   {
    "p": "com.cellcom.mycellcom",
    "name": "myCellcom App",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "קבל שימוש ופרטי חשבון on-the-ללכת עם App myCellcom.",
+   "icon": "https://play-lh.googleusercontent.com/mGSppd1pc0unb_6_pLMgRU6gNenjjmz1BTHUgJuJQjAE8_I5K9bu4mKxtqSQOyCnuXH7FqXn4TupJYJw7Q0-iCk=s0-br30"
   },
   {
    "p": "il.co.bezeq.my",
    "name": "בזק Bezeq",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "ניהול, צפייה וביצוע פעולות בחשבון בזק במקום אחד",
+   "icon": "https://play-lh.googleusercontent.com/GiIvEfOqi1RkaUo6xqFTUWn7kS1XRZaqWOxahiqvUV5NTSy8s8q5yasLKnPWAS-GoXmIRXpG15xde9iDyO0P=s0-br30"
   },
   {
    "p": "com.israelpost.israelpost",
    "name": "חברת דואר ישראל",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "אפליקציית חברת דואר ישראל החדשה",
+   "icon": "https://play-lh.googleusercontent.com/zBfUrWWzm0q7f_ocXPTprcksNSt2-FgvBIehyku8kVbvCvwKrmNiJfOQzFdt6FTRiHkFxLc1tCD7OdGfQGMj=s0-br30"
   },
   {
    "p": "com.ewavemobile.electriccompany",
    "name": "חברת החשמל לישראל",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "מהיום לקוחות חברת החשמל נהנים מאפליקציה חדשה וייחודית, שלל שירותים בלחיצה אחת",
+   "icon": "https://play-lh.googleusercontent.com/Nq8Ut1nIf8cJ0pvr-ohRvOd9WvbxRlt-S0LYuK2-3XXjnnlT8SeKV2DMSisCqerLGe8TWgCupFnYZXe-y-eC=s0-br30"
   },
   {
    "p": "com.pelephone_mobile",
    "name": "פלאפון שלי",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "אפליקציית פלאפון שלי החדשה, לנהל את החשבון שלך בקלות ובמהירות 24/7",
+   "icon": "https://play-lh.googleusercontent.com/b96t0qYaci3BB5vdXa-m8tfMReo-58akfvemCSazV6wC8tbLCo6Qh8IwdFOwSdATKkhX3TXdQBHxSP6Pq0pb-QE=s0-br30"
   },
   {
    "p": "il.gov.ims.app",
    "name": "השירות המטאורולוגי הישראלי",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "תחזית מזג אוויר מדויקת, מכ\"ם גשם ואזהרות ממוקדות בזמן אמת.",
+   "icon": "https://play-lh.googleusercontent.com/zYj6qZ0RXGxBxsulAobD4ylsNnVdd_ycIkIrpHPNdsyoXwXH90ifykLvpf5knT65XNk-UV_NgAJa3j9PzVjb=s0-br30"
   },
   {
    "p": "com.qnomy.myvisit.app",
    "name": "myVisit - Instant Appointment",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "myVisit עוזר לך לתכנן את הביקור שלך לכל ספק שירות ברשימת השותפים שלנו",
+   "icon": "https://play-lh.googleusercontent.com/TCHn0Rhjjv3BKR3mfprJ2NVnswWS5DBWEHw1bLZOmlfBvux1G2tAFeGU4KMoiZoin4YUsh0nr3PM-30HCDot=s0-br30"
   },
   {
    "p": "com.jerusalem106",
    "name": "עיריית ירושלים 106",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "דיווח למוקד שירות 106 של עיריית ירושלים",
+   "icon": "https://play-lh.googleusercontent.com/pY1w1LvM-_1FLEEoInqog437cGxokRn5JsgWTLrjq3c-BlNkHUAP1tU5y8dsGekLP5tbBwpSqh-OluFf5FHw=s0-br30"
   },
   {
    "p": "esbinaltd.harish",
    "name": "עיריית חריש",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "האפליקציה הרשמית של עיריית חריש.",
+   "icon": "https://play-lh.googleusercontent.com/Lx53Ol_GWEcQBdPz4BIVOg-mG5lUAdYmrSKrW7u954K38bG2NtPK8RjIs3k45FCdwdoO5v1p8GfkGtwOd6W8Jz0=s0-br30"
   },
   {
    "p": "esbina.elad",
    "name": "עיריית אלעד",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "האפליקציה הרשמית של עיריית אלעד.",
+   "icon": "https://play-lh.googleusercontent.com/jg30nG-qxOQjMtKAj2cyv2OKe_l8c8LYdMQyM9BqcSJWFmA4bgRDrbktCPQHPKrGk7Q6vrn5Pd3EmgutUXT9Ym0=s0-br30"
   },
   {
    "p": "binaaltd.beitshemesh",
    "name": "עיריית בית שמש",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "האפליקציה הרשמית של עיריית בית שמש.",
+   "icon": "https://play-lh.googleusercontent.com/PFA0qcMR7G-tg3lpWUk-GoRpUzPIzT0JiHDr0PEfhyEgoeX8qel96TR9jPlwrHgRWPAXbvsebYuH4xoZJXD-bw=s0-br30"
   },
   {
    "p": "com.ctconnect.beitarillit",
    "name": "ביתר עילית",
-   "c": "ממשלה ושירותים"
+   "c": "ממשלה ושירותים",
+   "d": "האפליקציה הרשמית של ביתר עילית!",
+   "icon": "https://play-lh.googleusercontent.com/SN2aYkpMzfpNiVb8eiY8hCZsQmjDycK3P-hIUm4LGV13xX7GaFKfsSXKJFKhUlV_yvFE5ogjtQzzcizYCd2-Fg=s0-br30"
   },
   {
    "p": "com.mashov.main",
    "name": "משוב",
-   "c": "חינוך"
+   "c": "חינוך",
+   "d": "מערכת השעות, שעורי הבית, ציונים ונוכחות בשעורים, עכשיו באפליקציה נוחה וידידותית",
+   "icon": "https://play-lh.googleusercontent.com/M_fjtVNuF7Dbp_b3sNHeBR-3wDASKOg-PAMl7bLsPJlz0iFy9m9mF_1eTWdllVreYZkOnhxQpC9_bJtOZEjoPJY=s0-br30"
   },
   {
    "p": "com.smartschool.webtop",
    "name": "Webtop - וובטופ",
-   "c": "חינוך"
+   "c": "חינוך",
+   "d": "הודעות, ציונים, אירועים בשיעור, שינויי מערכת שעות, כרטיס תלמיד והתראות בזמן אמת.",
+   "icon": "https://play-lh.googleusercontent.com/kglSwTSwXS6X5dv7Ni8MC81E8au-tgNHhDcJQ-glOh-smMZD9Kcb7Ye36HasWuwuiqDapfrIfyITHZHAm7U1mA=s0-br30"
   },
   {
    "p": "air.com.cellogroup.Cellopark",
    "name": "Cello",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "Cello אפליקציית החניה והדרך המתקדמת לתשלום חניה בכחול לבן וחניונים בכל הארץ",
+   "icon": "https://play-lh.googleusercontent.com/1eKNY0yq3iMltMo4K85exnc7FXOv-wFVTQeopjM-MrEg-1AQXG6qqlKb0hFP2zgjJYE2BqOe1ZOO5Sm1VQNDcoo=s0-br30"
   },
   {
    "p": "com.egged.egg",
    "name": "Egg: תחבורה ציבורית בזמן אמת",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "תחבורה ציבורית קלה ונוחה: האוטובוס הבא בתחנה, תכנון מסלול, תשלום באוטובוס ורכבת",
+   "icon": "https://play-lh.googleusercontent.com/4WUtKZuo7ER1GYCKJ4-17C8lKsmhtWFp5J9I3vMqunYPtQWP5QHNvisL949nGt1Xqqpzpdb5N9Uqhmcf92Y_=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.gettaxi.android",
    "name": "Gett הזמנת מוניות ומשלוחים",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "צריכים מונית או משלוח? הזמנת נסיעה בקלות, משלוחים מהירים ומעקב אחרי ההזמנה",
+   "icon": "https://play-lh.googleusercontent.com/n_9jO1gaNOKg_akeZNVKvymmbAZJ9Ias0IWjfyuDQCy1Fx9bCF9-Skzl3ZXsFQfsANI5e4CiE0WLYIWsdOchlr8=s0-br30"
   },
   {
    "p": "com.ubercab",
    "name": "Uber – להזמין נסיעה",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "לנסוע עם אוטו ברחבי העיר שלך. הבטיחות בראש סדר העדיפויות שלנו.",
+   "icon": "https://play-lh.googleusercontent.com/OXQnDlRtPa5ha6KCnKPqVmxHYBP7tjrAa7PXGNRqcwDC_J03HVeuEKcKrkcIqnfOqsF5uy3uwWxIXR067QHsNQ=s0-br30"
   },
   {
    "p": "com.waze",
    "name": "Waze: ניווט ועדכוני תנועה",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "מקבלים עדכונים בזמן אמת על עומסי תנועה, משטרה, תאונות, מחירי דלק ועוד",
+   "icon": "https://play-lh.googleusercontent.com/d4dltd4baeDGnfJD1H-ut68ERsIynfywij9zHRL7ioB-PJW3ENw-bFgg08KGPo8zQfSyRW36e58xhlqQ0pE1gg=s0-br30",
+   "f": 1,
+   "pop": 1
   },
   {
    "p": "co.hopon.client",
    "name": "הופאון רב-פס: אוטובוסים ורכבות",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "תכנון מסלול וניווט בתחבורה הציבורית, לוחות זמנים, תשלום מהנייד וטעינת רב-קו",
+   "icon": "https://play-lh.googleusercontent.com/DiJQyck8YYSivQ9EBBrEICHn4oSsmPzsKkW-vcH2GQF89kHxgcNSclVGJd07ZGGKYc22gxd61WQfH_lVEetRrg=s0-br30"
   },
   {
    "p": "com.tranzmate",
    "name": "מוביט: ניווט ותכנון מסלולים",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "תשלום באוטובוס, רכבת, ורכבת קלה בקלות! חיפוש לוחות זמנים ומפות.",
+   "icon": "https://play-lh.googleusercontent.com/FjTnfvZdHHgxETFVgd3B0H0VhmgNVBQo6zUK1jxU-1ddOeUa7hTsjvv-a-eQvVd5NbINrmRpXyqYwl8OA1sqrw=s0-br30",
+   "f": 1
   },
   {
    "p": "com.unicell.pangoandroid",
    "name": "פנגו - Pango",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "בוחרים בדרך הקלה עם מגוון שירותי תחבורה חכמה בקליק. עם פנגו חוסכים זמן וכסף.",
+   "icon": "https://play-lh.googleusercontent.com/oS1tExZr3WnRDtAyRBZRdunpaOUkpqeA1KuMKdtiHlSh4YiEkroci6bnJoPVbjnRoJaTd6qRNENCF3HPUu5kog=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.pcentra.ravkavonlinemobile",
    "name": "רב-קו אונליין - טעינת רב-קו",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "טוענים את הרב-קו מכל מקום ונוסעים בראש שקט",
+   "icon": "https://play-lh.googleusercontent.com/2Jfm-Fz6rMarACApoureWom_nTumLrQYH81raXtEZ4v2i3xNZDhX8cSnp3xAlbaNHO2HJQmFO6KikOBNmtQZ=s0-br30"
   },
   {
    "p": "com.moblin.israeltrain",
    "name": "רכבת ישראל -Israel Railways",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "אפליקציית רכבת ישראל - מידע לנוסע, תכנון מסלול נסיעה.",
+   "icon": "https://play-lh.googleusercontent.com/Va7ogpvFG6XFMRNWm9hCVn2FYSHxznTpSxhJByZhK5PSC_y_1vh3toft19TBOHl8P6xi0a_qgqH1kP8Ox_ayuA=s0-br30",
+   "pop": 1
   },
   {
    "p": "il.co.yellow.app",
    "name": "הארנק הדיגיטלי של פז yellow",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "הארנק הדיגיטלי של yellow: מבצעים וצבירת כסף בתדלוק, טעינה וקניות ב-yellow ובסופר",
+   "icon": "https://play-lh.googleusercontent.com/6cKkqlerMKSz0PSkLh4OFxPYdw2xWSVyh99-gZxwDSnPuVcbTM4MB9Wm63aQcYXgTzcTidsjguLeUEd1vgDezQ=s0-br30"
   },
   {
    "p": "com.sonol.mobileapp",
    "name": "עוצרים בסונול למלא אנרגיה",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "מקבלים הטבות שוות צוברים goods ומשלמים בקלות ובנוחות מהסלולר",
+   "icon": "https://play-lh.googleusercontent.com/sWbdf_hPuCFZE7BIWl2ytECR7pYmpt9WREpQym-pwSbv2lGWMxjwmhkf47EMbDQNP9c4TWhgagqG9Z6YnIDWPQ=s0-br30"
   },
   {
    "p": "led.android.mentaplus",
@@ -1387,22 +1517,29 @@
   {
    "p": "com.iaa.mobile",
    "name": "נמל התעופה בן גוריון",
-   "c": "תחבורה וחניה"
+   "c": "תחבורה וחניה",
+   "d": "טסים, נוחתים או אוספים חברים? באפליקציית נתב\"ג תוכלו לקבל מידע חיוני לכם!",
+   "icon": "https://play-lh.googleusercontent.com/S_Qu1dldw7pXXYc69nJABpCvQlRKnFuc6Vyuzu6zyouwUrZRWAwnDHOetlTGyVSwCmfkRxa8WZXHM5tQAuRx=s0-br30"
   },
   {
    "p": "com.artscroll.digitallibrary",
    "name": "ArtScroll Digital Library",
-   "c": "תורה ויהדות"
+   "c": "תורה ויהדות",
+   "d": "Artscroll Scottenstein התלמוד, חכם הסידור, קיצור, ספרי קודש וספרים אלקטרוניים",
+   "icon": "https://play-lh.googleusercontent.com/MGrdTUFVXr3-02n9gT9KCej3U4U8JqZRSQzSh1C2urbPQ_UmBB_iG56n4KvdiXuUDctbQudt747HAtOIeXa1Tw=s0-br30"
   },
   {
    "p": "org.sefaria.sefaria",
    "name": "Sefaria - ספריא",
-   "c": "תורה ויהדות"
+   "c": "תורה ויהדות",
+   "f": 1
   },
   {
    "p": "net.linnovate.hidabroot",
    "name": "הידברות | Hidabroot",
-   "c": "תורה ויהדות"
+   "c": "תורה ויהדות",
+   "d": "אתר היהדות הגדול בעולם",
+   "icon": "https://play-lh.googleusercontent.com/ulgAYffFbnTY6BeW00KDoLltaEKxfIWVewQNKZTrXmbNOaonpkPpEuJfhNxrtP8dBdR9vLaJgL3cxBdlqQyY3g=s0-br30"
   },
   {
    "p": "com.karriapps.smartsiddurlite",
@@ -1462,7 +1599,9 @@
   {
    "p": "com.kcm.fm",
    "name": "אמס – קול חי",
-   "c": "תורה ויהדות"
+   "c": "תורה ויהדות",
+   "d": "אמס MS - אפליקציית תוכן חרדית: חדשות, וידאו, פודקאסטים, שיעורי תורה ומוזיקה",
+   "icon": "https://play-lh.googleusercontent.com/7A_KSetxsoCm0G-iX7R6vVpDYhyMlMpLL2cOaMsCNwBK145_8aeLEm17KavBZzHM1zCYSIz2Kjlwx9ethj-o=s0-br30"
   },
   {
    "p": "kol_barama.co.il",
@@ -1477,7 +1616,10 @@
   {
    "p": "com.adobe.reader",
    "name": "Adobe Acrobat Reader לקרוא PDF",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "🚀 שדרג את עולם ה-PDF! ערוך, שלב ושתף בדרך",
+   "icon": "https://play-lh.googleusercontent.com/VIohTA3wyJgKJ-SZzoJeYuykxyVFCbSmXFAjefIGQybY57FX44VCHyVa3CTOZROzWLbMc-VFwL4CEDj47LeRpM0=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.intsig.camscanner",
@@ -1487,27 +1629,39 @@
   {
    "p": "com.google.android.gm",
    "name": "Gmail",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "f": 1,
+   "pop": 1
   },
   {
    "p": "com.google.android.apps.docs.editors.docs",
    "name": "Google Docs",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "יצירה ועריכה של מסמכים בדרכים.",
+   "icon": "https://play-lh.googleusercontent.com/fzQ8TFqWZQ34NVL5veaXOFtymoGSVqI5YisBw3sgl6mc0AMKAGgKw5st2YMiSzTanSWbCDrmLipI7bD_epry=s0-br30"
   },
   {
    "p": "com.google.android.apps.docs",
    "name": "Google Drive",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "אחסון חינם באינטרנט מ-Google.",
+   "icon": "https://play-lh.googleusercontent.com/chc-Fx3Qi3BisTZw1aOteYK_XkMHUiXKRbX2Hc8shyFI8pYt7DcyUPzVwLGJKIeKCKDD6nFVhEtUrIaEyzcnmA=s0-br30",
+   "f": 1,
+   "pop": 1
   },
   {
    "p": "com.google.android.keep",
    "name": "Google Keep - הערות ורשימות",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "Google Keep",
+   "icon": "https://play-lh.googleusercontent.com/0AM0MfDO-MWUAKwg8vpbftm7GqvEW1JfLGHCgwsgIemF6hMW61XOVnnNDHCGeRMiYZtVaxV2M-AYoP_zMoJt6w=s0-br30"
   },
   {
    "p": "com.google.android.apps.messaging",
    "name": "Google Messages",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "‏אפליקציית הודעות פשוטה וחכמה מבית Google",
+   "icon": "https://play-lh.googleusercontent.com/Ndfiaudmk4fiveYNm5Gsnso8gFcvLeskQUdwgh9yNnOghIH0LN-Hth_yAMsY2TxN1u9jleiOX6Y81Wh5Vy5M=s0-br30"
   },
   {
    "p": "com.google.android.apps.docs.editors.sheets",
@@ -1517,7 +1671,10 @@
   {
    "p": "com.google.android.apps.translate",
    "name": "Google Translate",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "העולם קרוב יותר מאי פעם, עם יותר מ-100 שפות",
+   "icon": "https://play-lh.googleusercontent.com/muIZuJn9awFB9XWa4g0aiqFxHbgAFVVfHVQrEmos46v29NfyZX5z1n1ZYBjH3Zvg80Dm90TI2ZdQZMr2cLMcCg=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.azure.authenticator",
@@ -1527,12 +1684,17 @@
   {
    "p": "com.microsoft.office.outlook",
    "name": "Microsoft Outlook",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "האפליקציה הרשמית של Microsoft Outlook לטלפונים ומחשבי Tablet של Android.",
+   "icon": "https://play-lh.googleusercontent.com/cQ6W3fn_i56tK1PDQZlKvpuggupXR-kGyzwCtF1vYw-wK9FS3YDVUTnpfEvpbWXXuqH6aJ1JRD_t5bfAyCD4=s0-br30"
   },
   {
    "p": "com.microsoft.teams",
    "name": "Microsoft Teams",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "צ'אט, היפגש ושתף פעולה כדי להשיג יותר ביחד, הכל במקום אחד ב-Teams",
+   "icon": "https://play-lh.googleusercontent.com/afnciqsoxrp8BYGFAS_BZtUBn2NvmxTVoKFproR5SljREfTBnueRjPxzxCXvIJNYTUdbtOWz-_GjVuOCMfi7fiU=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.whatsapp.w4b",
@@ -1542,12 +1704,17 @@
   {
    "p": "com.whatsapp",
    "name": "WhatsApp Messenger",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "f": 1,
+   "pop": 1
   },
   {
    "p": "us.zoom.videomeetings",
    "name": "Zoom Workplace",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "פגישות, צ'אט, טלפון, מסמכים מבוססי בינה מלאכותית - הכל באפליקציה אחת",
+   "icon": "https://play-lh.googleusercontent.com/-Ajlo-aDBHtpCez_yILc8Kepv_kNhbTJPw1WyvXgkh4O-hvUN-YD_v_0FlJmgRbZ2vn1OmZCmCBOY23h4kJYEA=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.google.android.apps.authenticator2",
@@ -1577,17 +1744,23 @@
   {
    "p": "com.microsoft.skydrive",
    "name": "OneDrive – אחסון בענן",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "גש אל המסמכים והתמונות שלך ואל פריטים נוספים ושתף אותם מכל מקום בחינם.",
+   "icon": "https://play-lh.googleusercontent.com/pkzkr91OWFffdDGZ9706Ev2lxjM1pMizefY__r8JkCAtNVO-hmaMG2Qfx9ngpu7V7K4Yx_E7csAMl6fP7dGNS28=s0-br30"
   },
   {
    "p": "com.dropbox.android",
    "name": "Dropbox: Files & Cloud Storage",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "אחסון תמונות בענן, תיקיות כונן והעברת קבצים | שתף・גיבוי: קבצים ותמונות",
+   "icon": "https://play-lh.googleusercontent.com/A8rNctsbRVnv05n6gwR74kN68SuSaBW-B9NTdCrq62snoMxMnedV2PGZaatv-sPS9ygdVvXUomyRfGWa8Xul1Q=s0-br30"
   },
   {
    "p": "com.google.android.apps.tachyon",
    "name": "Google Meet",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "שיחות וידאו באיכות גבוהה לטלפונים, טאבלטים של אנדרואיד ו- iOS, Google Nest ואינטרנט.",
+   "icon": "https://play-lh.googleusercontent.com/G7KKIhzS9ZKa5iCVAkt1P8vXvVWPbaV9JjkMsgb4BcEjqov0TysngtuJ4jE17DYhi4wblu4UXJDWjr7SYgnZ6A=s0-br30"
   },
   {
    "p": "com.adobe.scan.android",
@@ -1597,12 +1770,15 @@
   {
    "p": "com.x8bit.bitwarden",
    "name": "מנהל הסיסמאות Bitwarden",
-   "c": "עבודה ומשרד"
+   "c": "עבודה ומשרד",
+   "d": "תוכנת Bitwarden היא תוכנה לניהול סיסמאות בצורה מאובטחת בזמן גלישה באינטרנט.",
+   "icon": "https://play-lh.googleusercontent.com/ezsPZ5JtRMkMd6DtbUOZghm4m-EbYcZSzXAIxJMumYOaDP9sI8o-DN8-tZpds0HJUXb-ur7F-oB9rFH78Jy2lA=s0-br30"
   },
   {
    "p": "com.wolt.android",
    "name": "וולט: משלוחי אוכל ועוד",
-   "c": "קניות ומשלוחים"
+   "c": "קניות ומשלוחים",
+   "pop": 1
   },
   {
    "p": "com.superup.ramilevy",
@@ -1612,7 +1788,8 @@
   {
    "p": "com.Shufersal",
    "name": "שופרסל App",
-   "c": "קניות ומשלוחים"
+   "c": "קניות ומשלוחים",
+   "pop": 1
   },
   {
    "p": "com.ewavemobile.MeyEden",
@@ -1632,47 +1809,1207 @@
   {
    "p": "com.hazihinam.shoppingapp",
    "name": "חצי חינם",
-   "c": "קניות ומשלוחים"
+   "c": "קניות ומשלוחים",
+   "d": "אפליקציית הקניות של חצי חינם למה לבחור דווקא בחצי חינם?",
+   "icon": "https://play-lh.googleusercontent.com/DxUPD4jCPlb1JK4u9uTN0lMnFoaRRRr6k41HZ3leq2vtK6Bi-XGZJq1TAlZK3sxZj4OPbQx2YUQbT9u_Gh16Hh8=s0-br30"
   },
   {
    "p": "com.tenbis.tbapp",
    "name": "תן ביס",
-   "c": "קניות ומשלוחים"
+   "c": "קניות ומשלוחים",
+   "d": "גם אם יש לך כרטיס תן ביס או לא, אפליקציית משלוחי האוכל של ישראל פתוחה לכולם!",
+   "icon": "https://play-lh.googleusercontent.com/Nz57qMMWuX-OXhVYKR6xi0ekUWpGQUYrVxPBzaoLtspvmM6xS3bCWW2cQSMWO7s5REI8Zfx5NQ3Zo3HyT99fYg=s0-br30"
   },
   {
    "p": "com.sodexo.mysodexo",
    "name": "Cibus Pluxee",
-   "c": "קניות ומשלוחים"
+   "c": "קניות ומשלוחים",
+   "d": "כל ההטבות במקום אחד",
+   "icon": "https://play-lh.googleusercontent.com/kQysk4i_Z55k0QYcUxzt-A0uwXFelJ7-6_rEf5tyR-8Hg8Cz06x8mDxMtjl5FhfAEc0tV3WfSDhHGFAHj7Nxfkg=s0-br30"
   },
   {
    "p": "com.google.android.apps.nbu.files",
    "name": "Files by Google",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "נקה את הטלפון שלך, מצא קבצים, הפעל מדיה ושתף קבצים במצב לא מקוון",
+   "icon": "https://play-lh.googleusercontent.com/cjyFg0ABFwOFdLf1GsCGRvOoAANqCnIsFCgwGe8g-FPVaQ5STxoqZAKQOph44Hlx-gO0GMx8AZC9AY1VUBiO=s0-br30"
   },
   {
    "p": "com.google.android.contacts",
    "name": "אנשי קשר",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "גיבוי אנשי הקשר וגישה אליהם מכל מקום",
+   "icon": "https://play-lh.googleusercontent.com/Ojx9mA-MvK6RMsiLR9RqNuXldBBlFLGCBakylruyouG9L4GDadjgO4-T9CpbHpo4N7Y7YshMkcgdtPH48YFgSw=s0-br30"
   },
   {
    "p": "com.google.android.dialer",
    "name": "טלפון של Google",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "אפליקציה לשיחות טלפון עם הגנה מפני ספאם, שיחה מזוהה ופיצ'רים שימושיים נוספים",
+   "icon": "https://play-lh.googleusercontent.com/Q8H3qzqdVjWtyUGYAK6DoDJBYbtSmfmnIPfB5mRKRq01aWiIVRIxvlgDx6mbvkzanEczMTWL_7Ak0sLwe5GCEA=s0-br30"
   },
   {
    "p": "com.google.android.calculator",
    "name": "מחשבון",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "‏מחשבון פשוט יותר בשביל Android",
+   "icon": "https://play-lh.googleusercontent.com/VBPoo5bxW4MYDd6pZLZ6W8XqyvubpatbvF55sYJaIzDqyMg2GK_tg3Nopo2rHAXc8NJMKPyL7RI8zoP_J6r8tmY=s0-br30",
+   "pop": 1
   },
   {
    "p": "com.google.android.deskclock",
    "name": "שעון",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "‏שעון מעורר פשוט ויפה בשביל Android",
+   "icon": "https://play-lh.googleusercontent.com/EuxRXLT112vxErcVv9RH7qlZcO4nhnQ0gDMbnCWTgUTzCT0ahKah1HR6B3Xc2VYSD3wCG-bDmlJXwDWVn3in=s0-br30"
   },
   {
    "p": "com.google.android.inputmethod.latin",
    "name": "‏Gboard – מקלדת Google",
-   "c": "כלים"
+   "c": "כלים",
+   "d": "‏הקלדה מהירה וחכמה עם סמלי אמוג'י, קובצי GIF ועוד",
+   "icon": "https://play-lh.googleusercontent.com/J4vZ82VsZjnsRsI6ckQFXlO36_52QJerqG5-HfLgHffS34I4EfoAFfNdbf6s4wBAsUEf8DOJVEDEHh5tzWbrnA=s0-br30"
+  },
+  {
+   "p": "com.paypal.android.p2pmobile",
+   "name": "PayPal",
+   "c": "בנקים ותשלומים",
+   "n": "2026-11-30",
+   "d": "הדרך הקלה והבטוחה יותר לשלוח ולקבל תשלום. עכשיו בכף ידך.",
+   "icon": "https://play-lh.googleusercontent.com/9SeHb3IaNFm7sXRQmWZaL5MHqVn4qcBGz12sPgjBisZCFMyZPOCXUFOZIttUu-CiTqQz3alXL7jxxGW1Y4fn=s0-br30"
+  },
+  {
+   "p": "com.transferwise.android",
+   "name": "Wise - Global Money",
+   "c": "בנקים ותשלומים",
+   "n": "2026-11-30",
+   "d": "החשבון הבינלאומי ביותר בעולם",
+   "icon": "https://play-lh.googleusercontent.com/kB33cohi8SVexROzpc3YB9o7fG0prnoG_jkANftvjyMKTZILBA1s1vYfvrEIWLiFDtouQLuyBYqk4VQPrPclGQ=s0-br30"
+  },
+  {
+   "p": "com.revolut.revolut",
+   "name": "Revolut — Banking & Beyond",
+   "c": "בנקים ותשלומים",
+   "n": "2026-11-30",
+   "d": "בנק, חסכו והשקיעו",
+   "icon": "https://play-lh.googleusercontent.com/LVmCH4DeBgO8Gyp69sApakf-KSy5Xf9ytV-NUmZnB2ZUKuIS0ee6cSACkalsLKuoQ1MorU7-0wW1xKZ6FUlS=s0-br30"
+  },
+  {
+   "p": "com.sec.android.app.shealth",
+   "name": "Samsung Health",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "לוויה סגנון חיים כדי לעקוב אחר הכושר, המשקל, הדיאטה, האוכל והשינה שלך.",
+   "icon": "https://play-lh.googleusercontent.com/OS7TGfRDIg8sbKxzYpsAr6fcg8vWPBV6Wx85alc0EQivKZY4I6VQuFRNaFSyi07ZydngVcxFkmVUUkr32khBVg=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.fitness",
+   "name": "‏Google Fit‏: מעקב אחר פעילות",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "‏רוצה לקחת אחריות על הבריאות שלך? Google Fit יכול לעזור לך להשיג את היעדים שלך.",
+   "icon": "https://play-lh.googleusercontent.com/JX8RAoUFybCYzCLp5bNhqeXCmhqqzXf4sX81-XsokkOJXqZyw5N83wpzrtHlILhFBkFmuhhM51z9wSLXQrEa=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.healthdata",
+   "name": "Health Connect",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "דרך קלה לשיתוף נתונים בין אפליקציות הבריאות, הכושר ואיכות החיים",
+   "icon": "https://play-lh.googleusercontent.com/i-Hg2OdvwgRlkY5eBHERgSpEgUS8HCBxYIVtkG_wXKApMr9UvyhHnQgwF4yqtK8fFXlhH3jRxyM-CPzSKszN9g=s0-br30"
+  },
+  {
+   "p": "com.fitbit.FitbitMobile",
+   "name": "Google Health (Fitbit)",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "מאמן הבריאות האישי שלך",
+   "icon": "https://play-lh.googleusercontent.com/W1N5QAjSPsNwmwLo135MWqTnlCpkULVTVvf4eN_FekTOJ3gV53vi_lhxd3pk8oVXdUuqKPU8SkhA1iRnPzJeng=s0-br30"
+  },
+  {
+   "p": "com.medisafe.android.client",
+   "name": "מדיסייף תזכורות וניהול תרופות",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "נטילת תרופות הפכה לנוחה יפה ופשוטה. הורידו את מדיסייף עכשיו והפחיתו את הלחץ.",
+   "icon": "https://play-lh.googleusercontent.com/epxe9TPkOYoDDMcBd6yw1AO0CI62rZ1ny-eJZXmFEsMsnoEcfGXKTcE38rzmDbSRW99zWLRB3XtorZSAq9Hj6Q=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.garmin.android.apps.connectmobile",
+   "name": "Garmin Connect™",
+   "c": "קופות חולים ובריאות",
+   "n": "2026-11-30",
+   "d": "beat yesterday.",
+   "icon": "https://play-lh.googleusercontent.com/wQVBsxZBX7buxjAlBIsBTRth7hknBOcbOUbzxNprfH22T9_ejF6VO5QC3CrMpvNivFvkyHHKvmiTnFO9P39S=s0-br30"
+  },
+  {
+   "p": "ee.mtakso.client",
+   "name": "Bolt: Request a Ride",
+   "c": "תחבורה וחניה",
+   "n": "2026-11-30",
+   "d": "Bolt היא אפליקציית נסיעה לבקשת הובלה מהירה, בטוחה ובמחיר סביר",
+   "icon": "https://play-lh.googleusercontent.com/iiEjUHqz2W3uHQ0wFchSGFYNMwBMazonXpq9e2j_P81Tbq32iJqsy1VzMmUhzfjnOrO4oTQLbD3ki7zXIOIihlM=s0-br30"
+  },
+  {
+   "p": "com.yandex.yango",
+   "name": "Yango Taxi and Delivery",
+   "c": "תחבורה וחניה",
+   "n": "2026-11-30",
+   "d": "Tier-one app for scooters, taxi, delivery: glide through the streets like a bird",
+   "icon": "https://play-lh.googleusercontent.com/Qe76orlRgxDMMzlKaKI4DJFeNAmcd1M7qPySrKgiCse8cbVEuL2fD8jNgRCUXkNUxwdiEIpV5QlNvoKG31tS=s0-br30"
+  },
+  {
+   "p": "com.here.app.maps",
+   "name": "HERE WeGo: Maps & Navigation",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "תהנה במסע",
+   "icon": "https://play-lh.googleusercontent.com/JEdi3LT71olhTgJ5sHhF203sw-VRz-q9vfnFaNpMfVkYht0AYii16szMznildictQriLTW0_nO45tEMuk6-f=s0-br30"
+  },
+  {
+   "p": "net.osmand",
+   "name": "OsmAnd - מפות וניווט",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "ניווט בטיולים כבר לא מהווה בעיה. הורד את המפה, שים הערות ותלך!",
+   "icon": "https://play-lh.googleusercontent.com/kAhEm7IeqeqGZldBsjI9uE5Us922hBodCQr7Ih2EZYSyjg2toLEfwTuVzR-NIWVQjxzpRe93cz9Nz4hYb9yuIA=s0-br30"
+  },
+  {
+   "p": "app.organicmaps",
+   "name": "Organic Maps・מפה אופליין ו-GPS",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "קבלו מפות אופליין אמינות עם ניווט GPS לטיולים רגליים, רכיבה ונסיעות.",
+   "icon": "https://play-lh.googleusercontent.com/1LpoMi4dmPpEfbeR9YTgrLBDD7pW7Zcb2HSiMnx-SfaU5uxeMuBd9JkUd-3VlQlAx8n4ZL5R4RMKZ0c03hDJ=s0-br30"
+  },
+  {
+   "p": "com.tomtom.gplay.navapp",
+   "name": "TomTom GO Expert: Truck GPS",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "קבל מסלולים שמתאימים למשאית שלך, מידע תנועה, תכנון ריבוי טיפות, נקודות עניין של משאיות",
+   "icon": "https://play-lh.googleusercontent.com/wh18vBe9n0ZsqDOjBFOvCeTTlB-fD7EOhQrloLTmJtULPpis14X-gUN_zTxhL_a3Oi4XPcWnBF1kcZqMjcHrZj0=s0-br30"
+  },
+  {
+   "p": "com.sygic.aura",
+   "name": "Sygic GPS Navigation & Maps",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "ניווט GPS של Sygic עם מפות תלת-ממד לא מקוונות תואם את Android Auto.",
+   "icon": "https://play-lh.googleusercontent.com/CNXtTMcz7zsYu3W9K4ALxGE3HGH4ZUKZS2WhMjvkEFcC1rKzvn_Jv8RCo5JcVPQPHC8_5R54P_c-U0ss_8hu6w=s0-br30"
+  },
+  {
+   "p": "com.mapswithme.maps.pro",
+   "name": "MAPS.ME: Offline maps GPS Nav",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "המפות הלא-מקוונות המהירות ביותר. כל המדינות והערים. מפורט מאוד. חיפוש לא מקוון.",
+   "icon": "https://play-lh.googleusercontent.com/5hxv4Qjfr3i_vZW3Ex9Slvv56U7IgksXjnMFnprTMAJ_BFu_zCUKzUUPlsMuRqRsVItqXlye9Kt1K1QG1Rhmvw=s0-br30"
+  },
+  {
+   "p": "com.garmin.android.apps.explore",
+   "name": "Garmin Explore™",
+   "c": "ניווט ומפות",
+   "n": "2026-11-30",
+   "d": "פתרון מלא של תכנון נסיעות לניידים עבור התקנים תואמים של Garmin",
+   "icon": "https://play-lh.googleusercontent.com/dYJwgErsUjicrxvIYKaPegZTxNcvbaTYWWGEDbilvZPYn9GvS92pW6Nlfk6FAMIyb2JMQL6j-J5YEcdop9ZlsQ=s0-br30"
+  },
+  {
+   "p": "org.ou.torah",
+   "name": "OU Torah",
+   "c": "תורה ויהדות",
+   "n": "2026-11-30",
+   "d": "אפליקציית תורת OU מספקת גישה מיידית אל עולם התורה.",
+   "icon": "https://play-lh.googleusercontent.com/SUsVdO4SMiZQPPtyL0nleXKaTPnuGZP7yJqRtiuAoVgHPXiXmXL0R-Dovg7-opd2kKj38VkX0Woq0-U18Ggp1g=s0-br30"
+  },
+  {
+   "p": "com.siddur.app",
+   "name": "סידור, תהילים, חוק לישראל",
+   "c": "תורה ויהדות",
+   "n": "2026-11-30",
+   "d": "סידור תפילה חכם, תהילים, חוק לישראל, סליחות, זמני היום, מצפן לירושלים ועוד",
+   "icon": "https://play-lh.googleusercontent.com/qiZ7zc-cMprvdbpLdzITJMpKhZkBMeiGy7ePqwctZWj_HV2mFHRMjBofQT4yG3hQtdEKdphfp6mJ5J7QxUgpyw=s0-br30"
+  },
+  {
+   "p": "com.jewishcalendar.app",
+   "name": "Jewish Calendar 2027 - Hebrew",
+   "c": "תורה ויהדות",
+   "n": "2026-11-30",
+   "d": "חגים, פסטיבלים ומועדים יהודיים 2026 עם לוח שנה עברי לארה\"ב",
+   "icon": "https://play-lh.googleusercontent.com/emhH1aC24eGzM0_ISvHkYCHk3Xcl8rehZq0iSEgq557nHLLYfGecpQOeWYugOMFB0mKTlh82iUmlDK5Hhh3M0g=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.Slack",
+   "name": "Slack",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "כל התקשורת הצוות שלך במקום אחד",
+   "icon": "https://play-lh.googleusercontent.com/C9w-zv2PzpS-Rr9L8PUveRfv36lfYiB2kPKiEy45ucveIYMCoUW1nKQls5VxXSJyUsNxC_s7nFqpIAbqlLbSKA=s0-br30"
+  },
+  {
+   "p": "com.asana.app",
+   "name": "Asana: Work Management",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "תאם עבודה, צוותים ובינה מלאכותית - נהל משימות, פרויקטים ויעדים במקום אחד",
+   "icon": "https://play-lh.googleusercontent.com/4qKQZB7bi5nJjI9rBkw31NxdAfnRHERd-qNfOlXlI4W2nQR7jIu5APPa7GnSqZTx3B5FqhfzwpVcwlIDt4VdFQ=s0-br30"
+  },
+  {
+   "p": "com.trello",
+   "name": "Trello: Daily Task Tracker",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "צור לוח פרודוקטיביות אישי עם ניהול רשימת משימות באמצעות גרירה ושחרור",
+   "icon": "https://play-lh.googleusercontent.com/n61MGuPfTK5t8ETbAAmc2nwy6CQnw5BFCqPSTRdsPbUc2e9MJhKu4GGB6qYgi2-B8-Cx6LVPPGqUKNkgPnO-xg=s0-br30"
+  },
+  {
+   "p": "com.monday.monday",
+   "name": "monday.com - AI Work Platform",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "עקפו את כולם עם אפליקציית העבודה הטובה ביותר בתחום הבינה המלאכותית",
+   "icon": "https://play-lh.googleusercontent.com/dGVQ2DTcpBemRcNkFR_ZdWHNEeJItaohuR_MVAou5Ah5W7g_x4vMBoSbGoRPkDLveQNO-PBZ8u323d1q9dLTzw=s0-br30"
+  },
+  {
+   "p": "notion.id",
+   "name": "Notion: הערות, משימות, AI",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "לכתוב הערות, לתכנן פרויקטים ולארגן משימות בקלות בסביבת עבודה אחת מחוברת",
+   "icon": "https://play-lh.googleusercontent.com/-GY1Xv9hhhK_RFJCCb-rvDX8OMR8Fj68AgcRIFcD8zIXlOA8pG-L-cuOJbgSs_U6GGGyGs8qiiQsjIfEBazE8g=s0-br30"
+  },
+  {
+   "p": "com.evernote",
+   "name": "Evernote - Note Organizer",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "פנקס רשימות ומתכנן: רשום הערות, צור משימות יומיות וארגן רשימות מטלות.",
+   "icon": "https://play-lh.googleusercontent.com/dVQlfnQ_Fp-wNfKv2eI9XxbLymV6oGW_0ywIw3pxhYyKhjC0Lk8y6Ru_-sUc1fq2akADzAN7QWn8nPvcw6Ck=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.todoist",
+   "name": "Todoist: To Do List & Calendar",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "ארגנו משימות, רשמו רעיונות בקול ושמרו על עבודת הצוות שלכם מעודכנת.",
+   "icon": "https://play-lh.googleusercontent.com/03uYCmB2qWmmr-rIL8X_gj20wdIxLPW3bmqf1ZSNlwf_ZjuQYGnNnOB-8ig2CBzwqyf5meCgOgUEzxvC1QY6rg=s0-br30"
+  },
+  {
+   "p": "com.microsoft.todos",
+   "name": "Microsoft To Do: Lists & Tasks",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "רשימת פעולות לביצוע פשוטה וחכמה שמקלה עליך להשאר ממוקד במהלך היום.",
+   "icon": "https://play-lh.googleusercontent.com/0fRzm2MnlTBFTzOc2nnQQvnsW4r3r1m4gN1oo33JDoNejOkgg1iy0BuUNrX81wGd6RRPb-Epwa3w_1jvToiU=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.docs.editors.slides",
+   "name": "Google Slides",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "יצירה ועריכה של מצגות בדרכים.",
+   "icon": "https://play-lh.googleusercontent.com/xqxFEBjrkpXc_RtE9sPfOEftQmPS0KhFg3IHWyaYVS243dIEbQArz1xOhPgfF_s1NCHpVNBPeb5ykWU_LqyUDw=s0-br30"
+  },
+  {
+   "p": "com.microsoft.office.onenote",
+   "name": "Microsoft OneNote: Save Notes",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "פנקס רשימות חזק שמאפשר לך לרשום רעיונות ולשמור הערות. ארגן ושתף הערות בקלות",
+   "icon": "https://play-lh.googleusercontent.com/9EfkTyLOKF8za5xRjWQOSkGn-YuXnPVYbXBN9mT_HZp9PcIuMl4wqxTBeE-iN0fbfYDqBiUdr8Vd2ip9sX2n0g=s0-br30"
+  },
+  {
+   "p": "com.microsoft.office.officehubrow",
+   "name": "Microsoft Copilot",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "עוזר כתיבה וצ'אטבוט של בינה מלאכותית: שאל את הבינה המלאכותית, סכם מסמכים וגיליונות אלקטרוניים של M365",
+   "icon": "https://play-lh.googleusercontent.com/LO0qJeIk4uKo6HJB5fkMpipB9x4BedNr0YegnCJKOxsX8SNZIoY-NC8-KL-cLQyUgmmKFyZRa0cdyaNkDsyBveg=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.docusign.ink",
+   "name": "Docusign - Upload & Sign Docs",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "מילוי, חתום ושלח מסמכים, טפסים, הסכמים וחוזים באמצעות חתימה אלקטרונית.",
+   "icon": "https://play-lh.googleusercontent.com/psfJ9QxyYw48tD4FeBBVnmVZWNmiF3hg9W5Q5LDa1_CiSnXHixFJXsybyPLxVtz2RCj4Njqln2bFSpXe9u-2=s0-br30"
+  },
+  {
+   "p": "com.zoho.writer",
+   "name": "Zoho Writer - Document Editor",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "צור, ערוך ושתף פעולה על מסמכים מהנייד שלך.",
+   "icon": "https://play-lh.googleusercontent.com/gFyn4_DNLHQNQbVxjIPv0EhmZXFir3LWQDHuU6DCgosVHs8YDiPZzZYNJCAcvTJlnTaHRIdIZYhFcmPJOwhn=s0-br30"
+  },
+  {
+   "p": "com.intuit.quickbooks",
+   "name": "QuickBooks Online Accounting",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "צור חשבוניות, נהל הוצאות וצפה בקלות בכספים של העסק הקטן שלך.",
+   "icon": "https://play-lh.googleusercontent.com/MAni-I2Zg9kWY0KsV2V-pZozJ5xG6vh8AtKg4slXHmmmQLmPVAx7AeABns_CY0kZtRxZuMEpV3ef3qphPJW2=s0-br30"
+  },
+  {
+   "p": "com.microsoft.planner",
+   "name": "Microsoft Planner",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "אתה צריך לרכוש מנוי Office 365 לעבודה או לבית הספר כדי להשתמש באפליקציה הזו.",
+   "icon": "https://play-lh.googleusercontent.com/tS0U8HERp34-giT5130QcPWpgUmgF98wjeOeaPrsYrfA_hTfK0cCKQCVAuLIGZJ10nYrTtKpFdPd3J9n0kLA9h0=s0-br30"
+  },
+  {
+   "p": "com.microsoft.sharepoint",
+   "name": "Microsoft SharePoint",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "מצא אתרים, חדשות, קבצים ואנשים - מותאמים אישית עבור הארגון שלך ועבורך",
+   "icon": "https://play-lh.googleusercontent.com/W1CfVhDpw8yVMXZPDgkWK_RQu-orFpj6G0CIHd6-c3oEu2wxGQlV6EPZCkn3ylZMhBl_4hsbCJyanwlyw7onnw=s0-br30"
+  },
+  {
+   "p": "com.calendly.app",
+   "name": "Calendly: Meeting Scheduling",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "קבעו פגישות במהירות עם לקוחות. שתפו את הקישור שלכם, סנכרנו את היומן שלכם.",
+   "icon": "https://play-lh.googleusercontent.com/5hH-f2XI2jwx394YMlf0KbjNPUZpT5XrfbaCfrIhPk8wYaL3YMio2tvLcP87ra7ic5aZ396Befr5B78O7Pet1KI=s0-br30"
+  },
+  {
+   "p": "com.zoho.books",
+   "name": "Zoho Books - Accounting App",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "נהל את הכספים שלך בצורה חכמה יותר עם אפליקציית הנהלת החשבונות העסקית Zoho Books.",
+   "icon": "https://play-lh.googleusercontent.com/R9haQBA12B2_MPdBHD9DKYGlJJi22Ob-e93gmDC3lUmwlZisJDQg6iA8zUTugnhstZQldxiYxABwoOIfQsxR=s0-br30"
+  },
+  {
+   "p": "com.zoho.invoice",
+   "name": "Zoho Invoice - Invoicing App",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "תוכנת חשבוניות וחיוב מקוונות לניהול החשבוניות שלך תוך כדי תנועה.",
+   "icon": "https://play-lh.googleusercontent.com/IqIjiTfyibE_ppDOle3hhLFJV7bGpDumAcZLsQWFxT9M0QgOHJ21ZM-96oNl4kjmL2-ADp68EaIyrz8DSQzo3w=s0-br30"
+  },
+  {
+   "p": "com.hubspot.android",
+   "name": "HubSpot",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "פלטפורמת הלקוחות של Agentic",
+   "icon": "https://play-lh.googleusercontent.com/aLyTpWFTbPsCXQuEI2fBxlm2A6PDk0vnNo22DJ_j7YSSuuMGtzP4h4L1kXvBBOdhF5fI0lu0jipgSRsZBaeUXNs=s0-br30"
+  },
+  {
+   "p": "com.paypal.merchant.client",
+   "name": "PayPal Business",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "הישאר בשליטה על חשבון ה-PayPal העסקי תוך כדי תנועה.",
+   "icon": "https://play-lh.googleusercontent.com/m-Ne_JddASEsShX4e4ybHgNQZ4Sy68VkUXfoWie2xRYNpBsYzPf2xPu6nDT9Jl84D6mSSsdFYbzFLe3njfj3yx8=s0-br30"
+  },
+  {
+   "p": "com.squareup",
+   "name": "Square Point of Sale - POS",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "Run your business from the point of sale that's simple, powerful and free.",
+   "icon": "https://play-lh.googleusercontent.com/BI4CivYFiUy0szbSLncxc__3wGAtBJk6DNpw2-j2r1erps9DLypxdWOC0F5FfqKX_ChRgC_bo54wpcImwSLgbw=s0-br30"
+  },
+  {
+   "p": "com.xodo.pdf.reader",
+   "name": "PDF Reader & Editor: Xodo",
+   "c": "עבודה ומשרד",
+   "n": "2026-11-30",
+   "d": "ממיר PDF וסורק מסמכים. מלא טפסים, חתום ונהל מסמכים בקלות.",
+   "icon": "https://play-lh.googleusercontent.com/AmBoaxTjw_jERw2p8YUqv52zctH_P5K9Hxb1OXBEIrKFXV_KDi4HYEQ1303G2e_cQwnIDsHR225tySjFYJCxDg=s0-br30"
+  },
+  {
+   "p": "org.khanacademy.android",
+   "name": "Khan Academy",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "אתה יכול ללמוד כל דבר.",
+   "icon": "https://play-lh.googleusercontent.com/ZpYO18Se26RWzXzmOGvT7R_5wBknrnznqKqFjXUiMIZDCD_OO1V4Nr8q_bJrU34jR2TaZPNOSzbUrKb8DeZatro=s0-br30"
+  },
+  {
+   "p": "com.duolingo",
+   "name": "Duolingo: Learn Languages",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למד ספרדית, צרפתית, אנגלית וקוריאנית עם משחקים ושיעורים ללימוד שפות.",
+   "icon": "https://play-lh.googleusercontent.com/pqFmHbv3xch90DSVOb5yPXiTSzhRUNeKwayFQog3ljIBfvDGyUBAJv7wX1ympc5mE__G6Mult5pd4siYXsp4Bg=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.google.android.apps.classroom",
+   "name": "Google Classroom",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "אפשר להתחבר לכיתות ולבצע מטלות מכל מקום.",
+   "icon": "https://play-lh.googleusercontent.com/PNYNq4kPt-oJMEJb91DUYgsjMl9Ubx5KHP5c1UglZJd8FQWv0xvRL3mZdTvicuhaF0yQm00lV7RN0eAxUbkvQw=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.busuu.android.enc",
+   "name": "לימוד שפות :Busuu",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למדו ספרדית | צרפתית | אנגלית | פורטוגזית ועוד",
+   "icon": "https://play-lh.googleusercontent.com/bodOsAH2LLt33V_Y43_f5HcH7oPf77s8LV2cWjXTHz3DMOeKlnWZStVgW9LjFODWPD0a9lI_zalvkmr1gG5W=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.quizlet.quizletandroid",
+   "name": "Quizlet: More than Flashcards",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "כלים חכמים שילמדו אותך: כרטיסיות, מבחני תרגול אינטראקטיביים וכלי בינה מלאכותית",
+   "icon": "https://play-lh.googleusercontent.com/ppK0J4O_f4d2GBDaNEUQky_LoHfv6TKTBUVjNvD6vVSOhRF6V9uKm4W2VJZ-z6nMEfCUW5QICZF3A8GhBVOPFKQ=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.memrise.android.memrisecompanion",
+   "name": "Memrise: Language Learning App",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למד אנגלית, ספרדית, צרפתית ו-147+ שפות. תרגלו אוצר מילים בעזרת בינה מלאכותית.",
+   "icon": "https://play-lh.googleusercontent.com/oMJu-QPx-TWz5gGzZicovwXRHleIVHRxIMxjDvFcQyLae26bXeYWiajTfoCvAg13m0c5d4_DcbviegryIMyZ=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "org.coursera.android",
+   "name": "Coursera: Grow your career",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "קורסים, תעודות, תארים",
+   "icon": "https://play-lh.googleusercontent.com/LbjoYTPK5ZlNO3GDMZsFoGoRXHLoA2iTAUvJF7ePRZzbRPu7En-Go3wWXPXEdCL6grpkPHHavvzalozZrbJi=s0-br30"
+  },
+  {
+   "p": "com.udemy.android",
+   "name": "Udemy - Online Courses",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "השג את המטרות שלך עם קורסים מקוונים ב-AI, קידוד ועוד.",
+   "icon": "https://play-lh.googleusercontent.com/b4vY9kDlVRfWsPCi4GEOvCtoQs0vU6lo2RFYc2qixQBVMzYmA9UebE8R4xbnrRMy4jB6NQEBNqd0ZDyg2Wciig=s0-br30"
+  },
+  {
+   "p": "com.microblink.photomath",
+   "name": "Photomath",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למד מתמטיקה, צעד אחר צעד",
+   "icon": "https://play-lh.googleusercontent.com/SdtwWRFWpe98RgGwOM1dsBEoNYUd9H6KZKFs8WpWFb6YZvDM3xY3kiUK0BcV-ZzPjjLp_HuFagj1lbm2fsnmcMY=s0-br30"
+  },
+  {
+   "p": "com.babbel.mobile.android.en",
+   "name": "Babbel - Learn Languages",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "אפליקציית לימוד שפות - למד ספרדית, צרפתית, איטלקית, גרמנית, רוסית וכו '.",
+   "icon": "https://play-lh.googleusercontent.com/wlmb4M0FGoxj086j0Bf7chsPVPeluNtNGQOtWsmupid6JVGI_CX8pNUwm0rPSrqM51EgF63HkRRidOHHDU0aVg=s0-br30"
+  },
+  {
+   "p": "com.instructure.candroid",
+   "name": "Canvas By Instructure",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "הישארו מעודכנים בקורסים שלכם: צפו בציונים, הגישו עבודות ולמדו במצב לא מקוון.",
+   "icon": "https://play-lh.googleusercontent.com/w9si1aSFPo79Qo3dIo7at-HLvpKwK9G8WnpCWRuph36WVwHL0mTqligrVTytxUrzB8mR-XmdARc-ljPGZgqYLQ=s0-br30"
+  },
+  {
+   "p": "com.moodle.moodlemobile",
+   "name": "Moodle",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "גש לקורסי Moodle LMS שלך בכל זמן, מכל מקום, תוך כדי תנועה ואפילו במצב לא מקוון.",
+   "icon": "https://play-lh.googleusercontent.com/w7ypn_LOfAHxzGHmYgJfVt-uuokHIYRLkbjZrvib5BRvNUk4yg8OhZUhgYdnKNIA2dGLMqCwQjFjE-YD76QXew=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.blackboard.android.bbstudent",
+   "name": "Blackboard",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "Blackboard מציע חוויית לימוד עדכנית ונעימה במכשירים ניידים.",
+   "icon": "https://play-lh.googleusercontent.com/5bb4bUALet8Q54LNQ1WiP1CmaaEq7QX9t3QGiNKDSg2ojWR86qW5HNJpWix4saIHVQNcUJW5gyWyadqBC5Zs6wE=s0-br30"
+  },
+  {
+   "p": "com.chegg",
+   "name": "Chegg Study - Homework Helper",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "לימוד עם Chegg - עזרה בשיעורי בית, הכנה למבחן, סורק שאלות",
+   "icon": "https://play-lh.googleusercontent.com/kwgUAOxzUEYz-7vAE0yHt1jtTQAhOKDrKcidAahuXMb31l0P0UYBuAQJyR3xYoYxCvUNVDLyIYHfnIKHYT85=s0-br30"
+  },
+  {
+   "p": "com.ixl.ixlmath",
+   "name": "IXL",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למידה בהתאמה אישית על פני מקצועות K-12",
+   "icon": "https://play-lh.googleusercontent.com/1zlIcUG2q2lNT0-xakYWXmdE7SKQuKf5kai_ZpUGT72C30lruzQ6leAMqk4HgX_p1F4dsia_f_cbV86InGIhxg=s0-br30"
+  },
+  {
+   "p": "com.getepic.Epic",
+   "name": "Epic: Kids' Books & Reading",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "למד עם ספרים שקוראים לי, ספרים אלקטרוניים, סיפורים וסרטונים עבור ילדי בית ספר תיכון",
+   "icon": "https://play-lh.googleusercontent.com/sk6Aa-h578gTTNLynITakkAh1g7yZDQ6CppwPCSWjvz7MXYsCeLZFl9BWqOJMKxR_rr_YnVlV071WmvLTyOj=s0-br30"
+  },
+  {
+   "p": "com.ichi2.anki",
+   "name": "AnkiDroid flashcards",
+   "c": "חינוך",
+   "n": "2026-11-30",
+   "d": "אנקי-דרויד מאפשר חזרה על כרטיסים שנוצרו על יד אנקי,",
+   "icon": "https://play-lh.googleusercontent.com/P0vG3wxzsS8UxJgIMEKEAcqdGfrgNrK4tJAA5-Tp3SPn3_fSdiTYjTJIkDzlGPmU7YtPIYSndmd_zf_Askafpw=s0-br30"
+  },
+  {
+   "p": "org.thoughtcrime.securesms",
+   "name": "Signal – מסנג׳ר פרטי",
+   "c": "תקשורת",
+   "n": "2026-11-30",
+   "d": "ברוכים הבאים לעולם של פרטיות",
+   "icon": "https://play-lh.googleusercontent.com/HXEs85Okatm4_lZMmCaLFk3iXQ6_lrr00i8nsxaqBRSy6VGnsP7F50dKUfrO37Sj0nxtzSjMpKbjgWh6d0PTyEA=s0-br30"
+  },
+  {
+   "p": "org.jitsi.meet",
+   "name": "Jitsi Meet",
+   "c": "תקשורת",
+   "n": "2026-11-30",
+   "d": "שיחות וידאו מיידית עם צוותי שלך של המשפחה, חברים ועמיתים לעבודה.",
+   "icon": "https://play-lh.googleusercontent.com/oQxiZ6Q-gqIFZPdswM6AsbkrNjmpMn6EmLT120vW6oMfuc1pMeWnJ9WcELyiHQryHCYJhwLYk1pCiYIHwUaF=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.dynamite",
+   "name": "Google Chat",
+   "c": "תקשורת",
+   "n": "2026-11-30",
+   "d": "קל לשתף פעולה בעזרת Google Chat, אפליקציה שהיא חלק מ-Google Workspace",
+   "icon": "https://play-lh.googleusercontent.com/MfBDUGFOSiROvn2EpD2pPby2z-PwpXqX3QHfCfpaz_0_U1o6mJQxGLW0WrlLo847MvxDqo5fEF4MG2pzBbu9rw=s0-br30"
+  },
+  {
+   "p": "com.zoho.mail",
+   "name": "Zoho Mail - Email and Calendar",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "Zoho Mail - מייל, לוח שנה, אנשי קשר וקבצים בתנועה!",
+   "icon": "https://play-lh.googleusercontent.com/N6_5IkKCi4UwTfY90qDgAR7gJ_Ztw4ci1UfAYOJkX65uE_jOZPYD6cvworZbvuvLWnSXA1p9xWPrBObx98rS=s0-br30"
+  },
+  {
+   "p": "ch.protonmail.android",
+   "name": "Proton Mail: Encrypted Email",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "Secure & private email app. Encrypted inbox, spam filter and email aliases.",
+   "icon": "https://play-lh.googleusercontent.com/3w_PNTzvsPVG6c0H8C62JgrRDid8fUEnls77E2qhgM_qSPKY3gfxGZH4ZBjM2H0tcPhbBLy-P7fayWDUVeuCjA=s0-br30"
+  },
+  {
+   "p": "com.fsck.k9",
+   "name": "K-9 Mail",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "K-9 Mail הוא 100% קוד פתוח, לקוח דוא\"ל ממוקד פרטיות עבור אנדרואיד",
+   "icon": "https://play-lh.googleusercontent.com/0dgodfvVl1ShKrz7K6RKwrmuoZQKICUGFgwyXjkD8Xx6W4rWRSorz51omGaVCBofDLZSZN2OFzppjvuLK2cotg=s0-br30"
+  },
+  {
+   "p": "net.thunderbird.android",
+   "name": "Thunderbird: Free Your Inbox",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "Thunderbird היא 100% קוד פתוח, אפליקציית דואר אלקטרוני ממוקדת פרטיות.",
+   "icon": "https://play-lh.googleusercontent.com/VuR8zmfgo8Ivw-8A4mHrWyCiqcy9CVXCjkWb6dPdtCpsHDkKJpp_4UYbWd5S5A7vpCI2gBIhB9fCTDwNsBhQ8iY=s0-br30"
+  },
+  {
+   "p": "com.samsung.android.email.provider",
+   "name": "Samsung Email",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "לחוות לקוח הדוא\"ל חזק ואמין על גלקסי שלך.",
+   "icon": "https://play-lh.googleusercontent.com/Ug6c0p_pDN8yRPriANRxfVtodfXypTxwpFnSIFWtBGW5s2sq6ywWg6CBqjr4YO06RRaQp7xYMyizzdlW_geq=s0-br30"
+  },
+  {
+   "p": "com.readdle.spark",
+   "name": "Spark Mail: AI Email, Calendar",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "אפליקציית דואר ויומן המופעלת על ידי בינה מלאכותית. סנכרן את Gmail, AOL, Yahoo, Hotmail בתיבת דואר נכנס אחת.",
+   "icon": "https://play-lh.googleusercontent.com/oI2CmA3c59LbW0_MWb3tS8C9ki8W2Ugd_nmZxSELKCXhbLmjF31UVu0o6DSc3ArzZHYKKjqUIRGIbjGbYlAkAg=s0-br30"
+  },
+  {
+   "p": "me.bluemail.mail",
+   "name": "Blue Mail Email דואר יומן",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "בלו - מייל פשוט יותר, חזק יותר ומתאים עצמו אליך. חינם וללא פרסומות!",
+   "icon": "https://play-lh.googleusercontent.com/Wmbp7m_jrlzbWpkGfQWRGG5b7Fo81iOZplHZpUhZE3YmCI_5-Woa8_Z-kwf1dA6oSQMXgtnKRkXQC8Wz596pVw=s0-br30"
+  },
+  {
+   "p": "de.tutao.tutanota",
+   "name": "Tuta Mail: Secure Email",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "לקוח דוא\"ל מוצפן של פרטיות ראשונה: ללא פרסומות, ללא מעקב, אנונימי לחלוטין",
+   "icon": "https://play-lh.googleusercontent.com/vjJiDrtMT6A8Fc8qWNcD8MPAdWxHBE41flj-OkComsAL8WWOqk44yXaFsHCtHPCuEs7edVJSWekZObOnkDkN=s0-br30"
+  },
+  {
+   "p": "com.fastmail.app",
+   "name": "Fastmail",
+   "c": "דואר אלקטרוני",
+   "n": "2026-11-30",
+   "d": "האימייל והיומן השתפרו. אירוח מהיר ופרטי עבורך או עבור העסק שלך.",
+   "icon": "https://play-lh.googleusercontent.com/rlzZEPShZ1r9TvRRnziiTEJlW9My6xEw005qB0sOSi8HdOLBv-3AFAI0owYBQlsSH8mWCExNWBiNbLMAY4w28pw=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.photos",
+   "name": "‏תמונות Google",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "הבית לכל הזיכרונות: להיזכר ברגעים, לשתף אותם ולסדר את התמונות.",
+   "icon": "https://play-lh.googleusercontent.com/kErBTF4VcGwhtKbCr80Bs2R1lNZiYkHbKcf1i3ZF6dg_5LqDAlCI4wU-nzwvo7PAbxeBXM_tv1hc11gr4aIIW-Q=s0-br30",
+   "f": 1,
+   "pop": 1
+  },
+  {
+   "p": "com.adobe.lrmobile",
+   "name": "Lightroom Photo Editor & Video",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "עורך התמונות המושלם לצילומי פורטרטים, צילום טיולים ותמונות אוכל.",
+   "icon": "https://play-lh.googleusercontent.com/ALv_YzwUQTXc17qvu2oy7JTl8Qn-zm22M4FoZKVv2Ru541nDa2EltKPSlv_KyQGacLdpHLotR9Z98bamyEd9rKc=s0-br30"
+  },
+  {
+   "p": "com.adobe.psmobile",
+   "name": "Photoshop Express Photo Editor",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "עריכה ושיפור של סלפי בעזרת פילטרים ליופי, ריטוש פנים וכלי עריכה של בינה מלאכותית",
+   "icon": "https://play-lh.googleusercontent.com/LNV9S88mieQEDEN72VnAU9eCzXV4tAvmQwWuYRecqTdHhFoed64BVnrk8xHIA5OiaTuJBYzLUzDhHR0iIjPsTw=s0-br30"
+  },
+  {
+   "p": "com.niksoftware.snapseed",
+   "name": "Snapseed",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "עורך התמונות המלא והמקצועי מבית Google.",
+   "icon": "https://play-lh.googleusercontent.com/w7o-_yhpqhfsGMrrdYYhgAA7LxiX8yAO-CG_6FGEraUDKGGlXDEDNf_RFtr5f7OJxLVa3dRcPf4WRl8k8ez7=s0-br30"
+  },
+  {
+   "p": "com.canva.editor",
+   "name": "Canva: עריכת תמונות וסרטונים",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "אפליקציה מבוססת AI לעיצוב תמונות ומצגות, יצירת סטיקרים, קולאז, לוגו, הזמנות ועוד",
+   "icon": "https://play-lh.googleusercontent.com/52fzAlhKzDyZV8ttyQ_DHB-jOeLZAZEdKlgXnWL__YNMZuvsoRCshJX5mr_ArFZjK7rte4hqEJ4ucjtuKJK5=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.photos.scanner",
+   "name": "PhotoScan מבית 'תמונות Google'",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "כשהעבר פוגש את העתיד - סריקת תמונות ישנות.",
+   "icon": "https://play-lh.googleusercontent.com/9qWgWk263qrcCkR8JXcMkGGlDd4dMKFyWO6XEWdlEQxv-VKciz2Kb4SY3YKbfCkzVZCJ7AJhqSy3FUMeYbXwBA=s0-br30"
+  },
+  {
+   "p": "com.adobe.spark.post",
+   "name": "Adobe Express: AI Photo, Video",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "ערוך את הסרטונים שלך בקלות. אידיאלי לפרויקטים מקצועיים ואישיים כאחד",
+   "icon": "https://play-lh.googleusercontent.com/1y0mQ4xqxHHWtpjgVjNB648mzSm-qJv2NW2sUdifZaW9o37DG_VUPr_bs8OXsnZ7IuHx5KzKOe2mWFlC3la-4g=s0-br30"
+  },
+  {
+   "p": "com.photoroom.app",
+   "name": "Photoroom: תמונות & וידאו AI",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "הפכו תמונות מוצר למודעות וידאו. הסירו רקעים, ערכו ורטשו תמונות.",
+   "icon": "https://play-lh.googleusercontent.com/oVnT6rDrRJKToWHtyjzoJcuR48XQjbA54QkGwNZQw995TrlY25GLkGJgnwBb9W_ve0cCMukIKnQZ3r84-omSPA=s0-br30"
+  },
+  {
+   "p": "net.sourceforge.opencamera",
+   "name": "Open Camera",
+   "c": "צילום ועריכה",
+   "n": "2026-11-30",
+   "d": "אפליקציית מצלמת קוד פתוח.",
+   "icon": "https://play-lh.googleusercontent.com/zqQ1nklMeFz_KBXppGITIrNXs4oIVRcznYEMyZEvGbYtqVvT2V7IVQgzdduXCVEI6NeqkMshT_ZAvgMu4bOxcg=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.sec.android.app.popupcalculator",
+   "name": "Samsung Calculator",
+   "c": "מחשבונים",
+   "n": "2026-11-30",
+   "d": "יישום זה מספק את ארבע פעולות בסיסיות וחישובים הנדסיים.",
+   "icon": "https://play-lh.googleusercontent.com/p8rUJZjn-oJQPhrNASuJEZu3njkIxXP6P_AdeSUrXl5BrrtZDBu_YUBxJp0_WgcsaQ5HnB5-j9Fa7whGc0vo6w=s0-br30"
+  },
+  {
+   "p": "com.miui.calculator",
+   "name": "Calculator",
+   "c": "מחשבונים",
+   "n": "2026-11-30",
+   "d": "מחשבון וממיר של חברת Xiaomi",
+   "icon": "https://play-lh.googleusercontent.com/nYLALWULY7pw47k_OUmZfcfw5AS8zIHiwAD9pgZXWByGYjwwDG0pE2ty3kj-fDXrOewq53Rg6ygBatsAGLy5=s0-br30"
+  },
+  {
+   "p": "com.desmos.calculator",
+   "name": "Desmos Graphing Calculator",
+   "c": "מחשבונים",
+   "n": "2026-11-30",
+   "d": "לחקור במתמטיקה עם Desmos! פונקציות עלילה, ליצור טבלאות, להוסיף מחוונים, ועוד.",
+   "icon": "https://play-lh.googleusercontent.com/0XIdUexS8PBUJCrxOzrsNus5vRC1I72JmeKUivvUvJBqJo1P3MmK7QXRA6cPNUSoBlXoDNWNxUkEjEMLdhgc4Y8=s0-br30"
+  },
+  {
+   "p": "com.wolfram.android.alpha",
+   "name": "WolframAlpha Classic",
+   "c": "מחשבונים",
+   "n": "2026-11-30",
+   "d": "חשב, ידע, שיעורי בית",
+   "icon": "https://play-lh.googleusercontent.com/pmZb-rbUOXxWua_0gBhUBttfPWCTA68XI7tCPA13kg0q3cG61mC17I6qdwy5zlNd5vy7LqUiVD-NI6XfKx0YQ_Q=s0-br30"
+  },
+  {
+   "p": "com.box.android",
+   "name": "Box",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "כוחו של תוכן + בינה מלאכותית עם פלטפורמת ניהול תוכן חכמה",
+   "icon": "https://play-lh.googleusercontent.com/VdHgiAJATO7I2ixAM0w2OV0rDWCbebLnN-9Z90m-jpZiTXutskGKsZqOXzBzvgUTz-dqwjXvzFv61XeUyXcIcbs=s0-br30"
+  },
+  {
+   "p": "com.nextcloud.client",
+   "name": "Nextcloud",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "אפליקציית אנדרואיד Nextcloud מאפשר לך לגשת לכל הקבצים שלך על Nextcloud שלך.",
+   "icon": "https://play-lh.googleusercontent.com/foHKt28L_XaFkesyN8WgVjSkmbqkrlEh0vk-rGNidQmQD9sqOi_OySCr1U-cH4X3hS7LAFl0B9ejpaAk9tzQ=s0-br30"
+  },
+  {
+   "p": "com.pcloud.pcloud",
+   "name": "pCloud: Cloud Storage",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "גש לשיתוף הקבצים שלך, תמונות וסרטוני גיבוי, נגן שמע מובנה",
+   "icon": "https://play-lh.googleusercontent.com/rBqQQI6-TnIVeNBwIrKIRq97OZWwTte0ZYGfggDf8hSI6itZFuGXlwfOf2dsFPx3kndcxJ7QyF2nz_Pkoby2Qg=s0-br30"
+  },
+  {
+   "p": "com.amazon.clouddrive.photos",
+   "name": "Amazon Photos: Photo & Video",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "חברי פריים מקבלים אחסון תמונות ברזולוציה מלאה ללא הגבלה + אחסון וידאו של 5 ג'יגה-בייט",
+   "icon": "https://play-lh.googleusercontent.com/rB_nbtBTBuZ1yqOB7wHm15sdNce0MzmPpPxuxmRJ9_1l11PzFzfPhqh_PwQpzbY3ByZF7XVTWMW8Ji1-M2WYIQ=s0-br30"
+  },
+  {
+   "p": "me.proton.android.drive",
+   "name": "Proton Drive: Cloud Storage",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "Secure backup and cloud storage for photos and files. Private and encrypted.",
+   "icon": "https://play-lh.googleusercontent.com/6JTFbU73WUQHtk4w032X2CYuKSOT6tXaVzEo3CV1sRjfTyOuVYJgMknovN25-ZdPvFsayIXa0_qrQ2a9ENuj=s0-br30"
+  },
+  {
+   "p": "com.synology.dsdrive",
+   "name": "Synology Drive",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "לגשת ולנהל בקלות קבצים ב- Drive Synology שלך בדרכים",
+   "icon": "https://play-lh.googleusercontent.com/M6CE2frwUBCgPEIAlmq0JNVTseOi6pHKgjYTWCU7WQZx6kqBjR4CC3WhK-3ARu6VVd4XwbsET5KoETYni1iT=s0-br30"
+  },
+  {
+   "p": "com.synology.DSfile",
+   "name": "DS file",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "קובץ DS מאפשר לגשת לקבצים על NAS Synology עם מכשירי אנדרואיד.",
+   "icon": "https://play-lh.googleusercontent.com/3tQcTMxbpHf2g9QRJVcDOpjyYQ57pDBhCX_pMbIMFLspR7zWyLYaOrhnChE0rz-to5lyEypSQAlgT-vlM4Ql=s0-br30"
+  },
+  {
+   "p": "com.tresorit.mobile",
+   "name": "Tresorit",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "שירות אחסון ענן מוצפן לסנכרון ושיתוף מסמכים חסויים",
+   "icon": "https://play-lh.googleusercontent.com/cfjHuEVjvk4mYIHQqti_tUsOQUdwiejuCuYPzU5zeFIySwboU8nJ_jpDxqXiyOIwn41d4LGFUAGelgFziFSA6g=s0-br30"
+  },
+  {
+   "p": "com.icedrive.app",
+   "name": "Icedrive: Secure Cloud Storage",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "אחסון מאובטח בענן עם גיבוי תמונות, סטרימינג ושיתוף",
+   "icon": "https://play-lh.googleusercontent.com/spYnwgX6r1asD4PM1SQEySUPL3ovQXUSu18zdwSqARGCuc9jrdBdrPB1ekM9GuM_cq8iOufOvi3KkkzXi6Q24mg=s0-br30"
+  },
+  {
+   "p": "com.owncloud.android",
+   "name": "ownCloud",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "הוסף שרת ownCloud עכשיו וקבל את הענן שלך, הנתונים שלך, בדרך שלך!",
+   "icon": "https://play-lh.googleusercontent.com/YsL1RXpxoJc9gx-V-VN0rsJTJba4hGGMiAhgzj-LXh6KeGP7QpVtwo6lHb2GVR1uZKg-W_nBEfXVjITlJ-aMMQ=s0-br30"
+  },
+  {
+   "p": "com.livedrive",
+   "name": "Livedrive",
+   "c": "אחסון בענן",
+   "n": "2026-11-30",
+   "d": "גבה את המדיה והמסמכים שלך וגשת אליהם תוך כדי תנועה",
+   "icon": "https://play-lh.googleusercontent.com/ONzgBouzE2xJdJjDmWpkL3yHVwigCdxZe3FRQmXt04NjHtLuqTqSAzwK-cXzZi2HaLymQGQ4YPUfTC03DDnW=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.bard",
+   "name": "Google Gemini",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "כותבים, מתכננים, לומדים ועוד - בשיחות עם עוזר אישי מבוסס-AI מבית Google",
+   "icon": "https://play-lh.googleusercontent.com/C64IqPWyFoCZzXVxXVl0Y6mliiNlG_sZJsqul-SBvk9ZL0wJHlU0Eho2wvsBHhho0FT5XQtH55RVGerIwXF_MA=s0-br30",
+   "f": 1,
+   "pop": 1
+  },
+  {
+   "p": "com.openai.chatgpt",
+   "name": "ChatGPT",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "עוזר הבינה המלאכותית שלך לכתיבה, חיפוש, יצירת תמונות ועוד",
+   "icon": "https://play-lh.googleusercontent.com/T9J8e9oxxPd600j_KPM4KK2GHfNpUpGBdTy8lHPXBXpOUfGusRuZXj0UMgFNrP8we6LVt9V-AibEgcLootE6VK4=s0-br30",
+   "ads": 1,
+   "f": 1
+  },
+  {
+   "p": "com.anthropic.claude",
+   "name": "Claude by Anthropic",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "צ'אט עם בינה מלאכותית: עוזר הכתיבה החכם שלך, מחולל הבינה המלאכותית ושותף הקידוד.",
+   "icon": "https://play-lh.googleusercontent.com/YeFCFSW5LkBVdsEAL_fjzxDxTbhKz31j1uZUfDbSaCeM0t4Bi3SqyHTWzWsUsZnbwjofXhYajitG_gr2_B2xil8=s0-br30",
+   "f": 1
+  },
+  {
+   "p": "com.google.android.apps.labs.language.tailwind",
+   "name": "Gemini Notebook",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "להבין הכל בעזרת עוזר מחקר AI מותאם אישית",
+   "icon": "https://play-lh.googleusercontent.com/gQAp2_D_utKEdDI4Nr6_We5DAl2y7kPzoBKo8IE36rSDZyM_R5emL_t9zG4wHop8iMbFHzDVMlYKNTNSnzPCVw=s0-br30"
+  },
+  {
+   "p": "ai.mistral.chat",
+   "name": "Vibe by Mistral (ex-Le Chat)",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "סוכן הבינה המלאכותית שלך למשימות ארוכות טווח, שולט בידע ובכלים שלך.",
+   "icon": "https://play-lh.googleusercontent.com/gTnubt5PMO7sRxNDcxkaNMFYWhxOnzPJtboQy_8FyeKhW4tgLnCThMtJFfdpwEO0DBWGAKvrMh8xCN6DpBZ6=s0-br30"
+  },
+  {
+   "p": "com.grammarly.android.keyboard",
+   "name": "Grammarly-AI Writing Assistant",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "מגיה בינה מלאכותית - דקדוק, איות, סימני פיסוק, אוצר מילים ושטף באנגלית",
+   "icon": "https://play-lh.googleusercontent.com/HEXOyemb8fZ1MKGaqKLtrVEsX3fx2We5HeLyY1X2WG37LEiI6EgXNaik6lJ8qi1AoIuXB4QBUtPE5SvQ4u_q=s0-br30"
+  },
+  {
+   "p": "com.deepl.mobiletranslator",
+   "name": "DeepL Translate",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "תרגם ליותר מ-100 שפות עם מתרגם הבינה המלאכותית המדויק ביותר בעולם.",
+   "icon": "https://play-lh.googleusercontent.com/ZDpFUCFasEhQPdTToEnUj-RhLpMoPg4ZZTzb2TELmtzg8w0452YQaoVb32W2KsnXO1ITbBgBoRSE1NqjnV-yuQ=s0-br30"
+  },
+  {
+   "p": "com.microsoft.translator",
+   "name": "Microsoft Translator",
+   "c": "בינה מלאכותית",
+   "n": "2026-11-30",
+   "d": "תרגם מעל 100 שפות",
+   "icon": "https://play-lh.googleusercontent.com/XlNAPG1rLYea512qWHiiFLAa__PPxICmdxn3HgzML1OL3GuySiNSkOua1rGP_SoNVOzuXPkR1SBShWqRL7Xy1Pc=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.recorder",
+   "name": "רשמקול",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "האודיו שלך, עכשיו עם היכולות של AI",
+   "icon": "https://play-lh.googleusercontent.com/Ek8WD_0JmEqezNGbwzw1AdtsJomBhgE9qFwmsvMBZSoWygtPIU12YuOtJXWuUg5y4C1aKFH7xxUdppTQsKj8sw=s0-br30"
+  },
+  {
+   "p": "com.samsung.android.app.notes",
+   "name": "Samsung Notes",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "Samsung Notes יכול ליצור ולערוך מסמכים ולשתף פעולה עם אחרים",
+   "icon": "https://play-lh.googleusercontent.com/z_o9Zbkp-r2ZU6_Erc2zNnrJDaD0rSa2mxX90Ucg77VzdTaCJvPj_RWywsT1NcRwBNAZffOM66PYkuOhBqwRlg=s0-br30"
+  },
+  {
+   "p": "com.sec.android.app.voicenote",
+   "name": "Voice Recorder",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "- רשמקול עבור סדרת סמסונג גלקסי",
+   "icon": "https://play-lh.googleusercontent.com/uVWEzzHK5u1zEJ0fMJCOtXcV-7Dee4XBbnk0aIiqyN4GrI6PVGMJgqVdTIMbLi-0pg9mmmZQ6zWhLtmIIzZ9oA=s0-br30"
+  },
+  {
+   "p": "com.sec.android.app.clockpackage",
+   "name": "Clock",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אפליקציית השעון מספקת תכונות מעורר, שעון עולמי, שעון עצר וטיימר.",
+   "icon": "https://play-lh.googleusercontent.com/v82mOq12GpRscsMyVlu9Rou4b1qf0FZdmRFqHpjYN_yaXgYiL8RdAPHsonZcCbZ6q5KXmvSJeNKPlDmnmun9OQ=s0-br30"
+  },
+  {
+   "p": "com.lastpass.lpandroid",
+   "name": "LastPass Password Manager",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "הסיסמה האחרונה שתצטרך אי פעם.",
+   "icon": "https://play-lh.googleusercontent.com/F_9QbgEZE8ZKm11xWtWnf8k2QjBRUT26iXPiHsgCU6mOSEahn6NfTEknocDcn2R5Iz39032rmIUOj_-pTYq88w=s0-br30"
+  },
+  {
+   "p": "com.onepassword.android",
+   "name": "1Password: Password Manager",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אחסן את הסיסמאות, כרטיסי האשראי, ההערות ועוד בצורה מאובטחת עם 1Password",
+   "icon": "https://play-lh.googleusercontent.com/3ckBn4bE0VULcacvvTJxnC4nHLIgMa81ZaQOCvZ0K4ygNir1VoArIlnrAPcSZhh2BwPLbQrJrxuMJO-SYEnjcB4=s0-br30"
+  },
+  {
+   "p": "keepass2android.keepass2android",
+   "name": "Keepass2Android Password Safe",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "Keepass2Android הוא מנהל סיסמאות התואם ל- KeePass",
+   "icon": "https://play-lh.googleusercontent.com/fZfbSqYEXlR5E7bUIF8c1T42AtXES08RPVUE2JCx_zSqFE3drpTBm3xINtFBaukZah_3mj1V3saMOaqnLzb8Og=s0-br30"
+  },
+  {
+   "p": "com.sec.android.app.myfiles",
+   "name": "Samsung My Files",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "מנהל קבצים כדי לגשת לקבצים או לתיקיות במכשיר שלך",
+   "icon": "https://play-lh.googleusercontent.com/l7M0nbEvTXcmqxVHJ0lGVc9nDEWGtMSb759oa3Mhjctp-6QgbAYZ4ufhTzAIqKbIJhqw1soyqaR9-TM9oFi3=s0-br30"
+  },
+  {
+   "p": "com.samsung.android.calendar",
+   "name": "Samsung Calendar",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "תכנן את החיים שלך בתבונה בעזרת Samsung Calendar!",
+   "icon": "https://play-lh.googleusercontent.com/svYPOxOnLB4GNn0mEtyukPJxKbAyc3PthMo7x12BlMv-OjRhxUY8L2SK4tQYd7HwpfZ6K0XqEkIEiLWZzTW2_Zk=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.wellbeing",
+   "name": "שימוש חכם בדיגיטל",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "יוצאים למנוחה מהדיגיטל ומתנתקים בקלות רבה יותר",
+   "icon": "https://play-lh.googleusercontent.com/9APJv6KO-eTs8Q9o9DxTIewt5-umcEb5mrCzyl_qAIwMmejz6NR-SlyObazND8NXFeJNYXO6KNPCp8oEXzHs3g=s0-br30"
+  },
+  {
+   "p": "com.simplemobiletools.notes.pro",
+   "name": "הערות פשוט מקצועי",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "מתכנן פשוט: צור הערות, גיבוי ורשימות מטלות עם כלי מהיר לתזכורת הערות",
+   "icon": "https://play-lh.googleusercontent.com/HZtlGp_vMduPLsfe_TSc_gjqr9w5xPvj4mTsq2CTdMIoDWagUj4tD_3VLqJrlmxsxnFpXGPuZRjEEddi4uhVTg=s0-br30"
+  },
+  {
+   "p": "com.simplemobiletools.calendar.pro",
+   "name": "Simple Calendar Pro",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "יומן ללא פרסומות. ניהול פגישות, תזכורות אירועים ועוד",
+   "icon": "https://play-lh.googleusercontent.com/2FuAC_xqR9zzixyMOVEMahOHtsbMurIBEfFqJuKpciDTc532AOSUcWs1EiXoc5o5mspcAOLdtCPhDsqihWD29Q=s0-br30"
+  },
+  {
+   "p": "com.simplemobiletools.filemanager.pro",
+   "name": "Simple File Manager Pro",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אפליקציה קלה לניהול הקבצים שלך ללא פרסומות, תוך כיבוד הפרטיות והאבטחה שלך",
+   "icon": "https://play-lh.googleusercontent.com/7cbAKqSLnyC85wa-E8nZ5hWGa4rT0l3ChJBHHyyeCmrf9FHeCWVbpX8LIBZaUtV_B2OYoWagHdUChQcL3Wzl=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.accessibility.voiceaccess",
+   "name": "Voice Access",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "מספק נגישות ידי קול עבור מיחשוב נייד ללא שימוש בידיים.",
+   "icon": "https://play-lh.googleusercontent.com/QuX3iglvEMZEyDVWhU7ZnAe20ICoewciOZ3OR3zLxDgKssNJ_6bmTlJ0EuBWUyHXydZvg0dKS2U4qBRac39Q=s0-br30"
+  },
+  {
+   "p": "com.google.android.marvin.talkback",
+   "name": "‏תכונות הנגישות של Android",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "‏כולל TalkBack, תפריט הנגישות ועוד.",
+   "icon": "https://play-lh.googleusercontent.com/__M2xXbFt3-lVoh4CzC9wy-wbLjrmDBJlnRFfpqy5T_eRqw6WwN14beqoN7o3qrP1qAewDL07HY-Kw6ca-1B=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.accessibility.maui.actionblocks",
+   "name": "Action Blocks",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "הקל על פעולות שגרתיות באמצעות לחצנים הניתנים להתאמה אישית על גבי מסך הבית שלך.",
+   "icon": "https://play-lh.googleusercontent.com/FaVo8a3TdPcW0HOzkczotkZFHKGb2ftfUuqp2kx7ppalayF9ZOPzD0FuANNCo_BkHJ1Kg2g11xzb_X_WRb36NA=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.kids.familylink",
+   "name": "‏Family Link ב-Google",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "‏מדריכים את הילדים בעזרת הכלים להורים ב-Family Link.",
+   "icon": "https://play-lh.googleusercontent.com/2maornX-tj7jrb7np7kzYRrojkNIWVdY5OR5d__eeGeMWX4RPrMA0KxCsKq53OpLpl8KcjtWoOPE8_Ut8Oc-=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.chromecast.app",
+   "name": "Google Home",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "‏הגדרה ובקרה של מכשירים תואמים של Nest,‏ Chromecast ו-Google Home.",
+   "icon": "https://play-lh.googleusercontent.com/Y35Iso7Wf1by9qyzQ0971DtYaQooYt1k5cdDCuDu_pEP-1arRaIjpeUR9lOIoiK6hqgR6eklcWucoZbbZc1PlEA=s0-br30"
+  },
+  {
+   "p": "com.sec.android.easyMover",
+   "name": "Samsung Smart Switch Mobile",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "במכשירי Galaxy, היישום Smart Switch Mobile מותקן כברירת מחדל.(Galaxy S7/S8/S9)",
+   "icon": "https://play-lh.googleusercontent.com/GK0YM6uxb10kBT92GunL-y2GSC0eeh3YjEKDhfAVbPb1vkbUMtXx0jmqS_gbUSE3B2yt4WCqmlVvT1N_UcGDFw=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.restore",
+   "name": "Android Switch",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אפשר להעתיק אפליקציות ופריטים אחרים ממכשיר Android או iOS®‎",
+   "icon": "https://play-lh.googleusercontent.com/hJwnALW0TZLlfmJ5ccwSXLIux_r335b5n14M3l5lSTE7f0coa0h5tfirW33ltEDv3_qArLlr9714UQhWjaiVqw=s0-br30"
+  },
+  {
+   "p": "com.samsung.android.oneconnect",
+   "name": "SmartThings",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "שליטת הטלוויזיות החכמות של סמסונג, מכשירים, ו SmartThings התקנים תואמים",
+   "icon": "https://play-lh.googleusercontent.com/JMDtJtWg8xjxpUCHnzeUnFISA4ZJbsvwC_iNWuQkjMcQsO4joLewD-lgRA3Rwet8HYgcoma3qKQeQGFLS57D7Q=s0-br30"
+  },
+  {
+   "p": "com.google.android.apps.tasks",
+   "name": "Google Tasks",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "קל להיות עם יד על הדופק עם Google Tasks, כחלק מ-Google Workspace.",
+   "icon": "https://play-lh.googleusercontent.com/CHgl9nsIJn7g-QeUk-08KGHk0baiEsK3buBTVnOpatdFfF5HFzgbiGliR1lt8jRv29sYJQ0HQlDmlz544oMdDQ=s0-br30"
+  },
+  {
+   "p": "com.accuweather.android",
+   "name": "תחזית מזג האוויר : AccuWeather",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "AccuWeather - קבל מזג מקומי, 15 ימי תחזית, מפות רדאר ועוד הרבה יותר!",
+   "icon": "https://play-lh.googleusercontent.com/wdQXBFb3I1NgNpRzJo9tMHJuV9P069NR5GJ2J7w8eX_SVarWLRarca-6MiemrDbnSqDQflFzvzjSG2smlwe39TQ=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.google.android.apps.weather",
+   "name": "Weather",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אפליקציית מזג האוויר המשולבת והמותאמת אישית שלך עבור Pixel",
+   "icon": "https://play-lh.googleusercontent.com/GofPlba0pw2dK3-Ikm5ROeXwK3MnC8CelJRt_azT_75uQ8-9dvoDAS2zLrtdk_Z_D2jyZ8hXIfzVj1Rnhnioo2Y=s0-br30"
+  },
+  {
+   "p": "com.hp.printercontrol",
+   "name": "HP",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "הגדר, הדפס וקבל תמיכה - במקום אחד",
+   "icon": "https://play-lh.googleusercontent.com/zI-V09mhI1jZoRIHgTJ9FJ8KN02NKoOYC787uRFbS9e0UQzwkXR_2DojHB4qWj1vFvh289S-gC1RRE0wMBYM4Q=s0-br30"
+  },
+  {
+   "p": "epson.print",
+   "name": "Epson iPrint",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "להדפיס בכל עת, בכל מקום למדפסות Epson מטלפון אנדרואיד או מחשב הלוח.",
+   "icon": "https://play-lh.googleusercontent.com/TW0WfOs1k8CAjtinEeeTL4qE1Zfue8p68XOLLED_QLxNyNgGJ04QiBxwvFoC6xqpqksNTASHR60PYCuzlY7Obro=s0-br30"
+  },
+  {
+   "p": "jp.co.canon.bsd.ad.pixmaprint",
+   "name": "Canon PRINT",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "Canon PRINT היא אפליקציה נלווית למדפסת Canon שלך.",
+   "icon": "https://play-lh.googleusercontent.com/ukBVlVBz2wbJKh-bCGhdId5vjJAF9Eu1Bfjb7KAB4yRC5ysD2kwXdx_TQlNG7tQVLzOkCKr_k9X0gh8tyn6n=s0-br30",
+   "ads": 1
+  },
+  {
+   "p": "com.brother.mfc.brprint",
+   "name": "Brother iPrint&Scan",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "Brother iPrint&Scan מאפשר לך להדפיס ולסרוק בקלות תמונות/מסמכים/דפי אינטרנט.",
+   "icon": "https://play-lh.googleusercontent.com/pyHjQFkCALtLmw1QubX9PAEZdUQEX3KimB5BnMHn6xCv0HtSTcacc4tDu6VAV1wr0MSzAy8NV5H-JkSOH84Byw=s0-br30"
+  },
+  {
+   "p": "com.authy.authy",
+   "name": "Twilio Authy Authenticator",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "הגן על כל החשבונות שלך עם אפליקציית האימות הדו-גורמי Authy",
+   "icon": "https://play-lh.googleusercontent.com/zSwzBRRZ2ZRStFCCeDUnlcvdy8lhzwp6268PPQ1pgzEDDs70rzs7QjPBP7qnkD3X9s4IJMIA6nEZOHcd7PI-zg=s0-br30"
+  },
+  {
+   "p": "com.okta.android.auth",
+   "name": "Okta Verify",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "Okta MFA",
+   "icon": "https://play-lh.googleusercontent.com/t1uQDLhvRlH2W31wglaIkyRujsngFFW6YGUTGDQhUmgIiqjKyF5IA6E8Y1J6Yw_HqScT5hwiJhO-F5MnyeNdaw=s0-br30"
+  },
+  {
+   "p": "com.duosecurity.duomobile",
+   "name": "Duo Mobile",
+   "c": "כלים",
+   "n": "2026-11-30",
+   "d": "אבטחה פשוטה",
+   "icon": "https://play-lh.googleusercontent.com/zAtw4oGSFqBCDK-AkJnX8r1CPzhvM-0xDGbaCHBsFnBasDxlTqga-KLG3HZdNRy6YBPO7w_3F9OKFJOjZmrZ=s0-br30"
+  },
+  {
+   "p": "org.videolan.vlc",
+   "name": "VLC for Android",
+   "c": "מוזיקה ושמע",
+   "n": "2026-11-30",
+   "d": "VLC for Android is the best open source video and music player, fast and easy!",
+   "icon": "https://play-lh.googleusercontent.com/BG5YwziGHjh0wvWg6VO9c3iprYa3vFww1CnNqPvFszUVxcY4yB29dy7t2jsLwwI4jAqX08_--12FmMxgNG1JFg=s0-br30"
+  },
+  {
+   "p": "com.maxmpz.audioplayer",
+   "name": "Poweramp Music Player",
+   "c": "מוזיקה ושמע",
+   "n": "2026-11-30",
+   "d": "נגן המוזיקה האולטימטיבי לאנדרואיד עם אקולייזר ובוסט באס",
+   "icon": "https://play-lh.googleusercontent.com/-21ASw97RWIu-CnDVbEEtTrfVIDqpfhY4eofgk5aT98q4E8jnrMVxNqI0J7JYgRTkHjoOoWM58ScUzu30cxevQ=s0-br30"
+  },
+  {
+   "p": "com.overdrive.mobile.android.libby",
+   "name": "Libby: Read Library Books",
+   "c": "מוזיקה ושמע",
+   "n": "2026-11-30",
+   "d": "קראו רבי מכר של ספרים אלקטרוניים והאזינו לסיפורי שמע מהספרייה המקומית שלכם.",
+   "icon": "https://play-lh.googleusercontent.com/lpBK-GpPRCNO9LUUVUFC4P2aB8J2B0c44au6XmLEu-wPlZKSPwvUK2U0rqQthkUlsBHgoBCnnS_p8mvH9fwCFw=s0-br30"
+  },
+  {
+   "p": "com.ups.mobile.android",
+   "name": "UPS",
+   "c": "ממשלה ושירותים",
+   "n": "2026-11-30",
+   "d": "שלח, עקוב, מצא מיקום או קבל הצעת מחיר עם UPS. בכל עת. בְּכָל מָקוֹם.",
+   "icon": "https://play-lh.googleusercontent.com/Qt2j0OtImOSNmAgn_7q_k25gloByYWv-VfoEW5IDXJAFU7O4KP3IHv83JDK2Ps7tphDH8SVRjg4M8dF_DgP-=s0-br30",
+   "ads": 1
   }
  ]
 }

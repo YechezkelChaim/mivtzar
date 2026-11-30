@@ -752,7 +752,7 @@ const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google
   open_store: "פתיחה זמנית", open_all: "פתיחה זמנית", storeapp: "בקשה להוספת אפליקציה לחנות" };
 
 // ----- אישורים זמניים (חד-פעמיים): המנהל קובע משך ותוקף מימוש; הזמן מתחיל רק כשהלקוח לוחץ "הפעל עכשיו" -----
-const GRANT_MINS = [15, 30, 60, 120];
+const GRANT_MINS = [5, 10, 15, 30, 60, 120];
 const REDEEM = [["שעה", 1], ["4 שעות", 4], ["יום", 24], ["שבוע", 168]];
 async function giveGrant(deviceId, type, mins, redeemHours, requestId) {
   const rid = (requestId || ("g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6))).replace(/[^A-Za-z0-9_]/g, "");

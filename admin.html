@@ -918,7 +918,7 @@ $("back").onclick = () => { if (unsubDev) unsubDev(); unsubDev = null; show("hom
 function render() {
   const s = cur.settings || {};
   $("dname").textContent = cur.name || "מכשיר";
-  $("dinfo").textContent = `${cur.model || ""} · גרסת מבצר ${cur.version || "?"} · ${ago(cur.lastSeen)}`;
+  $("dinfo").textContent = `${cur.model || ""} · גרסת מבצר ${cur.version || "?"}`;
   document.querySelector('[data-top="customerCanManage"]').checked = !!cur.customerCanManage;
   $("plusst").textContent = plusActive(cur)
     ? "✓ " + planLabel(cur) + ". חיפוש בגוגל, הגנה בוואטסאפ, בקשות אישור ובחירת מצב תמונות פתוחים."

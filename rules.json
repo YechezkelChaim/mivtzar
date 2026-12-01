@@ -1,1 +1,7 @@
-{"version": 2, "words": ["zzqtestword"], "phrases": ["zzq test phrase"], "blockDomains": [], "allowDomains": []}
+{
+ "version": 3,
+ "words": [],
+ "phrases": [],
+ "blockDomains": [],
+ "allowDomains": []
+}

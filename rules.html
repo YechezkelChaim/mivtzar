@@ -43,6 +43,16 @@
     <textarea id="phrases"></textarea>
   </div>
   <div class="card">
+    <h2>חלקי מילים אסורים (נגד עקיפות)</h2>
+    <p>חלק מילה בכל שורה, 4 אותיות ומעלה. נתפס גם כשמפרידים אותו ברווחים או בסימנים, למשל: pornh</p>
+    <textarea id="stems"></textarea>
+  </div>
+  <div class="card">
+    <h2>חיפושים שמותרים תמיד (לתיקון חסימה שגויה)</h2>
+    <p>חיפוש שלם בכל שורה. חיפוש שזהה בדיוק לאחד מהם לא ייחסם לפי המילים והצירופים.</p>
+    <textarea id="allowq"></textarea>
+  </div>
+  <div class="card">
     <h2>דומיינים חסומים תמיד</h2>
     <p>דומיין בכל שורה, בלי https. נחסמים גם כל תתי־הדומיינים.</p>
     <textarea id="block"></textarea>
@@ -71,7 +81,7 @@ const OWNER = "YechezkelChaim", REPO = "mivtzar", PATH = "rules.json";
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${PATH}?t=`;
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
 const $ = id => document.getElementById(id);
-let current = { version: 0, words: [], phrases: [], blockDomains: [], allowDomains: [] };
+let current = { version: 0, words: [], phrases: [], stems: [], allowQueries: [], blockDomains: [], allowDomains: [] };
 let sha = null;
 
 const lines = t => [...new Set(t.split("\n").map(x => x.trim()).filter(Boolean))];
@@ -80,7 +90,7 @@ const say = (t, cls) => { $("msg").textContent = t; $("msg").className = "msg " 
 function validate(o) {
   const dom = /^[a-z0-9.-]+\.[a-z0-9-]+$/;
   const err = [];
-  for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) {
+  for (const k of ["words", "phrases", "stems", "allowQueries", "blockDomains", "allowDomains"]) {
     if (o[k].length > 20000) err.push(k + ": יותר מ־20000 פריטים");
     for (const x of o[k]) if (x.length > 120) err.push(k + ": ערך ארוך מ־120 תווים");
   }
@@ -93,6 +103,8 @@ function collect() {
     version: current.version + 1,
     words: lines($("words").value),
     phrases: lines($("phrases").value),
+    stems: lines($("stems").value),
+    allowQueries: lines($("allowq").value),
     blockDomains: lines($("block").value).map(x => x.toLowerCase()),
     allowDomains: lines($("allow").value).map(x => x.toLowerCase()),
   };
@@ -101,6 +113,8 @@ function collect() {
 function fill(o) {
   $("words").value = o.words.join("\n");
   $("phrases").value = o.phrases.join("\n");
+  $("stems").value = (o.stems || []).join("\n");
+  $("allowq").value = (o.allowQueries || []).join("\n");
   $("block").value = o.blockDomains.join("\n");
   $("allow").value = o.allowDomains.join("\n");
   $("cur").textContent = `גרסה ${o.version} · ${o.words.length} מילים · ${o.phrases.length} צירופים · ${o.blockDomains.length} דומיינים חסומים · ${o.allowDomains.length} אתרים מאושרים נוספים`;
@@ -110,7 +124,7 @@ async function load() {
   try {
     const r = await fetch(RAW + Date.now());
     current = await r.json();
-    for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) current[k] = current[k] || [];
+    for (const k of ["words", "phrases", "stems", "allowQueries", "blockDomains", "allowDomains"]) current[k] = current[k] || [];
     fill(current);
   } catch (e) { $("cur").textContent = "לא ניתן לטעון את הקובץ"; }
 }
@@ -152,7 +166,7 @@ $("back").onclick = async () => {
   if (!f.ok) { say("לא ניתן לקרוא את הגרסה הקודמת", "err"); return; }
   const prev = JSON.parse(decodeURIComponent(escape(atob((await f.json()).content.replace(/\n/g, "")))));
   prev.version = current.version + 1;
-  for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) prev[k] = prev[k] || [];
+  for (const k of ["words", "phrases", "stems", "allowQueries", "blockDomains", "allowDomains"]) prev[k] = prev[k] || [];
   await put(prev, "rules rollback to previous content as v" + prev.version);
 };
 

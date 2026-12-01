@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>כללי סינון – מבצר</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --text:#1a1d29; --muted:#5f6577; --blue:#1f4fa3; --orange:#f28c1f; --red:#c62828; --green:#1b7a3c; --line:#dfe3ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12151d; --card:#1b1f2b; --text:#eef0f6; --muted:#9aa2b8; --line:#2c3243; } }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,"Segoe UI",Arial,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:16px; }
+  h1 { font-size:22px; margin:8px 0 4px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  h2 { font-size:16px; margin:0 0 6px; }
+  p, label { color:var(--muted); font-size:14px; line-height:1.5; }
+  textarea, input { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; background:var(--bg); color:var(--text); }
+  textarea { min-height:90px; direction:ltr; text-align:left; }
+  button { background:var(--blue); color:#fff; border:0; border-radius:8px; padding:10px 16px; font:inherit; cursor:pointer; margin-top:8px; }
+  button.alt { background:var(--orange); } button:disabled { opacity:.5; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  .msg { margin-top:8px; font-size:14px; } .ok { color:var(--green); } .err { color:var(--red); }
+  .count { font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>כללי סינון מרחוק</h1>
+  <p>הכללים נשמרים בקובץ rules.json בריפו של מבצר, והאפליקציות מורידות אותם לבד בכל פתיחה (בדרך כלל תוך דקות). אין צורך בגרסה חדשה.</p>
+
+  <div class="card">
+    <h2>מצב נוכחי</h2>
+    <div id="cur" class="count">טוען…</div>
+  </div>
+
+  <div class="card">
+    <h2>מילים אסורות בחיפוש</h2>
+    <p>מילה בכל שורה. מילה אחת מהרשימה חוסמת את החיפוש.</p>
+    <textarea id="words"></textarea>
+  </div>
+  <div class="card">
+    <h2>צירופים אסורים בחיפוש</h2>
+    <p>צירוף בכל שורה, למשל: ילדות רעות</p>
+    <textarea id="phrases"></textarea>
+  </div>
+  <div class="card">
+    <h2>דומיינים חסומים תמיד</h2>
+    <p>דומיין בכל שורה, בלי https. נחסמים גם כל תתי־הדומיינים.</p>
+    <textarea id="block"></textarea>
+  </div>
+  <div class="card">
+    <h2>אתרים מאושרים נוספים</h2>
+    <p>דומיין בכל שורה. נוסף לרשימה המאושרת, אבל לא עוקף חסימת קטגוריה או חסימה שלמעלה.</p>
+    <textarea id="allow"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>שמירה</h2>
+    <p>השמירה מעלה את הקובץ ל־GitHub. כדי לשמור צריך אסימון גישה אישי של GitHub עם הרשאת כתיבה לריפו mivtzar בלבד. הוא נשאר בדפדפן הזה בלבד ולא נשמר. אל תשתף אותו.</p>
+    <label for="tok">אסימון GitHub</label>
+    <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+    <div class="row">
+      <button id="check">בדיקת תקינות</button>
+      <button id="save" class="alt">שמירה ופרסום</button>
+      <button id="back" class="alt" style="background:#666">שחזור הגרסה הקודמת</button>
+    </div>
+    <div id="msg" class="msg"></div>
+  </div>
+</main>
+<script>
+const OWNER = "YechezkelChaim", REPO = "mivtzar", PATH = "rules.json";
+const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${PATH}?t=`;
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+const $ = id => document.getElementById(id);
+let current = { version: 0, words: [], phrases: [], blockDomains: [], allowDomains: [] };
+let sha = null;
+
+const lines = t => [...new Set(t.split("\n").map(x => x.trim()).filter(Boolean))];
+const say = (t, cls) => { $("msg").textContent = t; $("msg").className = "msg " + (cls || ""); };
+
+function validate(o) {
+  const dom = /^[a-z0-9.-]+\.[a-z0-9-]+$/;
+  const err = [];
+  for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) {
+    if (o[k].length > 20000) err.push(k + ": יותר מ־20000 פריטים");
+    for (const x of o[k]) if (x.length > 120) err.push(k + ": ערך ארוך מ־120 תווים");
+  }
+  for (const d of [...o.blockDomains, ...o.allowDomains]) if (!dom.test(d.toLowerCase())) err.push("דומיין לא תקין: " + d);
+  return err;
+}
+
+function collect() {
+  return {
+    version: current.version + 1,
+    words: lines($("words").value),
+    phrases: lines($("phrases").value),
+    blockDomains: lines($("block").value).map(x => x.toLowerCase()),
+    allowDomains: lines($("allow").value).map(x => x.toLowerCase()),
+  };
+}
+
+function fill(o) {
+  $("words").value = o.words.join("\n");
+  $("phrases").value = o.phrases.join("\n");
+  $("block").value = o.blockDomains.join("\n");
+  $("allow").value = o.allowDomains.join("\n");
+  $("cur").textContent = `גרסה ${o.version} · ${o.words.length} מילים · ${o.phrases.length} צירופים · ${o.blockDomains.length} דומיינים חסומים · ${o.allowDomains.length} אתרים מאושרים נוספים`;
+}
+
+async function load() {
+  try {
+    const r = await fetch(RAW + Date.now());
+    current = await r.json();
+    for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) current[k] = current[k] || [];
+    fill(current);
+  } catch (e) { $("cur").textContent = "לא ניתן לטעון את הקובץ"; }
+}
+
+$("check").onclick = () => {
+  const o = collect(), e = validate(o);
+  e.length ? say(e.join(" · "), "err") : say(`תקין. השמירה תפרסם גרסה ${o.version}.`, "ok");
+};
+
+async function put(obj, msg) {
+  const tok = $("tok").value.trim();
+  if (!tok) { say("חסר אסימון GitHub", "err"); return; }
+  const h = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" };
+  const g = await fetch(API, { headers: h });
+  if (!g.ok) { say("שגיאת גישה ל־GitHub (" + g.status + "). בדוק את האסימון.", "err"); return; }
+  sha = (await g.json()).sha;
+  const body = { message: msg, sha, branch: "main", content: btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 1)))) };
+  const p = await fetch(API, { method: "PUT", headers: h, body: JSON.stringify(body) });
+  if (!p.ok) { say("השמירה נכשלה (" + p.status + ")", "err"); return; }
+  current = obj; fill(obj);
+  say("נשמר ופורסם. האפליקציות יקבלו את זה בפתיחה הבאה.", "ok");
+}
+
+$("save").onclick = async () => {
+  const o = collect(), e = validate(o);
+  if (e.length) { say(e.join(" · "), "err"); return; }
+  await put(o, "rules v" + o.version);
+};
+
+// שחזור: מעלה את תוכן הקובץ הקודם בהיסטוריה של GitHub כגרסה חדשה (version גבוה יותר, כדי שהאפליקציות יקבלו אותו)
+$("back").onclick = async () => {
+  const tok = $("tok").value.trim();
+  if (!tok) { say("חסר אסימון GitHub", "err"); return; }
+  const h = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" };
+  const c = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?path=${PATH}&per_page=2`, { headers: h });
+  const list = c.ok ? await c.json() : [];
+  if (list.length < 2) { say("אין גרסה קודמת לשחזור", "err"); return; }
+  const f = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}?ref=${list[1].sha}`, { headers: h });
+  if (!f.ok) { say("לא ניתן לקרוא את הגרסה הקודמת", "err"); return; }
+  const prev = JSON.parse(decodeURIComponent(escape(atob((await f.json()).content.replace(/\n/g, "")))));
+  prev.version = current.version + 1;
+  for (const k of ["words", "phrases", "blockDomains", "allowDomains"]) prev[k] = prev[k] || [];
+  await put(prev, "rules rollback to previous content as v" + prev.version);
+};
+
+load();
+</script>
+</body>
+</html>

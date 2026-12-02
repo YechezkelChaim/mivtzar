@@ -216,6 +216,14 @@
       <p class="muted">סטנדרטי: כל מה שלא מאושר חסום, והלקוח מבקש ממך. אישי: הלקוח בוחר בעצמו אילו אפליקציות פתוחות (הרשימה נשארת בטלפון שלו). מסנני התוכן – תמונות, חיפוש בגוגל, וואטסאפ ואתרים – פועלים בשני המסלולים. המעבר מתעדכן בטלפון לבד, בלי התקנה מחדש.</p>
     </div>
     <div class="card">
+      <h2>פרופיל סינון תמונות</h2>
+      <p id="profilest"></p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="sec" data-profile="men">גברים (ברירת מחדל)</button><button class="sec" data-profile="women">נשים</button>
+      </div>
+      <p class="muted">רלוונטי רק ל-Chrome הרגיל (רמה 2, מבצר פלוס). בדפדפן מבצר אין שינוי. גברים: טשטוש תמונות עם אנשים, כמו היום. נשים: אין טשטוש לפי זיהוי אנשים; נשארת בדיקת צניעות (תוכן מיני ופורנוגרפי מטושטש), ובאתרי חנויות (ביגוד, הנעלה, אופנה וכל חנות) מותר גם לבוש חשוף יותר. כל האתרים והחיפושים הבעייתיים נשארים חסומים, וגם תוכן מיני ופורנוגרפי בחנויות. הלקוח לא יכול לשנות את זה בעצמו, והשינוי מתעדכן בטלפון לבד.</p>
+    </div>
+    <div class="card">
       <h2>מצב ההגנה במכשיר</h2>
       <p id="healthst"></p>
     </div>
@@ -983,6 +991,11 @@ function render() {
   $("trackst").textContent = "המסלול הפעיל: " + (tr === "personal" ? "מבצר אישי" : "מבצר סטנדרטי")
     + (cur.trackActive && cur.trackActive !== tr ? " (במכשיר עדיין: " + (cur.trackActive === "personal" ? "אישי" : "סטנדרטי") + " – יתעדכן כשהטלפון יתחבר)" : "");
   document.querySelectorAll("[data-track]").forEach(b => { b.className = b.dataset.track === tr ? "" : "sec"; });
+  // פרופיל תמונות
+  const pf = cur.profile === "women" ? "women" : "men";
+  $("profilest").textContent = "הפרופיל הפעיל: " + (pf === "women" ? "נשים" : "גברים")
+    + (cur.profileActive && cur.profileActive !== pf ? " (במכשיר עדיין: " + (cur.profileActive === "women" ? "נשים" : "גברים") + " – יתעדכן כשהטלפון יתחבר)" : "");
+  document.querySelectorAll("[data-profile]").forEach(b => { b.className = b.dataset.profile === pf ? "" : "sec"; });
   // תקינות
   const hn = (cur.healthNote || "").split(",").filter(x => x && x !== "ok");
   $("healthst").textContent = cur.healthAt
@@ -1039,6 +1052,12 @@ document.querySelectorAll("[data-track]").forEach(b => b.onclick = async () => {
   const t = b.dataset.track;
   if (!confirm("להעביר את \"" + (cur.name || "המכשיר") + "\" למסלול " + (t === "personal" ? "מבצר אישי" : "מבצר סטנדרטי") + "? השינוי יתעדכן בטלפון לבד.")) return;
   await save({ track: t, trackAt: Date.now() });
+});
+
+document.querySelectorAll("[data-profile]").forEach(b => b.onclick = async () => {
+  const t = b.dataset.profile;
+  if (!confirm("להעביר את \"" + (cur.name || "המכשיר") + "\" לפרופיל " + (t === "women" ? "נשים" : "גברים") + "? השינוי יתעדכן בטלפון לבד.")) return;
+  await save({ profile: t, profileAt: Date.now() });
 });
 
 async function save(fields) {

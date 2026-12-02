@@ -755,7 +755,7 @@ $("notifOn").onclick = async () => {
   beep();
   updateNotifBox();
 };
-const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google Play", remove: "הסרת מבצר", plus: "הצטרפות למבצר פלוס",
+const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google Play", remove: "הסרת מבצר", plus: "הצטרפות למבצר פלוס", profile: "מסלול נשים (Chrome)",
   open_store: "פתיחה זמנית", open_all: "פתיחה זמנית", storeapp: "בקשה להוספת אפליקציה לחנות" };
 
 // ----- אישורים זמניים (חד-פעמיים): המנהל קובע משך ותוקף מימוש; הזמן מתחיל רק כשהלקוח לוחץ "הפעל עכשיו" -----
@@ -824,6 +824,19 @@ function watchRequests() {
           } catch (e) { alert("לא הצליח: " + e.message); }
         };
         el.querySelector("button[data-no]").before(ok);
+      }
+      if (r.type === "profile") {
+        el.querySelectorAll("button[data-ms]").forEach(b => b.remove());
+        const ok = document.createElement("button");
+        ok.textContent = "אישור – מסלול נשים";
+        ok.onclick = async () => {
+          try {
+            await updateDoc(doc(db, "devices", r.deviceId), { profile: "women", profileAt: Date.now() });
+            await updateDoc(doc(db, "requests", r.id), { status: "approved", durationMs: -1, answeredAt: Date.now() });
+          } catch (e) { alert("לא הצליח: " + e.message); }
+        };
+        el.querySelector("button[data-no]").before(ok);
+        el.querySelector(".w").textContent = (r.reason ? "סיבה: " + r.reason + " · " : "") + "אישור יעביר את המכשיר לפרופיל נשים ב-Chrome (אפשר להחזיר לגברים בכרטיס המכשיר).";
       }
       if (r.type === "remove") {
         el.querySelectorAll("button[data-ms]").forEach(b => b.remove());

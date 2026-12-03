@@ -1015,8 +1015,11 @@ function render() {
   // מסלול ללקוח (קישורים בלבד / רגיל)
   const hasModel = cur.browseLinks !== undefined;
   const isPlusNow = planLabel(cur) !== "בסיס";
-  $("blinks").checked = hasModel ? !!cur.browseLinks : false;
-  $("bsearch").checked = hasModel ? !!cur.browseSearch : false;
+  // סימון שעוד לא נשמר לא נדרס בעדכון חי של המכשיר
+  if (window.__bdirtyId !== cur.id) {
+    $("blinks").checked = hasModel ? !!cur.browseLinks : false;
+    $("bsearch").checked = hasModel ? !!cur.browseSearch : false;
+  }
   $("bsearch").disabled = !isPlusNow || !$("blinks").checked;
   $("planst").textContent = !hasModel ? "לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו."
     : !cur.browseLinks ? "המצב שהוגדר: סגור (בלי קישורים ובלי חיפוש)."
@@ -1084,11 +1087,13 @@ document.querySelectorAll("[data-track]").forEach(b => b.onclick = async () => {
   await save({ track: t, trackAt: Date.now() });
 });
 
-$("blinks").onchange = () => { if (!$("blinks").checked) $("bsearch").checked = false; $("bsearch").disabled = !$("blinks").checked || planLabel(cur) === "בסיס"; };
+$("blinks").onchange = () => { window.__bdirtyId = cur.id; if (!$("blinks").checked) $("bsearch").checked = false; $("bsearch").disabled = !$("blinks").checked || planLabel(cur) === "בסיס"; };
+$("bsearch").onchange = () => { window.__bdirtyId = cur.id; };
 $("bsave").onclick = async () => {
   const links = $("blinks").checked, search = links && $("bsearch").checked && planLabel(cur) !== "בסיס";
   const txt = !links ? "סגור (בלי קישורים ובלי חיפוש)" : search ? "קישורים וחיפוש" : "קישורים בלבד";
   if (!confirm("להגדיר את \"" + (cur.name || "המכשיר") + "\" למצב: " + txt + "? הלקוח יקבל התראה, והשינוי יתעדכן בטלפון לבד.")) return;
+  window.__bdirtyId = null;
   await save({ browseLinks: links, browseSearch: search, browseAt: Date.now() });
 };
 

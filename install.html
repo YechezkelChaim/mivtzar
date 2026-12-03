@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת מבצר – צעד אחרי צעד</title>
+<meta name="description" content="מדריך התקנה עצמית של מבצר, בעברית פשוטה. בערך 5 דקות, בלי ידע בטלפונים.">
+<meta name="theme-color" content="#123572">
+<style>
+  :root { --navy:#06122B; --blue:#1E4FA3; --blue2:#123572; --orange:#F28C1E; --text:#1A1F2B; --muted:#4E5769; --bg:#F4F6FA; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,-apple-system,'Segoe UI',Arial,'Noto Sans Hebrew',sans-serif; background:var(--bg); color:var(--text); line-height:1.7; font-size:18px; }
+  .hero { background: radial-gradient(circle at 70% 20%, var(--blue) 0%, var(--navy) 75%); color:#fff; padding:32px 16px 40px; text-align:center; }
+  .wrap { max-width:640px; margin:0 auto; padding:0 16px; }
+  h1 { font-size:34px; margin:0 0 6px; font-weight:900; }
+  .sub { color:#DCE4F7; margin:0 0 22px; }
+  .btn { display:inline-block; background:var(--orange); color:var(--text); font-weight:900; font-size:22px; text-decoration:none; padding:16px 32px; border-radius:16px; min-height:48px; }
+  .step { background:#fff; border-radius:18px; padding:18px 18px 14px; margin:16px 0; box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  .step h2 { font-size:21px; margin:0 0 6px; color:var(--blue2); }
+  .num { display:inline-flex; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; align-items:center; justify-content:center; font-weight:900; margin-left:10px; }
+  .tip { background:#FFF4E5; border-right:5px solid var(--orange); padding:10px 14px; border-radius:10px; margin:10px 0; font-size:16px; }
+  p { margin:6px 0; }
+  .small { color:var(--muted); font-size:15px; }
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>התקנת מבצר</h1>
+  <p class="sub">בערך 5 דקות. בכל מסך בטלפון לוחצים מה שכתוב כאן, והאפליקציה מובילה אתכם הלאה.</p>
+  <a class="btn" href="https://github.com/YechezkelChaim/mivtzar/releases/latest/download/mivtzar.apk">⬇ הורדת מבצר</a>
+</div></header>
+
+<main class="wrap">
+  <div class="tip"><b>לפני שמתחילים:</b> צריך נעילת מסך בטלפון (קוד או תבנית), ואינטרנט. אם ההתקנה נתקעת, אפשר לשלוח לנו הודעה בוואטסאפ עם צילום מסך.</div>
+
+  <div class="step"><h2><span class="num">1</span>הורדה והתקנה</h2>
+    <p>לוחצים על "הורדת מבצר" למעלה. כשהטלפון שואל, לוחצים <b>"הורדה"</b> ואז <b>"פתיחה"</b>.</p>
+    <p>אם כתוב "מסיבות אבטחה הטלפון לא מאפשר להתקין": לוחצים <b>"הגדרות"</b>, מפעילים את המתג <b>"אפשר ממקור זה"</b>, חוזרים אחורה, ולוחצים <b>"התקנה"</b>.</p>
+    <p>אם מופיעה אזהרה של Google Play Protect: לוחצים <b>"פרטים נוספים"</b> ואז <b>"התקן בכל זאת"</b>. זו האפליקציה שלנו, והיא חתומה.</p>
+  </div>
+
+  <div class="step"><h2><span class="num">2</span>פתיחת מבצר ולחיצה על "הגדרה מהירה"</h2>
+    <p>אחרי ההתקנה לוחצים <b>"פתיחה"</b>. מבצר תתחיל לבד את ההגדרה, ותוביל אתכם צעד אחרי צעד. בכל מסך של הטלפון יש הוראה קצרה על המסך של מבצר.</p>
+  </div>
+
+  <div class="step"><h2><span class="num">3</span>סינון אתרים (VPN)</h2>
+    <p>יופיע חלון של הטלפון. לוחצים <b>"אישור"</b>. זה לא VPN חיצוני: הכול נשאר בטלפון.</p>
+  </div>
+
+  <div class="step"><h2><span class="num">4</span>חסימת אפליקציות (נגישות)</h2>
+    <p>זה השלב הארוך, ופעם אחת בלבד. מבצר פותחת את ההגדרות.</p>
+    <p><b>אם אפשר להפעיל את המתג:</b> מפעילים ולוחצים "אישור".</p>
+    <p><b>אם המתג אפור או כתוב "הגדרה מוגבלת" (אנדרואיד 13 ומעלה):</b> זה נורמלי כי ההתקנה היתה מקובץ. לוחצים "אישור" על ההודעה, חוזרים, ונכנסים ל"פרטי האפליקציה" של מבצר. לוחצים על שלוש הנקודות ⋮ למעלה, בוחרים <b>"אפשר הגדרות מוגבלות"</b>, ואז חוזרים ומפעילים את המתג.</p>
+    <div class="tip">מבצר מזהה לבד כשהצעד הושלם וממשיכה לבא. אין צורך להתחיל מחדש.</div>
+  </div>
+
+  <div class="step"><h2><span class="num">5</span>הגנה מפני הסרה</h2>
+    <p>לוחצים <b>"הפעלת אפליקציית ניהול"</b>. זה רק מונע הסרה בטעות, ולא נותן למבצר גישה להודעות או תמונות.</p>
+  </div>
+
+  <div class="step"><h2><span class="num">✔</span>סיימתם</h2>
+    <p>כשמופיע "הטלפון מוגן", אפשר להשתמש. עדכונים עתידיים מגיעים לבד: כשיש גרסה חדשה לוחצים <b>"עדכן עכשיו"</b>. בפעם הראשונה הטלפון יבקש אישור חד-פעמי, ואחר כך לא יצטרכו לעשות כלום.</p>
+    <p class="small">כל ההגדרות וההרשאות נשמרות בעדכון.</p>
+  </div>
+</main>
+</body>
+</html>

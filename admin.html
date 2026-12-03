@@ -216,6 +216,14 @@
       <p class="muted">סטנדרטי: כל מה שלא מאושר חסום, והלקוח מבקש ממך. אישי: הלקוח בוחר בעצמו אילו אפליקציות פתוחות (הרשימה נשארת בטלפון שלו). מסנני התוכן – תמונות, חיפוש בגוגל, וואטסאפ ואתרים – פועלים בשני המסלולים. המעבר מתעדכן בטלפון לבד, בלי התקנה מחדש.</p>
     </div>
     <div class="card">
+      <h2>גלישה בדפדפן מבצר</h2>
+      <p id="planst"></p>
+      <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="blinks"> קישורים: נפתחים אתרים שאישרת</label>
+      <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="bsearch"> תיבת חיפוש בגוגל (מבצר פלוס בלבד, ורק כשקישורים דלוקים)</label>
+      <button id="bsave">שמירה</button>
+      <p class="muted">התקנה חדשה: שני המתגים כבויים והגלישה סגורה. קישורים בלבד: רק אתרים שאישרת, בלי תיבת חיפוש. כבויים שניהם: הלקוח לא יכול לפתוח שום קישור (מתאים לילד). בכל המצבים הגלישה בדפדפן מבצר עם הסינון והטשטוש המחמירים. לקוח קיים שלא הוגדר כאן ממשיך בדיוק כמו קודם. הלקוח מקבל התראה כשהמצב משתנה, והמעבר מתעדכן בטלפון לבד.</p>
+    </div>
+    <div class="card">
       <h2>פרופיל סינון תמונות</h2>
       <p id="profilest"></p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1004,6 +1012,15 @@ function render() {
   $("trackst").textContent = "המסלול הפעיל: " + (tr === "personal" ? "מבצר אישי" : "מבצר סטנדרטי")
     + (cur.trackActive && cur.trackActive !== tr ? " (במכשיר עדיין: " + (cur.trackActive === "personal" ? "אישי" : "סטנדרטי") + " – יתעדכן כשהטלפון יתחבר)" : "");
   document.querySelectorAll("[data-track]").forEach(b => { b.className = b.dataset.track === tr ? "" : "sec"; });
+  // מסלול ללקוח (קישורים בלבד / רגיל)
+  const hasModel = cur.browseLinks !== undefined;
+  const isPlusNow = planLabel(cur) !== "בסיס";
+  $("blinks").checked = hasModel ? !!cur.browseLinks : false;
+  $("bsearch").checked = hasModel ? !!cur.browseSearch : false;
+  $("bsearch").disabled = !isPlusNow || !$("blinks").checked;
+  $("planst").textContent = !hasModel ? "לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו."
+    : !cur.browseLinks ? "המצב שהוגדר: סגור (בלי קישורים ובלי חיפוש)."
+    : cur.browseSearch && isPlusNow ? "המצב שהוגדר: קישורים וחיפוש." : "המצב שהוגדר: קישורים בלבד.";
   // פרופיל תמונות
   const pf = cur.profile === "women" ? "women" : "men";
   $("profilest").textContent = "הפרופיל הפעיל: " + (pf === "women" ? "נשים" : "גברים")
@@ -1066,6 +1083,14 @@ document.querySelectorAll("[data-track]").forEach(b => b.onclick = async () => {
   if (!confirm("להעביר את \"" + (cur.name || "המכשיר") + "\" למסלול " + (t === "personal" ? "מבצר אישי" : "מבצר סטנדרטי") + "? השינוי יתעדכן בטלפון לבד.")) return;
   await save({ track: t, trackAt: Date.now() });
 });
+
+$("blinks").onchange = () => { if (!$("blinks").checked) $("bsearch").checked = false; $("bsearch").disabled = !$("blinks").checked || planLabel(cur) === "בסיס"; };
+$("bsave").onclick = async () => {
+  const links = $("blinks").checked, search = links && $("bsearch").checked && planLabel(cur) !== "בסיס";
+  const txt = !links ? "סגור (בלי קישורים ובלי חיפוש)" : search ? "קישורים וחיפוש" : "קישורים בלבד";
+  if (!confirm("להגדיר את \"" + (cur.name || "המכשיר") + "\" למצב: " + txt + "? הלקוח יקבל התראה, והשינוי יתעדכן בטלפון לבד.")) return;
+  await save({ browseLinks: links, browseSearch: search, browseAt: Date.now() });
+};
 
 document.querySelectorAll("[data-profile]").forEach(b => b.onclick = async () => {
   const t = b.dataset.profile;

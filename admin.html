@@ -71,6 +71,8 @@
   .bmeta { font-size:12px; color:var(--muted); }
   .thread textarea { min-height:70px; direction:rtl; font-family:inherit; }
   .newmsg { border-color:var(--orange)!important; }
+  details.adv summary { cursor:pointer; font-weight:700; font-size:17px; }
+  details.adv[open] summary { margin-bottom:10px; }
   .secbar { align-items:center; gap:10px; margin:4px 0 12px; }
   .secbar button { width:auto; margin:0; padding:8px 14px; }
   .secbar h2 { margin:0; font-size:20px; font-weight:800; }
@@ -147,7 +149,7 @@
     <section class="hide" data-sec="gifts">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>קודי מתנה למבצר פלוס</h2></div>
     <div class="card">
-            <p class="muted">קוד שנותנים ללקוח (למשל לנסיינים). הלקוח מקיש אותו במבצר ← "הצטרפות למבצר פלוס" ← "יש לי קוד", ומקבל את מבצר פלוס כמו במנוי. כל קוד – לטלפון אחד. "ביטול" סוגר את המנוי של מי שהשתמש בקוד.</p>
+            <p class="muted">קוד שנותנים ללקוח (למשל לנסיינים). הלקוח מקיש אותו במבצר ← "פרטים ובקשה" ← "יש לי קוד", ומקבל את מבצר פלוס. כל קוד – לטלפון אחד. "ביטול" מבטל את מבצר פלוס למי שהשתמש בקוד.</p>
       <div class="row"><input type="text" id="pnote" placeholder="למי הקוד (לא חובה)" aria-label="למי הקוד (לא חובה)"></div>
       <button id="pnew">יצירת קוד חדש</button>
       <div class="msg" id="pmsg2"></div>
@@ -188,9 +190,9 @@
     <div class="card">
       <h2>מבצר פלוס</h2>
       <p id="plusst"></p>
-      <p class="muted">מנוי בתשלום יופעל וייעצר לבד, לפי התשלום (כשתחובר מערכת התשלום). כאן – רק מתנה, למי שאתה רוצה.</p>
+      <p class="muted">מפעיל או מבטל את מבצר פלוס למכשיר הזה.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button data-plus="-1">מבצר פלוס במתנה</button><button class="danger" data-plus="0">ביטול המתנה</button>
+        <button data-plus="-1">הפעלת מבצר פלוס</button><button class="danger" data-plus="0">ביטול מבצר פלוס</button>
       </div>
     </div>
     <div class="card">
@@ -201,27 +203,27 @@
       </div>
     </div>
     <div class="card">
-      <h2>הסרת מבצר</h2>
+      <h2>אישור להסרת מבצר מהטלפון</h2>
       <p id="remst"></p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="danger" data-rem="5">אישור הסרה ל-5 דקות</button><button class="danger" data-rem="30">אישור הסרה ל-30 דקות</button>
       </div>
     </div>
     <div class="card">
-      <h2>מסלול הגנה</h2>
+      <h2>סוג מבצר: מי מנהל את האפליקציות</h2>
       <p id="trackst"></p>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="sec" data-track="standard">מבצר סטנדרטי</button><button class="sec" data-track="personal">מבצר אישי</button>
       </div>
-      <p class="muted">סטנדרטי: כל מה שלא מאושר חסום, והלקוח מבקש ממך. אישי: הלקוח בוחר בעצמו אילו אפליקציות פתוחות (הרשימה נשארת בטלפון שלו). מסנני התוכן – תמונות, חיפוש בגוגל, וואטסאפ ואתרים – פועלים בשני המסלולים. המעבר מתעדכן בטלפון לבד, בלי התקנה מחדש.</p>
+      <p class="muted">סטנדרטי: מה שלא אושר חסום, והלקוח מבקש ממך. אישי: הלקוח בוחר בעצמו אילו אפליקציות פתוחות. הסינון של תמונות, חיפוש, וואטסאפ ואתרים פועל בשניהם.</p>
     </div>
     <div class="card">
-      <h2>גלישה בדפדפן מבצר</h2>
+      <h2>מסלול גלישה</h2>
       <p id="planst"></p>
       <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="blinks"> קישורים: נפתחים אתרים שאישרת</label>
       <label style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="bsearch"> תיבת חיפוש בגוגל (מבצר פלוס בלבד, ורק כשקישורים דלוקים)</label>
       <button id="bsave">שמירה</button>
-      <p class="muted">התקנה חדשה: שני המתגים כבויים והגלישה סגורה. קישורים בלבד: רק אתרים שאישרת, בלי תיבת חיפוש. כבויים שניהם: הלקוח לא יכול לפתוח שום קישור (מתאים לילד). בכל המצבים הגלישה בדפדפן מבצר עם הסינון והטשטוש המחמירים. לקוח קיים שלא הוגדר כאן ממשיך בדיוק כמו קודם. הלקוח מקבל התראה כשהמצב משתנה, והמעבר מתעדכן בטלפון לבד.</p>
+      <p class="muted">שני המתגים כבויים: הגלישה סגורה (ברירת המחדל בהתקנה חדשה). קישורים בלבד: נפתחים רק אתרים שאישרת. קישורים וחיפוש: גם חיפוש בגוגל. הלקוח מקבל התראה כשהמסלול משתנה.</p>
     </div>
     <div class="card">
       <h2>פרופיל סינון תמונות</h2>
@@ -229,7 +231,7 @@
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="sec" data-profile="men">גברים (ברירת מחדל)</button><button class="sec" data-profile="women">נשים</button>
       </div>
-      <p class="muted">רלוונטי רק ל-Chrome הרגיל (רמה 2, מבצר פלוס). בדפדפן מבצר אין שינוי. גברים: טשטוש תמונות עם אנשים, כמו היום. נשים: אין טשטוש לפי זיהוי אנשים; נשארת בדיקת צניעות (תוכן מיני ופורנוגרפי מטושטש), ובאתרי חנויות (ביגוד, הנעלה, אופנה וכל חנות) מותר גם לבוש חשוף יותר. כל האתרים והחיפושים הבעייתיים נשארים חסומים, וגם תוכן מיני ופורנוגרפי בחנויות. הלקוח לא יכול לשנות את זה בעצמו, והשינוי מתעדכן בטלפון לבד.</p>
+      <p class="muted">חל רק על Chrome עם טשטוש (מבצר פלוס). בדפדפן מבצר אין שינוי. גברים: טשטוש תמונות עם אנשים. נשים: בלי טשטוש לפי אנשים, אבל נשארת בדיקת צניעות, ובאתרי חנויות מותר לבוש חשוף יותר. אתרים וחיפושים בעייתיים נשארים חסומים. הלקוח לא יכול לשנות את זה בעצמו.</p>
     </div>
     <div class="card">
       <h2>מצב ההגנה במכשיר</h2>
@@ -269,21 +271,18 @@
       <button id="saveapps">שמירה</button>
     </div>
     <div class="msg" id="dmsg"></div>
-    <div class="card">
-      <h2>ביטול אישורים</h2>
-      <p>מבטל במכשיר את כל האישורים שניתנו לאפליקציות ולאתרים (גם "לתמיד"). המכשיר מתעדכן תוך כרבע שעה לכל היותר, או מיד כשהלקוח פותח את מבצר.</p>
+    <details class="card adv">
+      <summary>פעולות מתקדמות (ביטול אישורים, כיבוי הגנה, הסרה מהרשימה)</summary>
+      <h2>ביטול כל האישורים</h2>
+      <p>מבטל במכשיר את כל האישורים שניתנו לאפליקציות ולאתרים (גם "לתמיד"). המכשיר מתעדכן תוך כרבע שעה, או מיד כשהלקוח פותח את מבצר.</p>
       <button class="danger" id="revoke">ביטול כל האישורים במכשיר</button>
-    </div>
-    <div class="card">
-      <h2>שחרור המכשיר</h2>
-      <p id="relst">למשל כשהמנוי הסתיים: הסינון וחסימת האפליקציות נכבים, ההגנה מפני הסרה מתבטלת, והלקוח יכול להסיר את מבצר. המכשיר מתעדכן כשהוא מחובר לאינטרנט, תוך כרבע שעה לכל היותר.</p>
+      <h2 style="margin-top:18px">כיבוי ההגנה (שחרור המכשיר)</h2>
+      <p id="relst">הסינון וחסימת האפליקציות נכבים, ההגנה מפני הסרה מתבטלת, והלקוח יכול להסיר את מבצר. המכשיר מתעדכן תוך כרבע שעה, כשהוא מחובר לאינטרנט.</p>
       <button class="danger" id="rel">שחרור המכשיר</button>
-    </div>
-    <div class="card">
-      <h2>הסרת המכשיר מהניהול</h2>
-      <p>המכשיר ימשיך לעבוד עם ההגדרות האחרונות שלו, אבל לא יופיע כאן. כדי לכבות לו את ההגנה – קודם "שחרור המכשיר".</p>
+      <h2 style="margin-top:18px">הסרה מרשימת המכשירים</h2>
+      <p>רק מוחק את המכשיר מהרשימה כאן. ההגנה בטלפון לא נכבית, והוא ימשיך לעבוד עם ההגדרות האחרונות. כדי לכבות לו את ההגנה, קודם "שחרור המכשיר".</p>
       <button class="danger" id="del">הסרה מהרשימה</button>
-    </div>
+    </details>
   </div>
 </main>
 
@@ -544,7 +543,7 @@ function watchPromos() {
         const b = document.createElement("button");
         b.className = "danger"; b.textContent = "ביטול";
         b.onclick = async () => {
-          if (!confirm("לבטל את הקוד " + r.id + "?" + (r.usedBy ? " המנוי של מי שהשתמש בו ייסגר." : ""))) return;
+          if (!confirm("לבטל את הקוד " + r.id + "?" + (r.usedBy ? " מבצר פלוס של מי שהשתמש בו יבוטל." : ""))) return;
           try {
             await updateDoc(doc(db, "promo", r.id), { revoked: true, revokedAt: Date.now() });
             if (r.usedBy) await updateDoc(doc(db, "devices", r.usedBy), { promoCode: "" }).catch(() => {});
@@ -763,7 +762,7 @@ $("notifOn").onclick = async () => {
   beep();
   updateNotifBox();
 };
-const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google Play", remove: "הסרת מבצר", plus: "הצטרפות למבצר פלוס", profile: "מסלול נשים (Chrome)",
+const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google Play", remove: "הסרת מבצר", plus: "בקשה למבצר פלוס", profile: "פרופיל נשים (Chrome)",
   open_store: "פתיחה זמנית", open_all: "פתיחה זמנית", storeapp: "בקשה להוספת אפליקציה לחנות" };
 
 // ----- אישורים זמניים (חד-פעמיים): המנהל קובע משך ותוקף מימוש; הזמן מתחיל רק כשהלקוח לוחץ "הפעל עכשיו" -----
@@ -836,7 +835,7 @@ function watchRequests() {
       if (r.type === "profile") {
         el.querySelectorAll("button[data-ms]").forEach(b => b.remove());
         const ok = document.createElement("button");
-        ok.textContent = "אישור – מסלול נשים";
+        ok.textContent = "אישור – פרופיל נשים";
         ok.onclick = async () => {
           try {
             await updateDoc(doc(db, "devices", r.deviceId), { profile: "women", profileAt: Date.now() });
@@ -976,7 +975,7 @@ function render() {
   $("rel").className = cur.released ? "" : "danger";
   $("relst").textContent = cur.released
     ? "✓ המכשיר משוחרר: ההגנה כבויה והלקוח יכול להסיר את מבצר. \"החזרה לשירות\" מחזירה את ההגנה (הלקוח יצטרך לפתוח את מבצר)."
-    : "למשל כשהמנוי הסתיים: הסינון וחסימת האפליקציות נכבים, ההגנה מפני הסרה מתבטלת, והלקוח יכול להסיר את מבצר. המכשיר מתעדכן כשהוא מחובר לאינטרנט, תוך כרבע שעה לכל היותר.";
+    : "הסינון וחסימת האפליקציות נכבים, ההגנה מפני הסרה מתבטלת, והלקוח יכול להסיר את מבצר. המכשיר מתעדכן כשהוא מחובר לאינטרנט, תוך כרבע שעה לכל היותר.";
   const box = $("sets");
   box.innerHTML = "";
   SETTINGS.forEach(o => {
@@ -1116,7 +1115,7 @@ $("saveapps").onclick = () => save({ "settings.blockedApps": [...new Set([
   ...$("extraapps").value.split(/\s+/).map(x => x.trim()).filter(x => /^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$/.test(x))])] });
 document.querySelectorAll("[data-plus]").forEach(b => b.onclick = async () => {
   const on = b.dataset.plus === "-1";
-  if (!on && !confirm("לבטל את המתנה של מבצר פלוס ב\"" + (cur.name || "המכשיר") + "\"? חיפוש בגוגל, וואטסאפ ובקשות ייסגרו.")) return;
+  if (!on && !confirm("לבטל את מבצר פלוס ב\"" + (cur.name || "המכשיר") + "\"? חיפוש בגוגל, וואטסאפ ובקשות ייסגרו.")) return;
   if (on) await save({ plusUntil: -1 });
   else {
     if (cur.promoCode) await updateDoc(doc(db, "promo", cur.promoCode), { revoked: true, revokedAt: Date.now() }).catch(() => {});

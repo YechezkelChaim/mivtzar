@@ -136,6 +136,18 @@
   #dmsg:not(:empty) { position:fixed; bottom:84px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff; padding:10px 18px; border-radius:12px; z-index:60; max-width:90vw; box-shadow:0 6px 20px rgba(0,0,0,.25); }
   #dmsg.ok, #dmsg.err { color:#fff; }
   #back { background:none; border:0; color:var(--blue); padding:4px 2px; margin:0 0 8px; font-weight:700; font-size:16px; }
+  .field { margin:14px 0 4px; }
+  .fl { display:block; font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips button { margin:0; padding:8px 14px; border-radius:20px; border:1.5px solid #D5DCE8; background:#fff; color:var(--text); font-size:14.5px; font-weight:600; }
+  .chips button.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .gsum { text-align:center; font-size:13px; color:var(--muted); margin:2px 0 0; }
+  .gh { font-size:15px; margin:18px 0 4px; padding-top:14px; border-top:1px solid var(--line); }
+  .grow { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .grow .gi { flex:1; min-width:0; } .grow .gi b { font-size:15px; } .grow small { display:block; color:var(--muted); font-size:12.5px; }
+  .gst { font-size:12.5px; font-weight:700; padding:3px 10px; border-radius:20px; background:#EEF1F5; color:var(--muted); white-space:nowrap; }
+  .gst.ok { background:#E4F4EA; color:var(--green); } .gst.warn { background:#FFF1E0; color:#B36200; }
+  .grow button { margin:0; padding:6px 12px; font-size:13px; }
 </style>
 </head>
 <body>
@@ -273,13 +285,16 @@
 
     <div class="card">
       <h2>פתיחה זמנית</h2>
-      <p class="muted">הלקוח מקבל הודעה ולוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים.</p>
-      <div class="row">
-        <select id="gtype" aria-label="מה לפתוח"><option value="open_store">חנות האפליקציות הרגילה</option><option value="open_all">כל המכשיר</option></select>
-        <select id="gmins" aria-label="משך"></select>
-        <select id="gredeem" aria-label="תוקף למימוש"></select>
-      </div>
-      <button id="ggive">שליחת אישור ללקוח</button>
+      <p class="muted">אישור חד-פעמי. הלקוח לוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים, וההגנה מפני הסרה נשארת פעילה.</p>
+      <div class="field"><span class="fl">מה לפתוח</span><div class="chips" data-for="gtype"></div></div>
+      <div class="field"><span class="fl">לכמה זמן</span><div class="chips" data-for="gmins"></div></div>
+      <div class="field"><span class="fl">הלקוח צריך להפעיל תוך</span><div class="chips" data-for="gredeem"></div></div>
+      <select id="gtype" hidden aria-label="מה לפתוח"><option value="open_store">חנות האפליקציות</option><option value="open_all">כל המכשיר</option></select>
+      <select id="gmins" hidden aria-label="משך"></select>
+      <select id="gredeem" hidden aria-label="תוקף למימוש"></select>
+      <button id="ggive" class="cta" style="margin-bottom:6px">שליחת אישור ללקוח</button>
+      <p class="gsum" id="gsum"></p>
+      <h3 class="gh">אישורים אחרונים</h3>
       <div id="grants"></div>
     </div>
 
@@ -1121,10 +1136,12 @@ function render() {
   Object.keys(gs).sort((a, b) => (gs[b].createdAt || 0) - (gs[a].createdAt || 0)).slice(0, 12).forEach(rid => {
     const g = gs[rid], state = grantState(g, gst[rid]);
     const el = document.createElement("div");
-    el.style.cssText = "border-top:1px solid #E3E8F0;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px";
-    el.innerHTML = "<div><b></b> <span class='muted'></span></div>";
+    el.className = "grow";
+    el.innerHTML = "<div class='gi'><b></b><small></small></div><span class='gst'></span>";
     el.querySelector("b").textContent = (g.label || g.type) + " · " + durLabel(Math.round((g.durationMs || 0) / 60000));
-    el.querySelector("span").textContent = "· " + state + (state === "ממתין להפעלה" && g.redeemBy ? " (לממש עד " + new Date(g.redeemBy).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) + ")" : "");
+    el.querySelector("small").textContent = state === "ממתין להפעלה" && g.redeemBy ? "אפשר להפעיל עד " + new Date(g.redeemBy).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : "";
+    const gst = el.querySelector(".gst"); gst.textContent = state;
+    gst.className = "gst " + (state === "פעיל עכשיו" ? "ok" : state === "ממתין להפעלה" ? "warn" : "");
     if (state === "ממתין להפעלה") {
       const b = document.createElement("button");
       b.className = "danger"; b.textContent = "ביטול";
@@ -1153,8 +1170,25 @@ async function loadCatalog() {
   return catalogCache;
 }
 
-GRANT_MINS.forEach(m => { const o = document.createElement("option"); o.value = m; o.textContent = durLabel(m); $("gmins").appendChild(o); });
-REDEEM.forEach(([t, h]) => { const o = document.createElement("option"); o.value = h; o.textContent = "לממש תוך " + t; if (h === 24) o.selected = true; $("gredeem").appendChild(o); });
+GRANT_MINS.forEach(m => { const o = document.createElement("option"); o.value = m; o.textContent = durLabel(m); if (m === 30) o.selected = true; $("gmins").appendChild(o); });
+REDEEM.forEach(([t, h]) => { const o = document.createElement("option"); o.value = h; o.textContent = t; if (h === 24) o.selected = true; $("gredeem").appendChild(o); });
+// בחירה בלחיצה (שבבים) במקום רשימות נפתחות. הרשימות הנסתרות נשארות מקור הערכים
+function chipify() {
+  document.querySelectorAll(".chips[data-for]").forEach(box => {
+    const sel = $(box.dataset.for);
+    box.innerHTML = "";
+    [...sel.options].forEach(o => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = o.textContent; b.dataset.v = o.value;
+      b.onclick = () => { sel.value = o.value; chipify(); };
+      b.classList.toggle("on", sel.value === o.value);
+      box.appendChild(b);
+    });
+  });
+  const lab = id => $(id).selectedOptions[0].textContent;
+  $("gsum").textContent = lab("gtype") + " · " + lab("gmins") + " · להפעלה תוך " + lab("gredeem");
+}
+chipify();
 $("ggive").onclick = async () => {
   const m = $("dmsg"); m.className = "msg";
   try { await giveGrant(cur.id, $("gtype").value, Number($("gmins").value), Number($("gredeem").value)); m.textContent = "✓ האישור נשלח. הלקוח יקבל הודעה."; m.classList.add("ok"); }

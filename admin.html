@@ -71,23 +71,71 @@
   .bmeta { font-size:12px; color:var(--muted); }
   .thread textarea { min-height:70px; direction:rtl; font-family:inherit; }
   .newmsg { border-color:var(--orange)!important; }
-  details.grp summary { cursor:pointer; font-weight:800; font-size:18px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-  details.grp summary::-webkit-details-marker { display:none; }
-  details.grp summary::after { content:"▾"; font-size:18px; color:var(--muted); transition:.15s; }
-  details.grp[open] summary::after { transform:rotate(180deg); }
-  details.grp[open] summary { margin-bottom:6px; }
-  details.grp h3 { font-size:16px; margin:18px 0 4px; padding-top:12px; border-top:1px solid var(--line); }
-  details.grp h3:first-of-type { border-top:0; padding-top:0; margin-top:8px; }
-  .chk { display:flex; gap:8px; align-items:center; margin:6px 0; }
-  .btns { display:flex; gap:6px; flex-wrap:wrap; }
-  button.link { background:none; border:0; color:var(--blue); text-decoration:underline; padding:6px 4px; margin:0; font-size:14px; }
-  #dmsg:not(:empty) { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff; padding:10px 18px; border-radius:12px; z-index:50; max-width:90vw; }
-  #dmsg.ok, #dmsg.err { color:#fff; }
   .secbar { align-items:center; gap:10px; margin:4px 0 12px; }
   .secbar button { width:auto; margin:0; padding:8px 14px; }
   .secbar h2 { margin:0; font-size:20px; font-weight:800; }
   @media (max-width:520px) { .row { flex-direction:column; align-items:stretch; } }
   @media (max-width:380px) { .tile { padding:14px 12px; min-height:120px; } .tile b { font-size:16px; } }
+  /* ----- מבנה חדש: ניווט תחתון, רשימות, בקרות בחירה ----- */
+  main { padding-bottom:96px; }
+  .card { box-shadow:0 1px 2px rgba(18,53,114,.05); border-radius:16px; }
+  .card > h2 { font-size:19px; margin:0 0 6px; }
+  #tabs { position:fixed; inset:auto 0 0 0; z-index:40; display:flex; justify-content:center; gap:2px; background:rgba(255,255,255,.94); backdrop-filter:blur(8px);
+          border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  #tabs.hide { display:none; }
+  #tabs button { position:relative; flex:1; max-width:140px; margin:0; padding:6px 4px 4px; background:none; border:0; border-radius:12px; color:var(--muted);
+                 display:flex; flex-direction:column; align-items:center; gap:2px; font-size:12px; font-weight:500; }
+  #tabs button svg { width:24px; height:24px; }
+  #tabs button.on { color:var(--blue); font-weight:700; background:#EEF3FC; }
+  .tb { position:absolute; top:2px; left:50%; margin-left:6px; min-width:18px; height:18px; padding:0 5px; border-radius:9px; background:var(--orange); color:#fff;
+        font:700 11px/18px inherit; font-style:normal; text-align:center; display:none; }
+  .tb.has { display:block; }
+  .list { padding:4px 4px; }
+  .lrow { display:flex; align-items:center; gap:12px; padding:12px; border-radius:12px; cursor:pointer; }
+  .lrow + .lrow { border-top:1px solid var(--line); border-radius:0; }
+  .lrow:hover, .lrow:focus-visible { background:#F6F8FC; outline:none; }
+  .lrow .ic { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex:none; }
+  .lrow .ic svg { width:24px; height:24px; }
+  .lrow .lt { flex:1; min-width:0; }
+  .lrow b { font-size:16px; font-weight:700; }
+  .lrow .st { font-size:14px; color:var(--muted); line-height:1.35; }
+  .lrow .cnt { display:none; min-width:26px; height:26px; padding:0 8px; border-radius:13px; background:var(--orange); color:#fff; font-weight:800; font-size:14px; align-items:center; justify-content:center; }
+  .lrow.has .cnt { display:flex; }
+  .lrow .chev { color:#9AA5B8; font-size:22px; }
+  .cta { width:100%; margin:4px 0 12px; padding:14px; font-size:17px; font-weight:700; border-radius:14px; }
+  [data-sec="reqs"] .secbar button, [data-sec="msgs"] .secbar button, [data-sec="devs"] .secbar button { display:none; }
+  .hero-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .hero-top h2 { margin:0; font-size:22px; font-weight:800; }
+  .chip { font-size:13px; font-weight:700; padding:4px 10px 4px 12px; border-radius:20px; background:#EEF1F5; color:var(--muted); white-space:nowrap; }
+  .chip:before { content:""; display:inline-block; width:8px; height:8px; border-radius:50%; background:currentColor; margin-left:6px; }
+  .chip.ok { background:#E4F4EA; color:var(--green); } .chip.warn { background:#FFF1E0; color:#B36200; } .chip.bad { background:#FBE9E7; color:var(--red); }
+  .health { margin:8px 0 0; font-weight:600; }
+  .opt { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  .card > h2 + .opt { border-top:0; }
+  .opt .ot { flex:1; min-width:0; }
+  .opt .ot b { font-size:16px; }
+  .opt .ot small { display:block; color:var(--muted); font-size:12.5px; line-height:1.35; margin-top:2px; }
+  .seg { display:flex; background:#EEF1F7; border-radius:12px; padding:3px; gap:2px; flex:none; }
+  .seg button { margin:0; padding:8px 12px; border:0; border-radius:10px; background:transparent; color:var(--muted); font-size:14px; font-weight:600; min-width:56px; }
+  .seg button.on { background:#fff; color:var(--blue); box-shadow:0 1px 3px rgba(18,53,114,.18); }
+  .seg button:disabled { opacity:.4; cursor:not-allowed; }
+  .hint { margin:-6px 0 6px; font-size:13px; color:#B36200; }
+  .hint:empty { display:none; }
+  .btns { display:flex; gap:6px; flex-wrap:wrap; }
+  button.link { background:none; border:0; color:var(--blue); text-decoration:underline; padding:6px 4px; margin:0; font-size:14px; }
+  details.sub { border-top:1px solid var(--line); padding:10px 0 0; margin-top:10px; }
+  details.sub summary, details.dz summary { cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.sub summary::-webkit-details-marker, details.dz summary::-webkit-details-marker { display:none; }
+  details.sub summary::after, details.dz summary::after { content:"▾"; color:var(--muted); transition:.15s; }
+  details[open] > summary::after { transform:rotate(180deg); }
+  details[open] > summary { margin-bottom:8px; }
+  details.dz { border-color:#F0D3CF; background:#FFFBFA; }
+  details.dz summary { color:var(--red); }
+  details.dz h3 { font-size:16px; margin:16px 0 4px; padding-top:12px; border-top:1px solid #F0D3CF; }
+  details.dz h3:first-of-type { border-top:0; padding-top:0; }
+  #dmsg:not(:empty) { position:fixed; bottom:84px; left:50%; transform:translateX(-50%); background:var(--dark); color:#fff; padding:10px 18px; border-radius:12px; z-index:60; max-width:90vw; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+  #dmsg.ok, #dmsg.err { color:#fff; }
+  #back { background:none; border:0; color:var(--blue); padding:4px 2px; margin:0 0 8px; font-weight:700; font-size:16px; }
 </style>
 </head>
 <body>
@@ -111,19 +159,17 @@
 
   <div id="home" class="hide">
     <div id="tilesView">
-      <div class="hello"><h2>שלום 👋</h2><p class="muted">מה עושים היום?</p></div>
+      <div class="hello"><h2>שלום 👋</h2><p class="muted">מה דורש אותך היום?</p></div>
       <div id="notifBox" class="card hide" style="display:flex;align-items:center;gap:12px;justify-content:space-between">
         <div><b>התראה על כל בקשה חדשה</b><div class="muted" id="notifTxt" style="margin:2px 0 0">צליל והודעה בטלפון או במחשב, כשהאתר פתוח (גם ברקע).</div></div>
         <button id="notifOn" style="width:auto;margin:0;flex:none">הפעלה</button>
       </div>
-      <div class="tiles">
-<div class="tile" role="button" tabindex="0" data-open="reqs"><span class="cnt" id="cnt-reqs"></span><span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><b>בקשות ממתינות</b><div class="st" id="st-reqs">טוען…</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="msgs"><span class="cnt" id="cnt-msgs"></span><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><b>הודעות מלקוחות</b><div class="st" id="st-msgs">טוען…</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="devs"><span class="cnt" id="cnt-devs"></span><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>המכשירים שלי</b><div class="st" id="st-devs">טוען…</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="pair"><span class="cnt" id="cnt-pair"></span><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><div><b>חיבור מכשיר חדש</b><div class="st" id="st-pair">עם קוד של 6 ספרות מהטלפון</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="store"><span class="cnt" id="cnt-store"></span><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><div><b>חנות האפליקציות</b><div class="st" id="st-store">הוספה, עריכה והסרה</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="more"><span class="cnt" id="cnt-more"></span><span class="ic c-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span><div><b>עוד</b><div class="st">קודי מתנה וקוד המנהל</div></div></div>
+      <div class="card list">
+      <div class="lrow" role="button" tabindex="0" data-open="reqs"><span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div class="lt"><b>בקשות ממתינות</b><div class="st" id="st-reqs">טוען…</div></div><span class="cnt" id="cnt-reqs"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="msgs"><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="lt"><b>הודעות מלקוחות</b><div class="st" id="st-msgs">טוען…</div></div><span class="cnt" id="cnt-msgs"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="devs"><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="lt"><b>המכשירים שלי</b><div class="st" id="st-devs">טוען…</div></div><span class="cnt" id="cnt-devs"></span><span class="chev" aria-hidden="true">‹</span></div>
       </div>
+      <button class="cta" data-open="pair">+ חיבור מכשיר חדש</button>
     </div>
     <section class="hide" data-sec="reqs">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>בקשות ממתינות</h2></div>
@@ -156,10 +202,12 @@
     </div>
     </section>
     <section class="hide" data-sec="more">
-      <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>עוד</h2></div>
-      <div class="tiles">
-<div class="tile" role="button" tabindex="0" data-open="gifts"><span class="cnt" id="cnt-gifts"></span><span class="ic c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>קודי מתנה</b><div class="st" id="st-gifts">מבצר פלוס לנסיינים</div></div></div>
-<div class="tile" role="button" tabindex="0" data-open="code"><span class="cnt" id="cnt-code"></span><span class="ic c-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M15 8l2 2"/></svg></span><div><b>קוד המנהל</b><div class="st" id="st-code">טוען…</div></div></div>
+      <div class="secbar"><h2>עוד</h2></div>
+      <div class="card list">
+      <div class="lrow" role="button" tabindex="0" data-open="store"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><div class="lt"><b>חנות האפליקציות</b><div class="st" id="st-store">הוספה, עריכה והסרה</div></div><span class="cnt" id="cnt-store"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="pair"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="lt"><b>חיבור מכשיר חדש</b><div class="st" id="st-pair">עם קוד של 6 ספרות מהטלפון</div></div><span class="cnt" id="cnt-pair"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="gifts"><span class="ic c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div class="lt"><b>קודי מתנה</b><div class="st" id="st-gifts">מבצר פלוס לנסיינים</div></div><span class="cnt" id="cnt-gifts"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="code"><span class="ic c-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M15 8l2 2"/></svg></span><div class="lt"><b>קוד המנהל</b><div class="st" id="st-code">טוען…</div></div><span class="cnt" id="cnt-code"></span><span class="chev" aria-hidden="true">‹</span></div>
       </div>
     </section>
     <section class="hide" data-sec="gifts">
@@ -198,45 +246,33 @@
   </div>
 
   <div id="device" class="hide">
-    <button class="sec" id="back">← חזרה</button>
-    <div class="card">
-      <h2 id="dname"></h2>
+    <button class="sec" id="back">→ המכשירים</button>
+    <div class="card hero">
+      <div class="hero-top"><h2 id="dname"></h2><span class="chip" id="dchip"></span></div>
       <div class="muted" id="dinfo"></div>
-      <p id="healthst"></p>
-      <p id="plusst" style="margin-bottom:0"></p>
+      <p id="healthst" class="health"></p>
     </div>
 
-    <details class="card grp">
-      <summary>גלישה וסינון</summary>
-      <h3>מסלול גלישה</h3>
-      <p id="planst"></p>
-      <label class="chk"><input type="checkbox" id="blinks"> קישורים (נפתחים אתרים שאישרת)</label>
-      <label class="chk"><input type="checkbox" id="bsearch"> חיפוש בגוגל (מבצר פלוס, רק כשקישורים דלוקים)</label>
-      <button id="bsave">שמירה</button>
-      <p class="muted">שני המתגים כבויים: הגלישה סגורה. הלקוח מקבל התראה כשהמסלול משתנה.</p>
-      <h3>פרופיל סינון תמונות</h3>
-      <p id="profilest"></p>
-      <div class="btns"><button class="sec" data-profile="men">גברים</button><button class="sec" data-profile="women">נשים</button></div>
-      <p class="muted">חל רק על Chrome עם טשטוש (מבצר פלוס).</p>
-      <h3>הגדרות</h3>
-      <div id="sets"></div>
-      <h3>אתרים חסומים ידנית</h3>
-      <textarea id="mblock" aria-label="אתרים חסומים ידנית, כתובת בכל שורה" placeholder="כתובת בכל שורה, למשל example.com"></textarea>
-      <button id="savemb">שמירה</button>
-    </details>
+    <div class="card">
+      <h2>מה הלקוח מקבל</h2>
+      <div class="opt"><div class="ot"><b>חבילה</b><small>פלוס: חיפוש בגוגל, וואטסאפ, בקשות אישור ובחירת מצב תמונות</small></div>
+        <div class="seg"><button data-plus="0">בסיס</button><button data-plus="-1">פלוס</button></div></div>
+      <p id="plusst" class="hint"></p>
+      <div class="opt"><div class="ot"><b>גלישה</b><small>סגור: בלי גלישה · קישורים: רק אתרים שאישרת · חיפוש: גם חיפוש בגוגל (בפלוס)</small></div>
+        <div class="seg" id="segbrowse"><button data-browse="closed">סגור</button><button data-browse="links">קישורים</button><button data-browse="search">וחיפוש</button></div></div>
+      <p id="planst" class="hint"></p>
+      <div class="opt"><div class="ot"><b>אפליקציות</b><small>מי מחליט אילו אפליקציות פתוחות</small></div>
+        <div class="seg"><button data-track="standard">אני</button><button data-track="personal">הלקוח</button></div></div>
+      <p id="trackst" class="hint"></p>
+      <div class="opt"><div class="ot"><b>פרופיל תמונות</b><small>חל על Chrome עם טשטוש (פלוס)</small></div>
+        <div class="seg"><button data-profile="men">גברים</button><button data-profile="women">נשים</button></div></div>
+      <p id="profilest" class="hint"></p>
+      <div class="opt"><div class="ot"><b>הלקוח משנה הגדרות</b><small>כבוי: אי אפשר לשנות כלום במכשיר (למשל מכשיר של ילד)</small></div>
+        <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח משנה הגדרות"><span></span></label></div>
+    </div>
 
-    <details class="card grp">
-      <summary>אפליקציות</summary>
-      <h3>סוג מבצר</h3>
-      <p id="trackst"></p>
-      <div class="btns"><button class="sec" data-track="standard">סטנדרטי</button><button class="sec" data-track="personal">אישי</button></div>
-      <p class="muted">סטנדרטי: מה שלא אושר חסום, והלקוח מבקש ממך. אישי: הלקוח בוחר בעצמו.</p>
-      <h3>אפליקציות חסומות</h3>
-      <div class="apps" id="apps"></div>
-      <p class="muted">אפליקציות אחרות, שם חבילה בכל שורה:</p>
-      <textarea id="extraapps" dir="ltr" aria-label="אפליקציות נוספות לחסימה, שם חבילה בכל שורה"></textarea>
-      <button id="saveapps">שמירה</button>
-      <h3>פתיחה זמנית</h3>
+    <div class="card">
+      <h2>פתיחה זמנית</h2>
       <p class="muted">הלקוח מקבל הודעה ולוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים.</p>
       <div class="row">
         <select id="gtype" aria-label="מה לפתוח"><option value="open_store">חנות האפליקציות הרגילה</option><option value="open_all">כל המכשיר</option></select>
@@ -245,21 +281,30 @@
       </div>
       <button id="ggive">שליחת אישור ללקוח</button>
       <div id="grants"></div>
-    </details>
+    </div>
 
-    <details class="card grp">
-      <summary>מבצר פלוס והלקוח</summary>
-      <h3>מבצר פלוס</h3>
-      <div class="btns"><button data-plus="-1">הפעלת מבצר פלוס</button><button class="danger" data-plus="0">ביטול מבצר פלוס</button></div>
-      <h3>הלקוח יכול לנהל</h3>
-      <div class="tog"><div><small>כבוי: במכשיר אי אפשר לשנות כלום (למשל מכשיר של ילד). דלוק: הלקוח משנה את ההגדרות המסומנות "גם הלקוח".</small></div>
-        <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח יכול לנהל"><span></span></label></div>
-      <h3>הקוד האישי של הלקוח</h3>
+    <div class="card">
+      <h2>סינון והגבלות</h2>
+      <div id="sets"></div>
+      <details class="sub"><summary>אתרים חסומים ידנית</summary>
+        <textarea id="mblock" aria-label="אתרים חסומים ידנית, כתובת בכל שורה" placeholder="כתובת בכל שורה, למשל example.com"></textarea>
+        <button id="savemb">שמירה</button>
+      </details>
+      <details class="sub"><summary>אפליקציות חסומות</summary>
+        <div class="apps" id="apps"></div>
+        <p class="muted">אפליקציות אחרות, שם חבילה בכל שורה:</p>
+        <textarea id="extraapps" dir="ltr" aria-label="אפליקציות נוספות לחסימה, שם חבילה בכל שורה"></textarea>
+        <button id="saveapps">שמירה</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>הקוד האישי של הלקוח</h2>
       <p id="cpinst"></p>
       <div class="btns"><button class="sec" id="cpinset">קביעת קוד חדש</button><button class="danger" id="cpindel">מחיקת הקוד</button></div>
-    </details>
+    </div>
 
-    <details class="card grp adv">
+    <details class="card dz">
       <summary>פעולות מתקדמות</summary>
       <h3>אישור להסרת מבצר מהטלפון</h3>
       <p id="remst"></p>
@@ -278,6 +323,13 @@
   </div>
 </main>
 
+<nav id="tabs" class="hide" aria-label="ניווט ראשי">
+  <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>בית</span></button>
+  <button data-tab="reqs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>בקשות</span><i class="tb" id="tb-reqs"></i></button>
+  <button data-tab="msgs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>הודעות</span><i class="tb" id="tb-msgs"></i></button>
+  <button data-tab="devs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>מכשירים</span></button>
+  <button data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg><span>עוד</span></button>
+</nav>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
@@ -293,11 +345,14 @@ const app = initializeApp({
 });
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
-const show = id => ["login", "home", "device"].forEach(x => $(x).classList.toggle("hide", x !== id));
+const show = id => { ["login", "home", "device"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("tabs").classList.toggle("hide", id === "login"); };
+const TABOF = { reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", pair: "more", gifts: "more", code: "more" };
+function setTab(k) { document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === k)); }
 // מסך הבית: ריבועים. לחיצה על ריבוע פותחת רק את הקטגוריה שלו
 let curSec = null;
 function secUI(key) {
   curSec = key;
+  setTab(TABOF[key] || "home");
   $("tilesView").classList.toggle("hide", !!key);
   document.querySelectorAll("[data-sec]").forEach(x => x.classList.toggle("hide", x.dataset.sec !== key));
   window.scrollTo(0, 0);
@@ -325,10 +380,16 @@ document.querySelectorAll("[data-open]").forEach(t => {
   t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSec(t.dataset.open); } };
 });
 document.querySelectorAll("[data-home]").forEach(b => b.onclick = goBack);
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => {
+  const k = b.dataset.tab, inDevice = !$("device").classList.contains("hide");
+  if (!inDevice && (curSec || "home") === k) { window.scrollTo(0, 0); return; }
+  if (k === "home") { history.pushState({}, ""); applyNav({}); } else openSec(k);
+});
 function setTile(key, text, count) {
   const st = $("st-" + key); if (st && text != null) st.textContent = text;
   const c = $("cnt-" + key), t = c && c.parentElement;
   if (c) { c.textContent = count || ""; t.classList.toggle("has", !!count); }
+  const tb = $("tb-" + key); if (tb) { tb.textContent = count || ""; tb.classList.toggle("has", !!count); }
 }
 
 // הגדרות. customer = גם הלקוח יכול לשנות (כשמותר לו)
@@ -952,6 +1013,7 @@ function openDevice(id) {
 }
 function showDevice(id) {
   show("device");
+  setTab("devs");
   window.scrollTo(0, 0);
   if (unsubDev) unsubDev();
   unsubDev = onSnapshot(doc(db, "devices", id), snap => {
@@ -974,9 +1036,9 @@ function render() {
   $("dname").textContent = cur.name || "מכשיר";
   $("dinfo").textContent = `${cur.model || ""} · גרסת מבצר ${cur.version || "?"}`;
   document.querySelector('[data-top="customerCanManage"]').checked = !!cur.customerCanManage;
-  $("plusst").textContent = plusActive(cur)
-    ? "✓ " + planLabel(cur) + ". חיפוש בגוגל, הגנה בוואטסאפ, בקשות אישור ובחירת מצב תמונות פתוחים."
-    : "חבילה בסיסית: סינון אתרים, חסימת אפליקציות וחנות מבצר. חיפוש בגוגל, וואטסאפ ובקשות – נעולים.";
+  const isPlus = plusActive(cur);
+  document.querySelectorAll("[data-plus]").forEach(b => b.classList.toggle("on", (b.dataset.plus === "-1") === isPlus));
+  $("plusst").textContent = isPlus && planLabel(cur) !== "פלוס" ? planLabel(cur) : "";
   const cp = cur.customerPin || "";
   $("cpinst").innerHTML = "";
   if (cp) {
@@ -1030,26 +1092,19 @@ function render() {
   });
   // מסלול
   const tr = cur.track === "personal" ? "personal" : "standard";
-  $("trackst").textContent = "המסלול הפעיל: " + (tr === "personal" ? "מבצר אישי" : "מבצר סטנדרטי")
-    + (cur.trackActive && cur.trackActive !== tr ? " (במכשיר עדיין: " + (cur.trackActive === "personal" ? "אישי" : "סטנדרטי") + " – יתעדכן כשהטלפון יתחבר)" : "");
-  document.querySelectorAll("[data-track]").forEach(b => { b.className = b.dataset.track === tr ? "" : "sec"; });
+  $("trackst").textContent = cur.trackActive && cur.trackActive !== tr ? "ממתין לעדכון: במכשיר עדיין " + (cur.trackActive === "personal" ? "הלקוח מחליט" : "אתה מחליט") + ". יתעדכן כשהטלפון יתחבר." : "";
+  document.querySelectorAll("[data-track]").forEach(b => b.classList.toggle("on", b.dataset.track === tr));
   // מסלול ללקוח (קישורים בלבד / רגיל)
   const hasModel = cur.browseLinks !== undefined;
   const isPlusNow = planLabel(cur) !== "בסיס";
   // סימון שעוד לא נשמר לא נדרס בעדכון חי של המכשיר
-  if (window.__bdirtyId !== cur.id) {
-    $("blinks").checked = hasModel ? !!cur.browseLinks : false;
-    $("bsearch").checked = hasModel ? !!cur.browseSearch : false;
-  }
-  $("bsearch").disabled = !isPlusNow || !$("blinks").checked;
-  $("planst").textContent = !hasModel ? "לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו."
-    : !cur.browseLinks ? "המצב שהוגדר: סגור (בלי קישורים ובלי חיפוש)."
-    : cur.browseSearch && isPlusNow ? "המצב שהוגדר: קישורים וחיפוש." : "המצב שהוגדר: קישורים בלבד.";
+  const bm = !hasModel ? "" : !cur.browseLinks ? "closed" : cur.browseSearch && isPlusNow ? "search" : "links";
+  document.querySelectorAll("[data-browse]").forEach(b => { b.classList.toggle("on", b.dataset.browse === bm); if (b.dataset.browse === "search") b.disabled = !isPlusNow; });
+  $("planst").textContent = !hasModel ? "עוד לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו." : "";
   // פרופיל תמונות
   const pf = cur.profile === "women" ? "women" : "men";
-  $("profilest").textContent = "הפרופיל הפעיל: " + (pf === "women" ? "נשים" : "גברים")
-    + (cur.profileActive && cur.profileActive !== pf ? " (במכשיר עדיין: " + (cur.profileActive === "women" ? "נשים" : "גברים") + " – יתעדכן כשהטלפון יתחבר)" : "");
-  document.querySelectorAll("[data-profile]").forEach(b => { b.className = b.dataset.profile === pf ? "" : "sec"; });
+  $("profilest").textContent = cur.profileActive && cur.profileActive !== pf ? "ממתין לעדכון: במכשיר עדיין " + (cur.profileActive === "women" ? "נשים" : "גברים") + ". יתעדכן כשהטלפון יתחבר." : "";
+  document.querySelectorAll("[data-profile]").forEach(b => b.classList.toggle("on", b.dataset.profile === pf));
   // תקינות
   const hn = (cur.healthNote || "").split(",").filter(x => x && x !== "ok");
   $("healthst").textContent = cur.healthAt
@@ -1057,6 +1112,9 @@ function render() {
     : "עוד לא התקבל דיווח תקינות מהמכשיר.";
   const st = devStatus(cur);
   $("dinfo").textContent += " · " + st.t;
+  const CH = { online: ["מחובר", "ok"], offline: ["לא מחובר", "warn"], released: ["משוחרר", ""], removed: ["הוסר", "bad"], never: ["טרם התחבר", ""], unknown: ["לא ידוע", "bad"] }[st.k] || ["", ""];
+  $("dchip").textContent = CH[0]; $("dchip").className = "chip " + CH[1];
+  $("healthst").style.color = cur.healthAt && cur.healthOk === false ? "var(--red)" : "var(--green)";
   // אישורים זמניים
   const gs = cur.grants || {}, gst = cur.grantStates || {};
   $("grants").innerHTML = "";
@@ -1108,15 +1166,12 @@ document.querySelectorAll("[data-track]").forEach(b => b.onclick = async () => {
   await save({ track: t, trackAt: Date.now() });
 });
 
-$("blinks").onchange = () => { window.__bdirtyId = cur.id; if (!$("blinks").checked) $("bsearch").checked = false; $("bsearch").disabled = !$("blinks").checked || planLabel(cur) === "בסיס"; };
-$("bsearch").onchange = () => { window.__bdirtyId = cur.id; };
-$("bsave").onclick = async () => {
-  const links = $("blinks").checked, search = links && $("bsearch").checked && planLabel(cur) !== "בסיס";
+document.querySelectorAll("[data-browse]").forEach(b => b.onclick = async () => {
+  const k = b.dataset.browse, links = k !== "closed", search = k === "search" && planLabel(cur) !== "בסיס";
   const txt = !links ? "סגור (בלי קישורים ובלי חיפוש)" : search ? "קישורים וחיפוש" : "קישורים בלבד";
   if (!confirm("להגדיר את \"" + (cur.name || "המכשיר") + "\" למצב: " + txt + "? הלקוח יקבל התראה, והשינוי יתעדכן בטלפון לבד.")) return;
-  window.__bdirtyId = null;
   await save({ browseLinks: links, browseSearch: search, browseAt: Date.now() });
-};
+});
 
 document.querySelectorAll("[data-profile]").forEach(b => b.onclick = async () => {
   const t = b.dataset.profile;

@@ -120,6 +120,14 @@
   .seg button { margin:0; padding:8px 12px; border:0; border-radius:10px; background:transparent; color:var(--muted); font-size:14px; font-weight:600; min-width:56px; }
   .seg button.on { background:#fff; color:var(--blue); box-shadow:0 1px 3px rgba(18,53,114,.18); }
   .seg button:disabled { opacity:.4; cursor:not-allowed; }
+  /* בחירה עם כמה אפשרויות ארוכות: הכפתורים יורדים לשורה משלהם ונשברים לשורות, במקום להרחיב את כל הדף הצידה */
+  .opt.wide { flex-direction:column; align-items:stretch; gap:8px; }
+  .opt.wide .seg { flex-wrap:wrap; max-width:100%; }
+  .opt.wide .seg button { flex:1 1 auto; min-width:0; white-space:normal; line-height:1.3; }
+  /* הגנה כללית: שום דבר לא מזיז את הדף לצדדים */
+  html, body { max-width:100%; overflow-x:hidden; }
+  .opt .ot { min-width:0; overflow-wrap:anywhere; }
+  .card, .list, .lrow .lt { min-width:0; max-width:100%; }
   .hint { margin:-6px 0 6px; font-size:13px; color:#B36200; }
   .hint:empty { display:none; }
   .btns { display:flex; gap:6px; flex-wrap:wrap; }
@@ -1263,7 +1271,7 @@ function render() {
   CHOICES.forEach(o => {
     const v = s[o.k] === undefined ? o.def : Number(s[o.k]);
     const row = document.createElement("div");
-    row.className = "opt";
+    row.className = "opt wide";
     row.innerHTML = '<div class="ot"><b></b><small></small></div><div class="seg"></div>';
     row.querySelector("b").textContent = o.t;
     row.querySelector("small").textContent = o.d;

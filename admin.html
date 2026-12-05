@@ -104,6 +104,7 @@
   .lrow .chev { color:#9AA5B8; font-size:22px; }
   .cta { width:100%; margin:4px 0 12px; padding:14px; font-size:17px; font-weight:700; border-radius:14px; }
   [data-sec="reqs"] .secbar button, [data-sec="msgs"] .secbar button, [data-sec="devs"] .secbar button { display:none; }
+  .namelink { background:none; border:0; padding:0; font:inherit; font-weight:800; color:var(--blue,#1E4FA3); text-decoration:underline; cursor:pointer; min-height:0; }
   .hero-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .hero-top h2 { margin:0; font-size:22px; font-weight:800; }
   .chip { font-size:13px; font-weight:700; padding:4px 10px 4px 12px; border-radius:20px; background:#EEF1F5; color:var(--muted); white-space:nowrap; }
@@ -124,9 +125,9 @@
   .btns { display:flex; gap:6px; flex-wrap:wrap; }
   button.link { background:none; border:0; color:var(--blue); text-decoration:underline; padding:6px 4px; margin:0; font-size:14px; }
   details.sub { border-top:1px solid var(--line); padding:10px 0 0; margin-top:10px; }
-  details.sub summary, details.dz summary { cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
-  details.sub summary::-webkit-details-marker, details.dz summary::-webkit-details-marker { display:none; }
-  details.sub summary::after, details.dz summary::after { content:"▾"; color:var(--muted); transition:.15s; }
+  details.tmp summary, details.sub summary, details.dz summary { cursor:pointer; font-weight:700; font-size:16px; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.tmp summary::-webkit-details-marker, details.sub summary::-webkit-details-marker, details.dz summary::-webkit-details-marker { display:none; }
+  details.tmp summary::after, details.sub summary::after, details.dz summary::after { content:"▾"; color:var(--muted); transition:.15s; }
   details[open] > summary::after { transform:rotate(180deg); }
   details[open] > summary { margin-bottom:8px; }
   details.dz { border-color:#F0D3CF; background:#FFFBFA; }
@@ -188,6 +189,9 @@
     <div class="card" id="reqcard">
             <div id="reqs"><p>אין בקשות.</p></div>
     </div>
+    <div class="card"><h2>היסטוריית בקשות</h2>
+      <p class="muted">"נכנס לתוקף במכשיר" מופיע רק אחרי שהמכשיר עצמו אישר שקיבל והחיל את ההרשאה. "אושר, ממתין למכשיר" אומר שהמכשיר עוד לא דיווח (כבוי, בלי אינטרנט או שלא התעדכן).</p>
+      <div id="reqhist"><p class="muted">טוען…</p></div></div>
     </section>
     <section class="hide" data-sec="msgs">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>הודעות מלקוחות</h2></div>
@@ -217,10 +221,21 @@
       <div class="secbar"><h2>עוד</h2></div>
       <div class="card list">
       <div class="lrow" role="button" tabindex="0" data-open="store"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><div class="lt"><b>חנות האפליקציות</b><div class="st" id="st-store">הוספה, עריכה והסרה</div></div><span class="cnt" id="cnt-store"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="stores"><span class="ic c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/></svg></span><div class="lt"><b>חנויות ומשווקים</b><div class="st" id="st-stores">קוד לכל חנות, ביטול והחלפה</div></div><span class="cnt" id="cnt-stores"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="pair"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="lt"><b>חיבור מכשיר חדש</b><div class="st" id="st-pair">עם קוד של 6 ספרות מהטלפון</div></div><span class="cnt" id="cnt-pair"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="gifts"><span class="ic c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div class="lt"><b>קודי מתנה</b><div class="st" id="st-gifts">מבצר פלוס לנסיינים</div></div><span class="cnt" id="cnt-gifts"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="code"><span class="ic c-gray"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2M17 6l3 3M15 8l2 2"/></svg></span><div class="lt"><b>קוד המנהל</b><div class="st" id="st-code">טוען…</div></div><span class="cnt" id="cnt-code"></span><span class="chev" aria-hidden="true">‹</span></div>
       </div>
+    </section>
+    <section class="hide" data-sec="stores">
+      <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>חנויות ומשווקים</h2></div>
+      <div class="card">
+        <p class="muted">לכל חנות קוד משלה. בעל חנות מקיש את הקוד פעם אחת בהתקנה (דרוש אינטרנט), קובע קוד מנהל משלו, ומנהל את המכשירים של לקוחותיו בעצמו, בלי חיבור אליך ובלי אישור שלך. חנות לא רואה מכשירים של חנויות אחרות או שלך. "ביטול חנות" מונע ממנה לשנות הגדרות בכל המכשירים שהתקינה (הם נשארים מוגנים). "החלפת קוד" עוצרת התקנות חדשות עם הקוד הישן, ולא פוגעת במכשירים שכבר הותקנו.</p>
+        <div class="row"><input type="text" id="st_name" placeholder="שם החנות" aria-label="שם החנות"></div>
+        <button id="st_new">יצירת חנות וקוד</button>
+        <div class="msg" id="st_msg"></div>
+      </div>
+      <div class="card"><div id="st_list"><p class="muted">טוען…</p></div></div>
     </section>
     <section class="hide" data-sec="gifts">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>קודי מתנה למבצר פלוס</h2></div>
@@ -258,9 +273,12 @@
   </div>
 
   <div id="device" class="hide">
-    <button class="sec" id="back">→ המכשירים</button>
+    <button class="sec" id="back">→ חזרה</button>
     <div class="card hero">
       <div class="hero-top"><h2 id="dname"></h2><span class="chip" id="dchip"></span></div>
+      <div class="muted" id="dphone"></div>
+      <div class="muted" id="frst"></div>
+      <button class="sec" id="dedit" style="margin-top:6px">עריכת שם הלקוח</button>
       <div class="muted" id="dinfo"></div>
       <p id="healthst" class="health"></p>
     </div>
@@ -273,18 +291,15 @@
       <div class="opt"><div class="ot"><b>גלישה</b><small>סגור: בלי גלישה · קישורים: רק אתרים שאישרת · חיפוש: גם חיפוש בגוגל (בפלוס)</small></div>
         <div class="seg" id="segbrowse"><button data-browse="closed">סגור</button><button data-browse="links">קישורים</button><button data-browse="search">וחיפוש</button></div></div>
       <p id="planst" class="hint"></p>
-      <div class="opt"><div class="ot"><b>אפליקציות</b><small>מי מחליט אילו אפליקציות פתוחות</small></div>
-        <div class="seg"><button data-track="standard">אני</button><button data-track="personal">הלקוח</button></div></div>
-      <p id="trackst" class="hint"></p>
-      <div class="opt"><div class="ot"><b>פרופיל תמונות</b><small>חל על Chrome עם טשטוש (פלוס)</small></div>
-        <div class="seg"><button data-profile="men">גברים</button><button data-profile="women">נשים</button></div></div>
+      <div class="opt"><div class="ot"><b>מסלול מבצר</b><small>חל על Chrome עם טשטוש (פלוס). לא משנה את מנגנון הסינון עצמו</small></div>
+        <div class="seg"><button data-profile="men">מסלול גברים</button><button data-profile="women">מסלול נשים</button></div></div>
       <p id="profilest" class="hint"></p>
       <div class="opt"><div class="ot"><b>הלקוח משנה הגדרות</b><small>כבוי: אי אפשר לשנות כלום במכשיר (למשל מכשיר של ילד)</small></div>
         <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח משנה הגדרות"><span></span></label></div>
     </div>
 
-    <div class="card">
-      <h2>פתיחה זמנית</h2>
+    <details class="card tmp">
+      <summary><h2 style="margin:0">פתיחה זמנית</h2></summary>
       <p class="muted">אישור חד-פעמי. הלקוח לוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים, וההגנה מפני הסרה נשארת פעילה.</p>
       <div class="field"><span class="fl">מה לפתוח</span><div class="chips" data-for="gtype"></div></div>
       <div class="field"><span class="fl">לכמה זמן</span><div class="chips" data-for="gmins"></div></div>
@@ -296,7 +311,7 @@
       <p class="gsum" id="gsum"></p>
       <h3 class="gh">אישורים אחרונים</h3>
       <div id="grants"></div>
-    </div>
+    </details>
 
     <div class="card">
       <h2>סינון והגבלות</h2>
@@ -321,6 +336,10 @@
 
     <details class="card dz">
       <summary>פעולות מתקדמות</summary>
+      <h3>מבצר אישי</h3>
+      <p>קובע מי מנהל את הרשאות האפליקציות: "אני" (המנהל) או "הלקוח". הרשאה חריגה, שמיועדת ללקוחות מעטים.</p>
+      <div class="seg"><button data-track="standard">אני</button><button data-track="personal">הלקוח</button></div>
+      <p id="trackst" class="hint"></p>
       <h3>אישור להסרת מבצר מהטלפון</h3>
       <p id="remst"></p>
       <div class="btns"><button class="danger" data-rem="5">אישור הסרה ל-5 דקות</button><button class="danger" data-rem="30">אישור הסרה ל-30 דקות</button></div>
@@ -361,7 +380,7 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const show = id => { ["login", "home", "device"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("tabs").classList.toggle("hide", id === "login"); };
-const TABOF = { reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", pair: "more", gifts: "more", code: "more" };
+const TABOF = { reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", stores: "more", pair: "more", gifts: "more", code: "more" };
 function setTab(k) { document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === k)); }
 // מסך הבית: ריבועים. לחיצה על ריבוע פותחת רק את הקטגוריה שלו
 let curSec = null;
@@ -414,6 +433,14 @@ const SETTINGS = [
   { k: "hotspot", t: "נקודה חמה מותרת", d: "מכשיר שמתחבר לנקודה החמה גולש בלי סינון.", customer: true, def: false },
   { k: "waUpdates", t: "וואטסאפ: לחסום \"עדכונים\"", d: "סטטוסים וערוצים.", customer: true, def: false },
   { k: "waPhotos", t: "וואטסאפ: להסתיר תמונות פרופיל", d: "", customer: true, def: false },
+  { k: "chromeReal", t: "Chrome עם טשטוש", d: "גלישה ב-Chrome הרגיל עם טשטוש תמונות. נכנס לתוקף רק אם התעודה של מבצר מותקנת בטלפון. כבוי = דפדפן מבצר.", customer: true, def: false },
+];
+// בחירות עם כמה אפשרויות. אותן אפשרויות קיימות גם במסך הניהול בטלפון, וההגדרה מסתנכרנת לשני הכיוונים
+const CHOICES = [
+  { k: "siteMode", t: "הגבלת אתרים", d: "מה אפשר לפתוח בדפדפן: כל האתרים שלא חסומים, רק אתרים חיוניים, חיוניים ועוד, או רק מה שאושר. חל כשהגלישה למעלה במצב \"וחיפוש\" (במצב \"קישורים\" או \"סגור\" הגלישה מוגבלת ממילא).", def: -1,
+    opts: [[-1, "בלי הגבלה (מסונן)"], [1, "רק חיוניים"], [2, "חיוניים + קניות ולימודים"], [0, "רק מה שאושר"]] },
+  { k: "proxyMode", t: "טשטוש תמונות ב-Chrome", d: "חל רק כש-\"Chrome עם טשטוש\" דלוק.", def: 3,
+    opts: [[3, "אנשים"], [2, "כל התמונות"], [4, "בדיקת צניעות"]] },
 ];
 
 let unsubList = null, unsubDev = null, cur = null;
@@ -490,7 +517,7 @@ onAuthStateChanged(auth, user => {
     let lastGroup = null;
     rows.forEach(r => { devNames[r.id] = r.name || r.model || "מכשיר"; devRows[r.id] = r; });
     if (typeof rerenderThreads === "function") rerenderThreads();
-    if (!namesReady) { namesReady = true; watchRequests(); watchPromos(); watchMessages(); watchStore(); }
+    if (!namesReady) { namesReady = true; watchRequests(); watchStores(); watchPromos(); watchMessages(); watchStore(); }
     rows.forEach(r => {
       const group = inactive(r) ? "inactive" : "active";
       if (group !== lastGroup && group === "inactive") {
@@ -578,13 +605,15 @@ function watchJoins() {
     rows.forEach(r => {
       const el = document.createElement("div");
       el.style.cssText = "border-top:1px solid #E3E8F0;padding:10px 0";
-      el.innerHTML = '<div><b></b> <span class="muted"></span></div><div class="row" style="margin-top:6px"><input type="text" placeholder="שם (למשל: הטלפון של משה)"></div><button>אישור וחיבור</button>';
-      el.querySelector("b").textContent = r.model || "מכשיר";
-      el.querySelector("span").textContent = "· קוד " + (r.pairCode || "") + " · " + ago(r.joinAt).replace("מחובר ", "");
+      el.innerHTML = '<div><b></b> <span class="muted"></span></div><div class="muted jp"></div><div class="row" style="margin-top:6px"><input type="text" placeholder="שם הלקוח"></div><button>אישור וחיבור</button>';
+      el.querySelector("b").textContent = r.joinName || r.model || "מכשיר";
+      el.querySelector(".jp").textContent = (r.joinPhone ? "טלפון " + r.joinPhone + " · " : "") + "קוד מכשיר " + (r.pairCode || "") + " · " + (r.model || "");
+      el.querySelector("input").value = r.joinName || "";
+      el.querySelector("span").textContent = "· נשלח " + ago(r.joinAt).replace("מחובר ", "");
       el.querySelector("button").onclick = async () => {
         if (!adminPin) { alert("קודם צריך להגדיר את קוד המנהל."); return; }
         try {
-          await updateDoc(r.ref, { paired: true, pairedAt: Date.now(), name: el.querySelector("input").value.trim() || r.model || "מכשיר",
+          await updateDoc(r.ref, { paired: true, pairedAt: Date.now(), name: el.querySelector("input").value.trim() || r.joinName || r.model || "מכשיר", customerPhone: r.joinPhone || "",
             customerCanManage: false, settings: r.settings || {}, pairCode: "", adminPin, adminPhone, plusUntil: 0, joinRequested: false, track: "standard" });
         } catch (e) { alert("החיבור לא הצליח: " + e.message); }
       };
@@ -662,6 +691,7 @@ function ago(t) {
 // ----- קוד המנהל: נשמר רק כגיבוב (PBKDF2), אותו גיבוב נשלח לכל מכשיר -----
 let adminPin = null, adminPhone = "";
 const devNames = {};
+const storeNames = new Proxy({}, { get: (t, k) => t[k] || String(k) });
 const devRows = {}; // כל פרטי המכשירים הרשומים (למשל: בסיס או פלוס)
 const b64 = u8 => btoa(String.fromCharCode(...u8));
 async function pinHash(pin, salt) {
@@ -766,7 +796,8 @@ async function renderThreads(snap, fresh) {
       if (hasNew) el.classList.add("newmsg");
       el.innerHTML = '<h2></h2><div class="msgs"></div><textarea aria-label="תשובה ללקוח" placeholder="תשובה ללקוח"></textarea>'
         + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button>שליחת תשובה</button>' + (hasNew ? '<button class="sec" data-read>סימון כנקרא</button>' : '') + '</div><div class="msg"></div>';
-      el.querySelector("h2").textContent = await deviceLabel(t.id);
+      if (devNames[t.id]) el.querySelector("h2").appendChild(nameLink(t.id));
+      else el.querySelector("h2").textContent = await deviceLabel(t.id);
       // ליד השם: בסיס או פלוס, כדי להתאים את התשובה לרמת ההגנה
       const r = devRows[t.id];
       const plus = r && plusActive(r);
@@ -810,6 +841,72 @@ async function renderThreads(snap, fresh) {
   }
 }
 
+// ----- חנויות -----
+const A32 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const rnd = n => { const b = crypto.getRandomValues(new Uint8Array(n)); return [...b].map(x => A32[x % 32]).join(""); };
+async function sha256hex(t) { const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+const fmtCode = c => c.slice(0, 4) + "-" + c.slice(4, 9) + "-" + c.slice(9);
+async function makeStoreSecret(id) { const secret = rnd(10), salt = rnd(16); return { secret, salt, hash: await sha256hex(salt + secret), code: id + secret }; }
+let unsubStores = null, unsubStoreDevs = null;
+const storeDevs = {};
+function watchStores() {
+  if (unsubStores) unsubStores();
+  if (unsubStoreDevs) unsubStoreDevs();
+  unsubStoreDevs = onSnapshot(query(collection(db, "devices"), where("storeId", "!=", "")), snap => {
+    Object.keys(storeDevs).forEach(k => delete storeDevs[k]);
+    snap.forEach(d => { storeDevs[d.id] = d.data().storeId; });
+    if (window.__lastStores) window.__lastStores();
+  }, () => {});
+  unsubStores = onSnapshot(collection(db, "stores"), snap => {
+    const rows = []; snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    rows.forEach(r => { storeNames[r.id] = r.name || r.id; });
+    window.__lastStores = () => { if (unsubStores) { /* מצייר מחדש לפי המספרים החדשים */ renderStores(rows); } };
+    renderStores(rows);
+  }, e => { $("st_list").innerHTML = "<p class='err'>לא הצלחתי לטעון חנויות: " + e.message + "</p>"; });
+}
+function renderStores(rows) {
+  {
+    setTile("stores", rows.length ? rows.length + " חנויות" : "קוד לכל חנות, ביטול והחלפה");
+    const box = $("st_list");
+    box.innerHTML = rows.length ? "" : '<p class="muted">עוד אין חנויות.</p>';
+    rows.forEach(r => {
+      const n = Object.values(storeDevs).filter(x => x === r.id).length;
+      const el = document.createElement("div");
+      el.style.cssText = "border-top:1px solid #E3E8F0;padding:10px 0";
+      el.innerHTML = '<div><b></b> <span class="chip"></span></div><div class="muted"></div><div class="btns" style="margin-top:6px"><button class="sec" data-rot>החלפת קוד</button><button class="danger" data-act></button></div><div class="msg"></div>';
+      el.querySelector("b").textContent = r.name || r.id;
+      const chip = el.querySelector(".chip"); chip.textContent = r.active ? "פעילה" : "מבוטלת"; chip.className = "chip " + (r.active ? "ok" : "bad");
+      el.querySelector(".muted").textContent = "מזהה " + r.id + " · " + n + " מכשירים רשומים";
+      const act = el.querySelector("[data-act]"); act.textContent = r.active ? "ביטול חנות" : "הפעלה מחדש";
+      act.onclick = async () => {
+        if (r.active && !confirm("לבטל את החנות \"" + r.name + "\"? בעל החנות לא יוכל לשנות הגדרות ב-" + n + " המכשירים שהתקין (הם נשארים מוגנים).")) return;
+        await updateDoc(doc(db, "stores", r.id), { active: !r.active });
+      };
+      el.querySelector("[data-rot]").onclick = async () => {
+        if (!confirm("להחליף את קוד החנות? הקוד הישן יפסיק לעבוד להתקנות חדשות. מכשירים שכבר הותקנו לא ישתנו.")) return;
+        const k = await makeStoreSecret(r.id);
+        await updateDoc(doc(db, "stores", r.id), { salt: k.salt, hash: k.hash, codeAt: Date.now() });
+        el.querySelector(".msg").textContent = "הקוד החדש (רשום ושלח לחנות): " + fmtCode(k.code);
+      };
+      box.appendChild(el);
+    });
+  }
+}
+$("st_new").onclick = async () => {
+  const name = $("st_name").value.trim(), m = $("st_msg"); m.className = "msg";
+  if (name.length < 2) { m.textContent = "כתוב שם חנות"; m.classList.add("err"); return; }
+  try {
+    let id;
+    for (let i = 0; i < 5; i++) { id = rnd(4); if (!(await getDoc(doc(db, "stores", id))).exists()) break; id = null; }
+    if (!id) throw new Error("לא נמצא מזהה פנוי");
+    const k = await makeStoreSecret(id);
+    await setDoc(doc(db, "stores", id), { name, salt: k.salt, hash: k.hash, active: true, createdAt: Date.now() });
+    $("st_name").value = "";
+    m.textContent = "✓ נוצרה. קוד החנות (נראה רק עכשיו, רשום ושלח לבעל החנות): " + fmtCode(k.code);
+  } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+};
+
 let unsubReq = null;
 let knownReqs = null; // הבקשות שכבר ראינו – כדי להתריע רק על חדשות
 function beep() {
@@ -849,7 +946,7 @@ $("notifOn").onclick = async () => {
   updateNotifBox();
 };
 const TYPE = { app: "אפליקציה", site: "אתר", play: "פתיחת Google Play", remove: "הסרת מבצר", plus: "בקשה למבצר פלוס", profile: "פרופיל נשים (Chrome)",
-  open_store: "פתיחה זמנית", open_all: "פתיחה זמנית", storeapp: "בקשה להוספת אפליקציה לחנות" };
+  open_store: "פתיחה זמנית", open_all: "פתיחה זמנית", storeapp: "בקשה להוספת אפליקציה לחנות", inquiry: "פנייה", apptext: "אישור אפליקציה (לפי שם)" };
 
 // ----- אישורים זמניים (חד-פעמיים): המנהל קובע משך ותוקף מימוש; הזמן מתחיל רק כשהלקוח לוחץ "הפעל עכשיו" -----
 const GRANT_MINS = [5, 10, 15, 30, 60, 120];
@@ -871,7 +968,52 @@ function grantState(g, st) {
   if (g.redeemBy && g.redeemBy < Date.now()) return "פג תוקף – לא מומש";
   return "ממתין להפעלה";
 }
+// שם לקוח לחיץ: פותח ישירות את כרטיס המכשיר. "אחורה" חוזר למסך שממנו באנו
+function nameLink(id) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "namelink";
+  b.textContent = devNames[id] || "מכשיר";
+  b.setAttribute("aria-label", "פתיחת כרטיס הלקוח: " + b.textContent);
+  b.onclick = () => { if (devRows[id]) openDevice(id); };
+  return b;
+}
+function reqResult(r) {
+  if (r.status === "rejected") return ["נדחה", "#C62828"];
+  if (r.status !== "approved") return ["ממתין", "#B36200"];
+  if (["app", "site", "play"].includes(r.type)) {
+    if (r.deviceState === "applied") {
+      if (r.appliedUntil && r.appliedUntil < Date.now()) return ["נגמר הזמן, נחסם שוב", "#6B7A90"];
+      return ["נכנס לתוקף במכשיר" + (r.appliedUntil ? " עד " + new Date(r.appliedUntil).toLocaleTimeString("he-IL", { hour: "2-digit", minute: "2-digit" }) : " (לתמיד)"), "#1B7F3B"];
+    }
+    if (r.deviceState === "failed") return ["⚠ אושר אבל לא נקלט במכשיר", "#C62828"];
+    return ["אושר, ממתין שהמכשיר יקבל ויחיל", "#B36200"];
+  }
+  return ["אושר", "#1B7F3B"];
+}
+let unsubHist = null;
+function watchReqHistory() {
+  if (unsubHist) unsubHist();
+  unsubHist = onSnapshot(query(collection(db, "requests"), where("status", "in", ["approved", "rejected"])), snap => {
+    const rows = [];
+    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    rows.sort((a, b) => (b.answeredAt || b.createdAt || 0) - (a.answeredAt || a.createdAt || 0));
+    const box = $("reqhist");
+    box.innerHTML = rows.length ? "" : '<p class="muted">עוד אין בקשות שטופלו.</p>';
+    rows.slice(0, 40).forEach(r => {
+      const el = document.createElement("div");
+      el.style.cssText = "border-top:1px solid #E3E8F0;padding:8px 0";
+      el.innerHTML = '<div><b></b> · <span class="muted"></span></div><div class="t"></div><div class="rs" style="font-weight:700"></div>';
+      el.querySelector("b").appendChild(nameLink(r.deviceId));
+      el.querySelector("span").textContent = ago(r.answeredAt || r.createdAt).replace("מחובר ", "");
+      el.querySelector(".t").textContent = (TYPE[r.type] || "") + ": " + (r.label || r.target);
+      const [t, c] = reqResult(r);
+      el.querySelector(".rs").textContent = t; el.querySelector(".rs").style.color = c;
+      box.appendChild(el);
+    });
+  }, e => { $("reqhist").innerHTML = "<p class='err'>לא הצלחתי לטעון היסטוריה: " + e.message + "</p>"; });
+}
 function watchRequests() {
+  watchReqHistory();
   if (unsubReq) unsubReq();
   unsubReq = onSnapshot(query(collection(db, "requests"), where("status", "==", "pending")), snap => {
     const rows = [];
@@ -893,7 +1035,7 @@ function watchRequests() {
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
         <button data-ms="3600000">אישור לשעה</button><button data-ms="86400000">ליום</button>
         <button data-ms="-1">לתמיד</button><button class="danger" data-no="1">דחייה</button></div>`;
-      el.querySelector("b").textContent = devNames[r.deviceId] || "מכשיר";
+      el.querySelector("b").appendChild(nameLink(r.deviceId));
       el.querySelector("span").textContent = ago(r.createdAt).replace("מחובר ", "");
       el.querySelector(".t").textContent = (TYPE[r.type] || "") + ": " + (r.label || r.target) + (r.type === "app" && r.label !== r.target ? " (" + r.target + ")" : "");
       const BROWSERS = ["com.android.chrome", "org.mozilla.firefox", "com.sec.android.app.sbrowser", "com.microsoft.emmx", "com.opera.browser", "com.opera.mini.native", "com.brave.browser", "com.duckduckgo.mobile.android", "com.UCMobile.intl", "com.mi.globalbrowser", "com.android.browser"];
@@ -982,20 +1124,35 @@ function watchRequests() {
         };
         el.querySelector("button[data-no]").before(ok);
       }
+      if (r.type === "inquiry" || r.type === "apptext") {
+        el.querySelectorAll("button[data-ms]").forEach(b => b.remove());
+        const ta = document.createElement("textarea");
+        ta.setAttribute("aria-label", "תשובה ללקוח"); ta.placeholder = "תשובה ללקוח (לא חובה)"; ta.style.marginTop = "8px";
+        el.querySelector(".w").after(ta);
+        const ok = document.createElement("button");
+        ok.textContent = "אישור / טופל";
+        ok.onclick = async () => {
+          ok.disabled = true;
+          try { await updateDoc(doc(db, "requests", r.id), { status: "approved", durationMs: -1, answeredAt: Date.now(), reply: ta.value.trim().slice(0, 300) }); }
+          catch (e) { alert("לא הצליח: " + e.message); ok.disabled = false; }
+        };
+        el.querySelector("button[data-no]").before(ok);
+        el.querySelector(".w").textContent = (r.reason ? "מהלקוח: " + r.reason + " · " : "") + "שליחת תשובה לא משנה שום הגדרה במכשיר. את השינוי עצמו אתה עושה בכרטיס הלקוח (לחץ על השם).";
+      }
       if (never) {
         el.querySelectorAll("button[data-ms]").forEach(b => b.remove());
         el.querySelector(".w").textContent = (r.reason ? "סיבה: " + r.reason + " · " : "") + "⛔ חסום תמיד במבצר – אי אפשר לאשר. אפשר רק לדחות.";
       }
       if (["app", "site", "play"].includes(r.type) && !never) {
         const w = el.querySelector(".w");
-        w.textContent = (w.textContent ? w.textContent + " · " : "") + "אישור לשעה או ליום: הזמן מתחיל כשהלקוח לוחץ \"הפעל עכשיו\". \"לתמיד\" נכנס לתוקף מיד.";
+        w.textContent = (w.textContent ? w.textContent + " · " : "") + "האישור נכנס לתוקף במכשיר מיד כשהוא מתקבל (עד כמה שעות אם המכשיר כבוי), והזמן נספר מאז. בהיסטוריה תראה אם הוא באמת נקלט במכשיר.";
       }
       if (r.type === "remove") el.querySelector(".w").textContent = "הזמן יתחיל רק כשהלקוח ילחץ \"הפעל עכשיו והסר\" בטלפון שלו.";
       el.querySelectorAll("button[data-ms],button[data-no]").forEach(b => b.onclick = async () => {
         el.querySelectorAll("button").forEach(x => x.disabled = true);
         try {
           await updateDoc(doc(db, "requests", r.id), b.dataset.no
-            ? { status: "rejected", answeredAt: Date.now() }
+            ? { status: "rejected", answeredAt: Date.now(), ...(el.querySelector("textarea") && el.querySelector("textarea").value.trim() ? { reply: el.querySelector("textarea").value.trim().slice(0, 300) } : {}) }
             : { status: "approved", durationMs: Number(b.dataset.ms), answeredAt: Date.now() });
         } catch (e) { alert("לא הצליח: " + e.message); el.querySelectorAll("button").forEach(x => x.disabled = false); }
       });
@@ -1038,6 +1195,12 @@ function showDevice(id) {
   });
 }
 $("back").onclick = goBack;
+$("dedit").onclick = async () => {
+  const n = (prompt("שם הלקוח:", cur.name || "") || "").trim();
+  if (!n || n === cur.name) return;
+  const ph = prompt("טלפון הלקוח (לא חובה):", cur.customerPhone || "");
+  try { await updateDoc(doc(db, "devices", cur.id), { name: n, customerPhone: (ph || "").trim() }); } catch (e) { alert("לא הצליח: " + e.message); }
+};
 // הודעת "נשמר" / "נשלח" צפה בתחתית המסך ונעלמת לבד
 new MutationObserver(() => {
   const m = $("dmsg");
@@ -1049,6 +1212,13 @@ new MutationObserver(() => {
 function render() {
   const s = cur.settings || {};
   $("dname").textContent = cur.name || "מכשיר";
+  $("dphone").textContent = (cur.customerPhone ? "טלפון: " + cur.customerPhone : "") + (cur.storeId ? (cur.customerPhone ? " · " : "") + "הותקן על ידי חנות: " + storeNames[cur.storeId] : "");
+  try {
+    const fr = cur.firstRun ? JSON.parse(cur.firstRun) : null;
+    const L = { waUpdates: "סטטוסים וערוצים בוואטסאפ", waPhotos: "תמונות פרופיל בוואטסאפ", siteMode: "רמת גלישה", imagesNoPeople: "טשטוש אנשים", religiousNews: "חדשות דתיות" };
+    const V = { siteMode: ["גלישה מסוננת", "רק חיוניים"] };
+    $("frst").textContent = fr ? "בחירות הלקוח בהתקנה: " + Object.keys(fr).map(k => (L[k] || k) + " – " + (k === "siteMode" ? (fr[k] ? V.siteMode[1] : V.siteMode[0]) : (fr[k] ? "כן" : "לא")) ).join(" · ") : "";
+  } catch (e) { $("frst").textContent = ""; }
   $("dinfo").textContent = `${cur.model || ""} · גרסת מבצר ${cur.version || "?"}`;
   document.querySelector('[data-top="customerCanManage"]').checked = !!cur.customerCanManage;
   const isPlus = plusActive(cur);
@@ -1090,6 +1260,22 @@ function render() {
     cb.onchange = () => save({ ["settings." + o.k]: cb.checked });
     box.appendChild(row);
   });
+  CHOICES.forEach(o => {
+    const v = s[o.k] === undefined ? o.def : Number(s[o.k]);
+    const row = document.createElement("div");
+    row.className = "opt";
+    row.innerHTML = '<div class="ot"><b></b><small></small></div><div class="seg"></div>';
+    row.querySelector("b").textContent = o.t;
+    row.querySelector("small").textContent = o.d;
+    o.opts.forEach(([val, label]) => {
+      const bt = document.createElement("button");
+      bt.textContent = label;
+      bt.classList.toggle("on", val === v);
+      bt.onclick = () => save({ ["settings." + o.k]: val });
+      row.querySelector(".seg").appendChild(bt);
+    });
+    box.appendChild(row);
+  });
   if (document.activeElement !== $("mblock")) $("mblock").value = (s.manualBlocked || []).join("\n");
   const blocked = new Set(s.blockedApps || []);
   loadCatalog().then(cat => {
@@ -1116,7 +1302,7 @@ function render() {
   const bm = !hasModel ? "" : !cur.browseLinks ? "closed" : cur.browseSearch && isPlusNow ? "search" : "links";
   document.querySelectorAll("[data-browse]").forEach(b => { b.classList.toggle("on", b.dataset.browse === bm); if (b.dataset.browse === "search") b.disabled = !isPlusNow; });
   $("planst").textContent = !hasModel ? "עוד לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו." : "";
-  // פרופיל תמונות
+  // מסלול מבצר (גברים / נשים)
   const pf = cur.profile === "women" ? "women" : "men";
   $("profilest").textContent = cur.profileActive && cur.profileActive !== pf ? "ממתין לעדכון: במכשיר עדיין " + (cur.profileActive === "women" ? "נשים" : "גברים") + ". יתעדכן כשהטלפון יתחבר." : "";
   document.querySelectorAll("[data-profile]").forEach(b => b.classList.toggle("on", b.dataset.profile === pf));
@@ -1266,6 +1452,5 @@ $("del").onclick = async () => {
   await deleteDoc(doc(db, "devices", id));
 };
 </script>
-<script src="a11y.js" defer></script>
 </body>
 </html>

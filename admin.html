@@ -447,7 +447,7 @@ const CHOICES = [
   { k: "siteMode", t: "הגבלת אתרים", d: "מה אפשר לפתוח בדפדפן: כל האתרים שלא חסומים, רק אתרים חיוניים, חיוניים ועוד, או רק מה שאושר. חל כשהגלישה למעלה במצב \"וחיפוש\" (במצב \"קישורים\" או \"סגור\" הגלישה מוגבלת ממילא).", def: -1,
     opts: [[-1, "בלי הגבלה (מסונן)"], [1, "רק חיוניים"], [2, "חיוניים + קניות ולימודים"], [0, "רק מה שאושר"]] },
   { k: "proxyMode", t: "טשטוש תמונות ב-Chrome", d: "חל רק כש-\"Chrome עם טשטוש\" דלוק.", def: 3,
-    opts: [[3, "אנשים"], [2, "כל התמונות"], [4, "בדיקת צניעות"]] },
+    opts: [[3, "אנשים"], [2, "כל התמונות"], [4, "בדיקת צניעות", "women"]] },
 ];
 
 let unsubList = null, unsubDev = null, cur = null;
@@ -1274,7 +1274,8 @@ function render() {
     row.innerHTML = '<div class="ot"><b></b><small></small></div><div class="seg"></div>';
     row.querySelector("b").textContent = o.t;
     row.querySelector("small").textContent = o.d;
-    o.opts.forEach(([val, label]) => {
+    o.opts.forEach(([val, label, only]) => {
+      if (only === "women" && cur.profile !== "women") return; // אפשרות של פרופיל נשים בלבד
       const bt = document.createElement("button");
       bt.textContent = label;
       bt.classList.toggle("on", val === v);

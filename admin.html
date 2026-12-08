@@ -259,12 +259,23 @@
       <div class="card">
         <p class="muted">הוספה, עריכה והסרה של אפליקציות בחנות מבצר, בלי גרסה חדשה של האפליקציה. השינוי מגיע למכשירים בתוך זמן קצר. לפני אישור בדוק: דפדפן פנימי, פרסומות, תוכן לא מסונן ואפשרויות עקיפה. אפליקציה שמאושרת בחברת סינון אחרת – לא מאושרת כאן אוטומטית.</p>
         <div class="row"><input type="text" id="sa_p" dir="ltr" placeholder="שם חבילה (com.example.app)" aria-label="שם חבילה"><input type="text" id="sa_n" placeholder="שם בעברית" aria-label="שם האפליקציה"></div>
-        <div class="row"><input type="text" id="sa_c" placeholder="קטגוריה (למשל: בנקים ותשלומים)" aria-label="קטגוריה"><input type="text" id="sa_i" dir="ltr" placeholder="כתובת אייקון (לא חובה)" aria-label="כתובת אייקון"></div>
+        <div class="row"><select id="sa_k" aria-label="סוג"><option value="">אפליקציה רגילה בחנות</option><option value="game">משחק (מאגר המשחקים המאושרים)</option><option value="admin">אפליקציה באישור מנהל בלבד</option></select></div>
+        <div class="row"><input type="text" id="sa_c" list="sa_cats" placeholder="קטגוריה (למשל: בנקים ותשלומים)" aria-label="קטגוריה"><input type="text" id="sa_i" dir="ltr" placeholder="כתובת אייקון (לא חובה)" aria-label="כתובת אייקון"></div>
+        <datalist id="sa_cats"><option value="שחמט ודמקה"><option value="סודוקו ותשבצים"><option value="משחקי חשיבה והיגיון"><option value="משחקי זיכרון"><option value="פאזלים"><option value="משחקי מספרים"><option value="משחקים לימודיים"><option value="משחקי מכוניות ומרוצים"><option value="משחקי ספורט"><option value="משחקי אסטרטגיה"></datalist>
+        <div id="sa_gbox" class="hide">
+          <div class="row"><select id="sa_st" aria-label="סטטוס"><option value="pending">ממתין לבדיקה</option><option value="approved">מאושר</option><option value="blocked">חסום</option></select><input type="date" id="sa_chk" aria-label="תאריך בדיקה אחרונה"></div>
+          <div class="row"><input type="text" id="sa_ver" dir="ltr" placeholder="שם גרסה שנבדקה (למשל 1.4.2)" aria-label="גרסה שנבדקה"><input type="number" id="sa_vc" dir="ltr" placeholder="מספר גרסה (versionCode) שנבדק" aria-label="versionCode"></div>
+          <input type="text" id="sa_sig" dir="ltr" placeholder="חתימת מפתח SHA-256 של האפליקציה שנבדקה (hex, אפשר כמה מופרדים בפסיק)" aria-label="חתימה" style="width:100%">
+          <textarea id="sa_notes" placeholder="תיעוד הבדיקה: מקור, פרסומות, אינטרנט, רכישות, הרשאות, ממצאים" aria-label="תיעוד בדיקה"></textarea>
+          <label><input type="checkbox" id="sa_lock"> חסימת גרסאות חדשות מהגרסה שנבדקה, עד בדיקה מחדש</label>
+        </div>
         <textarea id="sa_d" placeholder="תיאור קצר בעברית" aria-label="תיאור קצר"></textarea>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin:6px 0"><label><input type="checkbox" id="sa_f"> מומלצת</label><label><input type="checkbox" id="sa_pop"> פופולרית</label><label><input type="checkbox" id="sa_h"> הסתרה / הסרה מהחנות</label></div>
-        <button id="sa_save">שמירה</button>
+        <button id="sa_save">שמירה</button> <button class="sec" id="sa_seed">הוספת משחקים ראשוניים (ממתינים לבדיקה)</button>
         <div class="msg" id="sa_msg"></div>
       </div>
+      <div class="card"><h2>מאגר המשחקים</h2><p class="muted">שינוי סטטוס חל על כל הלקוחות שבחרו "משחקים מאושרים", בתוך כרבע שעה מהחיבור הבא של המכשיר. משחק שנמחק או חסום נחסם גם אם כבר מותקן.</p><div id="sa_games"><p class="muted">טוען…</p></div></div>
+      <div class="card"><h2>אפליקציות באישור מנהל בלבד</h2><p class="muted">הרשימה המובנית: Spotify, ChatGPT, Gemini, Claude, Grok. כאן אפשר להוסיף עוד (סוג "אפליקציה באישור מנהל בלבד"). האישור ללקוח נעשה בנפרד לכל אפליקציה, דרך בקשות האישור או האישורים בכרטיס המכשיר.</p><div id="sa_admin"><p class="muted">טוען…</p></div></div>
       <div class="card"><h2>אפליקציות שנוספו או שונו כאן</h2><div id="sa_list"><p class="muted">טוען…</p></div></div>
     </section>
     <section class="hide" data-sec="code">
@@ -301,6 +312,9 @@
       <div class="opt"><div class="ot"><b>מסלול מבצר</b><small>חל על Chrome עם טשטוש (פלוס). לא משנה את מנגנון הסינון עצמו</small></div>
         <div class="seg"><button data-profile="men">מסלול גברים</button><button data-profile="women">מסלול נשים</button></div></div>
       <p id="profilest" class="hint"></p>
+      <div class="opt"><div class="ot"><b>משחקים</b><small>ללא משחקים: כולם חסומים · משחקים מאושרים: רק משחקים שאושרו במאגר מבצר. הלקוח בוחר פעם אחת בהתקנה, ואחר כך רק אתה משנה</small></div>
+        <div class="seg"><button data-games="none">ללא משחקים</button><button data-games="approved">משחקים מאושרים</button></div></div>
+      <p id="gamesst" class="hint"></p>
       <div class="opt"><div class="ot"><b>הלקוח משנה הגדרות</b><small>כבוי: אי אפשר לשנות כלום במכשיר (למשל מכשיר של ילד)</small></div>
         <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח משנה הגדרות"><span></span></label></div>
     </div>
@@ -567,8 +581,9 @@ function watchStore() {
   if (unsubStore) unsubStore();
   unsubStore = onSnapshot(collection(db, "storeApps"), snap => {
     const rows = [];
-    snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+    snap.forEach(d => { if (d.id !== "_meta") rows.push({ id: d.id, ...d.data() }); });
     rows.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    renderGames(rows);
     setTile("store", rows.length ? rows.length + " שינויים שלך בחנות" : "הוספה, עריכה והסרה");
     $("sa_list").innerHTML = rows.length ? "" : '<p class="muted">עוד לא הוספת או שינית אפליקציות כאן.</p>';
     rows.forEach(r => {
@@ -578,9 +593,10 @@ function watchStore() {
       el.querySelector("b").textContent = r.name || r.p;
       el.querySelector("span").textContent = "· " + (r.c || "") + " · " + r.p + (r.hidden ? " · מוסתרת" : "");
       const [be, bd] = el.querySelectorAll("button");
-      be.onclick = () => { $("sa_p").value = r.p; $("sa_n").value = r.name || ""; $("sa_c").value = r.c || ""; $("sa_i").value = r.icon || ""; $("sa_d").value = r.desc || "";
+      be.onclick = () => { fillStoreForm(r); };
+      const _unused = () => { $("sa_p").value = r.p; $("sa_n").value = r.name || ""; $("sa_c").value = r.c || ""; $("sa_i").value = r.icon || ""; $("sa_d").value = r.desc || "";
         $("sa_f").checked = !!r.featured; $("sa_pop").checked = !!r.popular; $("sa_h").checked = !!r.hidden; window.scrollTo(0, 0); };
-      bd.onclick = async () => { if (confirm("למחוק את השינוי הזה? אפליקציה מהקטלוג המובנה תחזור להופיע.")) await deleteDoc(doc(db, "storeApps", r.id)); };
+      bd.onclick = async () => { if (confirm("למחוק את השינוי הזה? אפליקציה מהקטלוג המובנה תחזור להופיע. משחק שנמחק נחסם אצל הלקוחות. לחסימה עם תיעוד עדיף לסמן אותו כחסום.")) { await deleteDoc(doc(db, "storeApps", r.id)); await bumpStoreRev(); } };
       $("sa_list").appendChild(el);
     });
   }, e => { $("sa_list").innerHTML = '<p class="err">לא הצלחתי לטעון: ' + e.message + "</p>"; });
@@ -592,10 +608,69 @@ $("sa_save").onclick = async () => {
   const hidden = $("sa_h").checked;
   if (!hidden && (!$("sa_n").value.trim() || !$("sa_c").value.trim())) { m.textContent = "צריך שם וקטגוריה."; m.classList.add("err"); return; }
   try {
-    await setDoc(doc(db, "storeApps", pkg), { p: pkg, name: $("sa_n").value.trim() || pkg, c: $("sa_c").value.trim(), desc: $("sa_d").value.trim(), icon: $("sa_i").value.trim(),
-      featured: $("sa_f").checked, popular: $("sa_pop").checked, hidden, addedAt: Date.now() });
+    const kind = $("sa_k").value;
+    const data = { p: pkg, name: $("sa_n").value.trim() || pkg, c: $("sa_c").value.trim(), desc: $("sa_d").value.trim(), icon: $("sa_i").value.trim(),
+      featured: $("sa_f").checked, popular: $("sa_pop").checked, hidden, addedAt: Date.now(), kind };
+    if (kind === "game") Object.assign(data, { status: $("sa_st").value, sig: $("sa_sig").value.trim().toLowerCase().replace(/[:\s]/g, ""), ver: $("sa_ver").value.trim(),
+      vc: Number($("sa_vc").value) || 0, checked: $("sa_chk").value || "", lock: $("sa_lock").checked, notes: $("sa_notes").value.trim() });
+    if (kind === "game" && data.status === "approved" && (!data.sig || !data.vc || !data.checked)) { m.textContent = "משחק מאושר חייב חתימה, מספר גרסה ותאריך בדיקה."; m.classList.add("err"); return; }
+    await setDoc(doc(db, "storeApps", pkg), data);
+    await bumpStoreRev();
     m.textContent = "✓ נשמר. המכשירים יתעדכנו תוך כמה דקות."; m.classList.add("ok");
-    ["sa_p", "sa_n", "sa_c", "sa_i", "sa_d"].forEach(i => $(i).value = ""); ["sa_f", "sa_pop", "sa_h"].forEach(i => $(i).checked = false);
+    ["sa_p", "sa_n", "sa_c", "sa_i", "sa_d", "sa_sig", "sa_ver", "sa_vc", "sa_chk", "sa_notes"].forEach(i => $(i).value = ""); ["sa_f", "sa_pop", "sa_h", "sa_lock"].forEach(i => $(i).checked = false); $("sa_k").value = ""; $("sa_gbox").classList.add("hide");
+  } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+};
+
+// מספר גרסה של הקטלוג: הטלפונים בודקים אותו בכל חיבור ומושכים את הקטלוג רק כשהוא השתנה
+async function bumpStoreRev() { await setDoc(doc(db, "storeApps", "_meta"), { rev: Date.now() }); }
+$("sa_k").onchange = () => { $("sa_gbox").classList.toggle("hide", $("sa_k").value !== "game"); };
+function fillStoreForm(r) {
+  $("sa_p").value = r.p; $("sa_n").value = r.name || ""; $("sa_c").value = r.c || ""; $("sa_i").value = r.icon || ""; $("sa_d").value = r.desc || "";
+  $("sa_f").checked = !!r.featured; $("sa_pop").checked = !!r.popular; $("sa_h").checked = !!r.hidden;
+  $("sa_k").value = r.kind || ""; $("sa_gbox").classList.toggle("hide", r.kind !== "game");
+  $("sa_st").value = r.status || "pending"; $("sa_sig").value = r.sig || ""; $("sa_ver").value = r.ver || ""; $("sa_vc").value = r.vc || "";
+  $("sa_chk").value = r.checked || ""; $("sa_notes").value = r.notes || ""; $("sa_lock").checked = !!r.lock;
+  window.scrollTo(0, 0);
+}
+const ST_HE = { approved: "מאושר", blocked: "חסום", pending: "ממתין לבדיקה" };
+function renderGames(rows) {
+  const games = rows.filter(r => r.kind === "game").sort((a, b) => (a.c || "").localeCompare(b.c || "", "he"));
+  const adm = rows.filter(r => r.kind === "admin");
+  const cnt = { approved: 0, blocked: 0, pending: 0 }; games.forEach(g => { cnt[g.status || "pending"]++; });
+  $("sa_games").innerHTML = games.length ? '<p class="muted">מאושרים: ' + cnt.approved + " · ממתינים לבדיקה: " + cnt.pending + " · חסומים: " + cnt.blocked + "</p>" : '<p class="muted">המאגר ריק. אפשר להוסיף משחקים בטופס למעלה, או את הרשימה הראשונית.</p>';
+  games.forEach(r => {
+    const old = r.checked && (Date.now() - new Date(r.checked).getTime()) > 90 * 864e5;
+    const el = document.createElement("div");
+    el.style.cssText = "border-top:1px solid #E3E8F0;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap";
+    el.innerHTML = '<div style="min-width:0"><b></b> <span class="chip"></span><div class="muted" style="font-size:13px"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sec">עריכה</button><button class="sec" data-act="ok">אישור</button><button class="danger" data-act="block">חסימה מרכזית</button></div>';
+    el.querySelector("b").textContent = r.name || r.p;
+    const ch = el.querySelector(".chip"); ch.textContent = ST_HE[r.status || "pending"]; ch.className = "chip " + (r.status === "approved" ? "ok" : r.status === "blocked" ? "bad" : "warn");
+    el.querySelector(".muted").textContent = (r.c || "") + " · " + r.p + " · גרסה שנבדקה: " + (r.ver || "—") + (r.vc ? " (" + r.vc + ")" : "") + " · נבדק: " + (r.checked || "לא נבדק") + (old ? " · ⚠ עברו 90 יום, לבדיקה מחדש" : "") + (r.lock ? " · גרסאות חדשות חסומות" : "") + (r.sig ? "" : " · אין חתימה");
+    const [be, ba, bb] = el.querySelectorAll("button");
+    be.onclick = () => fillStoreForm(r);
+    ba.onclick = async () => {
+      if (!r.sig || !r.vc || !r.checked) { alert("אי אפשר לאשר בלי חתימה, מספר גרסה ותאריך בדיקה. מלא אותם בעריכה."); fillStoreForm(r); return; }
+      await updateDoc(doc(db, "storeApps", r.p), { status: "approved" }); await bumpStoreRev();
+    };
+    bb.onclick = async () => { if (confirm("לחסום את \"" + (r.name || r.p) + "\" אצל כל הלקוחות?")) { await updateDoc(doc(db, "storeApps", r.p), { status: "blocked" }); await bumpStoreRev(); } };
+    $("sa_games").appendChild(el);
+  });
+  $("sa_admin").innerHTML = "";
+  [["Spotify", "com.spotify.music"], ["ChatGPT", "com.openai.chatgpt"], ["Gemini", "com.google.android.apps.bard"], ["Claude", "com.anthropic.claude"], ["Grok", "ai.x.grok"]].forEach(([n, p]) => {
+    const d = document.createElement("div"); d.style.cssText = "border-top:1px solid #E3E8F0;padding:6px 0"; d.textContent = n + " · " + p + " · מובנית"; $("sa_admin").appendChild(d);
+  });
+  adm.forEach(r => { const d = document.createElement("div"); d.style.cssText = "border-top:1px solid #E3E8F0;padding:6px 0"; d.textContent = (r.name || r.p) + " · " + r.p + (r.hidden ? " · מוסתרת" : ""); $("sa_admin").appendChild(d); });
+}
+const SEED_GAMES = [{"p": "jwtc.android.chess", "name": "שחמט לאנדרואיד", "c": "שחמט ודמקה", "desc": "שחמט נגד המחשב, בלי פרסומות, קוד פתוח. נבדק במסמכים בלבד."}, {"p": "org.secuso.privacyfriendlydame", "name": "דמקה (ידידותי לפרטיות)", "c": "שחמט ודמקה", "desc": "דמקה נגד המחשב או בשניים, ללא פרסומות וללא הרשאות."}, {"p": "io.github.choganhq.chogan", "name": "צ'וגן: מנקלה, רברסי וארבע בשורה", "c": "משחקי אסטרטגיה", "desc": "אוסף משחקי לוח נגד המחשב, ללא אינטרנט."}, {"p": "org.moire.opensudoku", "name": "סודוקו פתוח", "c": "סודוקו ותשבצים", "desc": "סודוקו קלאסי ללא פרסומות וללא אינטרנט."}, {"p": "io.github.munzzyy.puzzlepress", "name": "פאזל פרס: חידות יומיות", "c": "סודוקו ותשבצים", "desc": "שבע חידות מילים והיגיון, כולל תשבץ קטן, בלי פרסומות ובלי חשבון."}, {"p": "name.boyle.chris.sgtpuzzles", "name": "אוסף פאזלים של סיימון תת'ם", "c": "משחקי חשיבה והיגיון", "desc": "כ-40 חידות היגיון לשחקן יחיד, ללא פרסומות וללא אינטרנט."}, {"p": "org.secuso.privacyfriendlyminesweeper", "name": "שולה המוקשים (ידידותי לפרטיות)", "c": "משחקי חשיבה והיגיון", "desc": "שולה המוקשים קלאסי, בלי פרסומות ובלי הרשאות."}, {"p": "com.joeld.minesweeper", "name": "שולה המוקשים (joeld)", "c": "משחקי חשיבה והיגיון", "desc": "שולה המוקשים, ללא רשת, ללא פרסומות וללא רכישות."}, {"p": "dev.obfusk.sokobang", "name": "סוקובן", "c": "משחקי חשיבה והיגיון", "desc": "דחיפת קופסאות בחידות מבוך. לבדוק: מופיעה הרשאת רשת."}, {"p": "org.quentin_bettoum.librememorygame", "name": "משחק זיכרון חופשי", "c": "משחקי זיכרון", "desc": "התאמת קלפים עם כמה רמות קושי."}, {"p": "com.sidhant.match3", "name": "התאמת שלושה", "c": "פאזלים", "desc": "משחק התאמה, ללא פרסומות וללא אינטרנט."}, {"p": "com.sidhant.triplematch", "name": "טריפל מאץ'", "c": "פאזלים", "desc": "משחק התאמת שלישיות, עובד לגמרי ללא אינטרנט."}, {"p": "com.sidhant.blockblast", "name": "בלוק בלאסט", "c": "פאזלים", "desc": "פאזל בלוקים, ללא פרסומות, ללא מעקב, ללא אינטרנט."}, {"p": "com.blockdrop.game", "name": "בלוק דרופ (טטריס)", "c": "פאזלים", "desc": "משחק בלוקים נופלים בסגנון טטריס."}, {"p": "org.andstatus.game2048", "name": "2048", "c": "משחקי מספרים", "desc": "2048 פתוח, ללא פרסומות."}, {"p": "com.helddertierwelt.mentalmath", "name": "חשבון בראש", "c": "משחקי מספרים", "desc": "תרגול חשבון בעל פה עם תשע רמות קושי, בלי מעקב ובלי פרסומות."}, {"p": "com.sidhant.learnmath", "name": "ללמוד חשבון", "c": "משחקים לימודיים", "desc": "אימון חשבון במשחק, 60 שלבים, ללא אינטרנט וללא מעקב."}, {"p": "net.gcompris.full", "name": "GCompris", "c": "משחקים לימודיים", "desc": "חבילת פעילויות לימודיות לילדים בני 2 עד 10. לבדוק את גודל האפליקציה והרשאות."}, {"p": "com.agateau.tinywheels.android", "name": "פיקסל וילס", "c": "משחקי מכוניות ומרוצים", "desc": "מרוצי מכוניות מלמעלה, קוד פתוח."}, {"p": "org.asafonov.accelerace", "name": "אקסלרייס", "c": "משחקי מכוניות ומרוצים", "desc": "משחק מרוצים פשוט. לבדוק אם הוא רץ בתוך דפדפן פנימי (WebView)."}, {"p": "com.simondalvai.pocketbroomball", "name": "פוקט ברומבול", "c": "משחקי ספורט", "desc": "משחק ספורט עם מעל 100 קבוצות, בלי פרסומות ובלי הרשאות."}, {"p": "org99managers.futsal_edition", "name": "99 מנג'רס: פוטסל", "c": "משחקי ספורט", "desc": "ניהול קבוצת פוטסל עם מנוע משחק דו-ממדי."}];
+$("sa_seed").onclick = async () => {
+  const m = $("sa_msg"); m.className = "msg";
+  if (!confirm("להוסיף " + SEED_GAMES.length + " משחקים לבדיקה? כולם ייכנסו בסטטוס \"ממתין לבדיקה\" וייחסמו עד שתאשר כל אחד אחרי בדיקה. משחק שכבר קיים לא יידרס.")) return;
+  try {
+    for (const g of SEED_GAMES) {
+      const ex = await getDoc(doc(db, "storeApps", g.p)); if (ex.exists()) continue;
+      await setDoc(doc(db, "storeApps", g.p), { ...g, kind: "game", status: "pending", sig: "", ver: "", vc: 0, checked: "", lock: false, hidden: false, featured: false, popular: false, icon: "", addedAt: Date.now() });
+    }
+    await bumpStoreRev(); m.textContent = "✓ נוספו. הם ממתינים לבדיקה ולא מופיעים ללקוחות."; m.classList.add("ok");
   } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
 };
 
@@ -1310,6 +1385,12 @@ function render() {
   const bm = !hasModel ? "" : !cur.browseLinks ? "closed" : cur.browseSearch && isPlusNow ? "search" : "links";
   document.querySelectorAll("[data-browse]").forEach(b => { b.classList.toggle("on", b.dataset.browse === bm); if (b.dataset.browse === "search") b.disabled = !isPlusNow; });
   $("planst").textContent = !hasModel ? "עוד לא הוגדר: הלקוח ממשיך בהתנהגות הקיימת שלו." : "";
+  // משחקים: gamesMode = קביעת מנהל, gamesChoice = בחירה ראשונה של הלקוח, gamesActive = מה שפעיל במכשיר
+  const gEff = cur.gamesMode || cur.gamesChoice || "";
+  const GN = { none: "ללא משחקים", approved: "משחקים מאושרים" };
+  document.querySelectorAll("[data-games]").forEach(b => b.classList.toggle("on", b.dataset.games === gEff));
+  $("gamesst").textContent = !gEff ? "עוד לא נבחר: המשחקים במכשיר נשארים כמו קודם."
+    : (cur.gamesMode ? "נקבע על ידך: " : "בחירת הלקוח בהתקנה: ") + GN[gEff] + (cur.gamesActive && cur.gamesActive !== gEff ? ". ממתין לעדכון: במכשיר עדיין " + (GN[cur.gamesActive] || "") : "");
   // מסלול מבצר (גברים / נשים)
   const pf = cur.profile === "women" ? "women" : "men";
   $("profilest").textContent = cur.profileActive && cur.profileActive !== pf ? "ממתין לעדכון: במכשיר עדיין " + (cur.profileActive === "women" ? "נשים" : "גברים") + ". יתעדכן כשהטלפון יתחבר." : "";
@@ -1399,6 +1480,12 @@ document.querySelectorAll("[data-browse]").forEach(b => b.onclick = async () => 
   const txt = !links ? "סגור (בלי קישורים ובלי חיפוש)" : search ? "קישורים וחיפוש" : "קישורים בלבד";
   if (!confirm("להגדיר את \"" + (cur.name || "המכשיר") + "\" למצב: " + txt + "? הלקוח יקבל התראה, והשינוי יתעדכן בטלפון לבד.")) return;
   await save({ browseLinks: links, browseSearch: search, browseAt: Date.now() });
+});
+
+document.querySelectorAll("[data-games]").forEach(b => b.onclick = async () => {
+  const g = b.dataset.games;
+  if (!confirm("להגדיר את \"" + (cur.name || "המכשיר") + "\" ל: " + (g === "approved" ? "משחקים מאושרים" : "ללא משחקים") + "? השינוי יתעדכן בטלפון לבד.")) return;
+  await save({ gamesMode: g, gamesAt: Date.now() });
 });
 
 document.querySelectorAll("[data-profile]").forEach(b => b.onclick = async () => {

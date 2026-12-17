@@ -128,7 +128,8 @@
   /* בחירה עם כמה אפשרויות ארוכות: הכפתורים יורדים לשורה משלהם ונשברים לשורות, במקום להרחיב את כל הדף הצידה */
   .opt.wide { flex-direction:column; align-items:stretch; gap:8px; }
   .opt.wide .seg { flex-wrap:wrap; max-width:100%; }
-  .opt.wide .seg button { flex:1 1 auto; min-width:0; white-space:normal; line-height:1.3; }
+  .opt.wide .seg button { flex:1 1 0; min-width:0; white-space:normal; line-height:1.25; font-size:14px; padding:9px 6px; }
+  .opt.wide .ot small { font-size:12.5px; }
   /* הגנה כללית: שום דבר לא מזיז את הדף לצדדים */
   html, body { max-width:100%; overflow-x:hidden; }
   .opt .ot { min-width:0; overflow-wrap:anywhere; }
@@ -317,13 +318,13 @@
       <div class="opt"><div class="ot"><b>חבילה</b><small>פלוס: חיפוש בגוגל, וואטסאפ, בקשות אישור ובחירת מצב תמונות</small></div>
         <div class="seg"><button data-plus="0">בסיס</button><button data-plus="-1">פלוס</button></div></div>
       <p id="plusst" class="hint"></p>
-      <div class="opt"><div class="ot"><b>גלישה</b><small>סגור: בלי גלישה · קישורים: רק אתרים שאישרת · חיפוש: גם חיפוש בגוגל (בפלוס)</small></div>
+      <div class="opt wide"><div class="ot"><b>גלישה</b><small>סגור: בלי גלישה · קישורים: רק אתרים שאישרת · חיפוש: גם חיפוש בגוגל (בפלוס)</small></div>
         <div class="seg" id="segbrowse"><button data-browse="closed">סגור</button><button data-browse="links">קישורים</button><button data-browse="search">וחיפוש</button></div></div>
       <p id="planst" class="hint"></p>
-      <div class="opt"><div class="ot"><b>מסלול מבצר</b><small>חל על Chrome עם טשטוש (פלוס). לא משנה את מנגנון הסינון עצמו</small></div>
+      <div class="opt wide"><div class="ot"><b>מסלול מבצר</b><small>חל על Chrome עם טשטוש (פלוס). לא משנה את מנגנון הסינון עצמו</small></div>
         <div class="seg"><button data-profile="men">מסלול גברים</button><button data-profile="women">מסלול נשים</button></div></div>
       <p id="profilest" class="hint"></p>
-      <div class="opt"><div class="ot"><b>משחקים</b><small>ללא משחקים: כולם חסומים · משחקים מאושרים: רק משחקים שאושרו במאגר מבצר. הלקוח בוחר פעם אחת בהתקנה, ואחר כך רק אתה משנה</small></div>
+      <div class="opt wide"><div class="ot"><b>משחקים</b><small>ללא משחקים: כל המשחקים חסומים. משחקים מאושרים: רק משחקים מהמאגר שאישרת. הלקוח בוחר פעם אחת בהתקנה, ואחר כך רק אתה משנה.</small></div>
         <div class="seg"><button data-games="none">ללא משחקים</button><button data-games="approved">משחקים מאושרים</button></div></div>
       <p id="gamesst" class="hint"></p>
       <div class="opt"><div class="ot"><b>הלקוח משנה הגדרות</b><small>כבוי: אי אפשר לשנות כלום במכשיר (למשל מכשיר של ילד)</small></div>

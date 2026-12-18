@@ -198,6 +198,7 @@
       <div class="lrow" role="button" tabindex="0" data-open="devs"><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="lt"><b>המכשירים שלי</b><div class="st" id="st-devs">טוען…</div></div><span class="cnt" id="cnt-devs"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="storeadm"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><div class="lt"><b>ניהול חנות האפליקציות</b><div class="st" id="st-storeadm">הוספה, הרשאות, קטגוריות ובקשות</div></div><span class="cnt" id="cnt-storeadm"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="games"><span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10v5M4.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></span><div class="lt"><b>משחקים</b><div class="st" id="st-games">הוספת משחק בהדבקה אחת, ומתג לכל טלפון</div></div><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="easyapps"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10v5M4.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></span><div class="lt"><b>אפליקציות לחנות</b><div class="st" id="st-easyapps">הוספת אפליקציה בהדבקה אחת ופרסום בחנות</div></div><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="pair"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="lt"><b>חיבור מכשיר חדש</b><div class="st" id="st-pair">עם קוד של 6 ספרות מהטלפון</div></div><span class="cnt" id="cnt-pair"></span><span class="chev" aria-hidden="true">‹</span></div>
       </div>
     </div>
@@ -274,6 +275,17 @@
       </div>
       <div class="card"><h2>איזה טלפון מקבל משחקים</h2><p class="muted">מתג "משחקים מאושרים" פועל רק על הטלפון שלידו. במשחק שאושר למטה בלבד אפשר לשחק.</p><div id="gm_devs"><p class="muted">טוען…</p></div></div>
       <div class="card"><h2>המשחקים</h2><p class="muted">"אשר" פותח את המשחק בכל טלפון שמתג המשחקים דלוק בו (כרגע כדאי להשאיר דלוק רק בטלפון שלך), ובלי בדיקת חתימה. "בטל אישור" חוסם אותו שוב.</p><div id="gm_list"><p class="muted">טוען…</p></div></div>
+    </section>
+    <section class="hide" data-sec="easyapps">
+      <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>אפליקציות לחנות</h2></div>
+      <div class="card">
+        <h2>הוספת אפליקציה</h2>
+        <p class="muted">הדבק כאן קישור מ-Google Play או את שם החבילה, ולחץ "הוסף". השם, האייקון והקטגוריה יתמלאו לבד. האפליקציה נכנסת כטיוטה ולא נראית ללקוחות עד שתלחץ "פרסם".</p>
+        <input type="text" id="ea_in" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=…" aria-label="קישור או שם חבילה של אפליקציה" style="width:100%">
+        <button id="ea_add">הוסף אפליקציה</button>
+        <div class="msg" id="ea_msg"></div>
+      </div>
+      <div class="card"><h2>האפליקציות שהוספת כאן</h2><p class="muted">"פרסם" מציג את האפליקציה בחנות לכל הלקוחות. "הסתר" מחזיר אותה לטיוטה. את שאר האפליקציות של החנות מנהלים ב"ניהול חנות האפליקציות".</p><div id="ea_list"><p class="muted">טוען…</p></div></div>
     </section>
 <section class="hide" data-sec="storeadm">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>ניהול חנות האפליקציות</h2></div>
@@ -437,7 +449,7 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const show = id => { ["login", "home", "device"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("tabs").classList.toggle("hide", id === "login"); };
-const TABOF = { games: "storeadm", storeadm: "storeadm", reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", stores: "more", pair: "home", gifts: "more", code: "more" };
+const TABOF = { games: "storeadm", easyapps: "storeadm", storeadm: "storeadm", reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", stores: "more", pair: "home", gifts: "more", code: "more" };
 function setTab(k) { document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === k)); }
 // מסך הבית: ריבועים. לחיצה על ריבוע פותחת רק את הקטגוריה שלו
 let curSec = null;
@@ -449,6 +461,7 @@ function secUI(key) {
   window.scrollTo(0, 0);
   if (key === "storeadm") mountStoreTab();
   if (key === "games") mountEasyGames();
+  if (key === "easyapps") mountEasyApps();
 }
 // לשונית ניהול החנות נטענת רק כשפותחים אותה (קובץ נפרד: storeadm.js)
 let saMount = null;
@@ -820,6 +833,65 @@ $("gm_add").onclick = async () => {
     m.textContent = "✓ " + (meta.name || pkg) + " נוסף. כדי לאפשר אותו – לחץ \"אשר\" ברשימה למטה."; m.classList.add("ok"); $("gm_in").value = "";
   } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
   finally { $("gm_add").disabled = false; }
+};
+
+// ===== אפליקציות לחנות: מסך פשוט (הדבקה אחת, טיוטה, פרסם/הסתר) =====
+let eaUnsub = null, eaApps = [];
+function mountEasyApps() {
+  if (eaUnsub) return;
+  eaUnsub = onSnapshot(collection(db, "storeApps"), snap => {
+    eaApps = []; snap.forEach(d => { const r = d.data(); if (r && r.src === "easy" && r.kind !== "game") eaApps.push({ ...r, id: d.id }); });
+    renderEasyApps();
+  }, e => { $("ea_list").innerHTML = '<p class="err">לא הצלחתי לטעון: ' + e.message + "</p>"; });
+}
+function renderEasyApps() {
+  const box = $("ea_list"); box.innerHTML = "";
+  if (!eaApps.length) { box.innerHTML = '<p class="muted">עדיין לא הוספת אפליקציות כאן. הדבק קישור למעלה.</p>'; return; }
+  eaApps.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)).forEach(r => {
+    const live = r.pub === "published" && !r.disabled;
+    const el = gmRow(); el.innerHTML = '<div style="min-width:0"><b></b> <span class="chip"></span><div class="muted" style="font-size:13px"></div></div><button></button>';
+    el.querySelector("b").textContent = r.name || r.p;
+    const ch = el.querySelector(".chip"); ch.textContent = live ? "בחנות" : "טיוטה"; ch.className = "chip " + (live ? "ok" : "warn");
+    el.querySelector(".muted").textContent = r.c || "";
+    const b = el.querySelector("button"); b.textContent = live ? "הסתר" : "פרסם"; if (live) b.className = "sec";
+    if (!live && r.easyRisk !== "ok") {
+      const no = r.easyRisk === "no";
+      ch.textContent = no ? "לא ניתן לפרסם" : "נדרשת בדיקה נוספת"; ch.className = "chip " + (no ? "bad" : "warn");
+      el.querySelector(".muted").textContent = (r.c || "") + " · " + ((r.easyWhy || [])[0] || "נדרשת בדיקה") + " לבדיקה: ניהול חנות האפליקציות.";
+      b.textContent = "פרסום חסום"; b.disabled = true; b.className = "sec"; box.appendChild(el); return;
+    }
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        await updateDoc(doc(db, "storeApps", r.p), live ? { pub: "draft", hidden: true, updatedAt: Date.now() } : { pub: "published", hidden: false, vis: "shown", access: "open", updatedAt: Date.now() });
+        await bumpStoreRev();
+      } catch (e) { alert("השמירה לא הצליחה: " + e.message); b.disabled = false; }
+    };
+    box.appendChild(el);
+  });
+}
+$("ea_add").onclick = async () => {
+  const m = $("ea_msg"); m.className = "msg"; m.textContent = "";
+  const { pkgFromInput, fetchPlay } = await import("./storemeta.js");
+  const pkg = pkgFromInput($("ea_in").value);
+  if (!pkg) { m.textContent = "לא זיהיתי. הדבק קישור מ-Google Play או שם חבילה."; m.classList.add("err"); return; }
+  $("ea_add").disabled = true; m.textContent = "מחפש את האפליקציה…";
+  try {
+    if ((await getDoc(doc(db, "storeApps", pkg))).exists()) { m.textContent = "האפליקציה כבר קיימת בחנות. אפשר לנהל אותה ב\"ניהול חנות האפליקציות\"."; m.classList.add("err"); return; }
+    let meta = {}; try { meta = await fetchPlay(pkg) || {}; } catch (e) {}
+    const cat = meta.category || "שונות", now = Date.now();
+    const { assessRisks } = await import("./apprisk.js");
+    const found = !!meta.onPlay;
+    const risks = found ? assessRisks({ p: pkg, name: meta.name, cats: [cat], onPlay: true }).filter(x => x.level !== "info") : [];
+    const easyRisk = !found ? "no" : risks.length ? "check" : "ok";
+    const easyWhy = !found ? ["לא נמצאה ב-Google Play, או שלא הצלחתי לקרוא אותה."] : risks.map(x => x.text);
+    await setDoc(doc(db, "storeApps", pkg), { v: 2, p: pkg, name: meta.name || pkg, c: cat, cats: [cat], desc: "", icon: meta.icon || "", dev: meta.dev || "", verName: meta.verName || "",
+      vc: 0, size: 0, minSdk: Number(meta.minSdk) || 0, perms: [], sig: "", apkSha: "", flags: {}, warnings: [], kind: "", access: "open", tracks: [], grant: [], vis: "shown",
+      pub: "draft", disabled: false, hidden: true, featured: false, popular: false, src: "easy", easyRisk, easyWhy, addedAt: now, updatedAt: now, updatedBy: "easy" });
+    await bumpStoreRev();
+    m.textContent = easyRisk === "ok" ? "✓ " + (meta.name || pkg) + " נוספה כטיוטה ומוכנה לפרסום. לחץ \"פרסם\" ברשימה." : "✓ נוספה כטיוטה, אבל לא מוכנה לפרסום: " + easyWhy[0]; m.classList.add("ok"); $("ea_in").value = "";
+  } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+  finally { $("ea_add").disabled = false; }
 };
 
 // בקשות הצטרפות: קוד הזיהוי מצורף אוטומטית

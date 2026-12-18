@@ -1161,7 +1161,7 @@ async function renderThreads(snap, fresh) {
       const hasNew = t.msgs.some(m => m.from === "device" && !m.readByAdmin);
       if (hasNew) el.classList.add("newmsg");
       el.innerHTML = '<h2></h2><div class="msgs"></div><textarea aria-label="תשובה ללקוח" placeholder="תשובה ללקוח"></textarea>'
-        + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button>שליחת תשובה</button>' + (hasNew ? '<button class="sec" data-read>סימון כנקרא</button>' : '') + '</div><div class="msg"></div>';
+        + '<div style="display:flex;gap:6px;flex-wrap:wrap"><button>שליחת תשובה</button>' + (hasNew ? '<button class="sec" data-read>סימון כנקרא</button>' : '') + '<button class="danger" data-delthread>מחיקת כל השיחה</button></div><div class="msg"></div>';
       if (devNames[t.id]) el.querySelector("h2").appendChild(nameLink(t.id));
       else el.querySelector("h2").textContent = await deviceLabel(t.id);
       // ליד השם: בסיס או פלוס, כדי להתאים את התשובה לרמת ההגנה
@@ -1181,7 +1181,14 @@ async function renderThreads(snap, fresh) {
         const meta = document.createElement("div");
         meta.className = "bmeta";
         meta.style.textAlign = m.from === "admin" ? "left" : "right";
-        meta.textContent = (m.from === "admin" ? "אני" : "הלקוח") + " · " + new Date(m.createdAt).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+        meta.textContent = (m.from === "admin" ? "אני" : "הלקוח") + " · " + new Date(m.createdAt).toLocaleString("he-IL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · ";
+        const del = document.createElement("button");
+        del.className = "namelink"; del.type = "button"; del.textContent = "מחיקה"; del.style.color = "var(--red,#C0392B)";
+        del.onclick = async () => {
+          if (!confirm("למחוק את ההודעה הזו? אי אפשר לשחזר.")) return;
+          try { await deleteDoc(doc(db, "messages", m.id)); } catch (e) { alert("המחיקה לא הצליחה: " + e.message); }
+        };
+        meta.appendChild(del);
         list.appendChild(meta);
       });
       const ta = el.querySelector("textarea");
@@ -1199,6 +1206,10 @@ async function renderThreads(snap, fresh) {
           await markRead();
           ta.value = "";
         } catch (e) { out.textContent = "השליחה לא הצליחה: " + e.message; out.classList.add("err"); }
+      };
+      el.querySelector("[data-delthread]").onclick = async () => {
+        if (!confirm("למחוק את כל ההודעות בשיחה הזו (" + t.msgs.length + ")? אי אפשר לשחזר.")) return;
+        try { await Promise.all(t.msgs.map(m => deleteDoc(doc(db, "messages", m.id)))); } catch (e) { alert("המחיקה לא הצליחה: " + e.message); }
       };
       const rb = el.querySelector("[data-read]");
       if (rb) rb.onclick = () => markRead();

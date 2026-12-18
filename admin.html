@@ -197,6 +197,7 @@
       <div class="lrow" role="button" tabindex="0" data-open="msgs"><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div class="lt"><b>הודעות מלקוחות</b><div class="st" id="st-msgs">טוען…</div></div><span class="cnt" id="cnt-msgs"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="devs"><span class="ic c-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="lt"><b>המכשירים שלי</b><div class="st" id="st-devs">טוען…</div></div><span class="cnt" id="cnt-devs"></span><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="storeadm"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg></span><div class="lt"><b>ניהול חנות האפליקציות</b><div class="st" id="st-storeadm">הוספה, הרשאות, קטגוריות ובקשות</div></div><span class="cnt" id="cnt-storeadm"></span><span class="chev" aria-hidden="true">‹</span></div>
+      <div class="lrow" role="button" tabindex="0" data-open="games"><span class="ic c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10v5M4.5 12.5h5M15.5 11.5h.01M18 13.5h.01"/></svg></span><div class="lt"><b>משחקים</b><div class="st" id="st-games">הוספת משחק בהדבקה אחת, ומתג לכל טלפון</div></div><span class="chev" aria-hidden="true">‹</span></div>
       <div class="lrow" role="button" tabindex="0" data-open="pair"><span class="ic c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div class="lt"><b>חיבור מכשיר חדש</b><div class="st" id="st-pair">עם קוד של 6 ספרות מהטלפון</div></div><span class="cnt" id="cnt-pair"></span><span class="chev" aria-hidden="true">‹</span></div>
       </div>
     </div>
@@ -262,7 +263,19 @@
       <div id="promos"></div>
     </div>
     </section>
-    <section class="hide" data-sec="storeadm">
+        <section class="hide" data-sec="games">
+      <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>משחקים</h2></div>
+      <div class="card">
+        <h2>הוספת משחק</h2>
+        <p class="muted">הדבק כאן קישור מ-Google Play או את שם החבילה, ולחץ "הוסף". השם והקטגוריה יתמלאו לבד.</p>
+        <input type="text" id="gm_in" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=…" aria-label="קישור או שם חבילה של משחק" style="width:100%">
+        <button id="gm_add">הוסף משחק</button>
+        <div class="msg" id="gm_msg"></div>
+      </div>
+      <div class="card"><h2>איזה טלפון מקבל משחקים</h2><p class="muted">מתג "משחקים מאושרים" פועל רק על הטלפון שלידו. במשחק שאושר למטה בלבד אפשר לשחק.</p><div id="gm_devs"><p class="muted">טוען…</p></div></div>
+      <div class="card"><h2>המשחקים</h2><p class="muted">"אשר" פותח את המשחק בכל טלפון שמתג המשחקים דלוק בו (כרגע כדאי להשאיר דלוק רק בטלפון שלך), ובלי בדיקת חתימה. "בטל אישור" חוסם אותו שוב.</p><div id="gm_list"><p class="muted">טוען…</p></div></div>
+    </section>
+<section class="hide" data-sec="storeadm">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>ניהול חנות האפליקציות</h2></div>
       <div id="sa2root"><div class="card"><p class="muted">טוען…</p></div></div>
     </section>
@@ -283,7 +296,7 @@
         </div>
         <textarea id="sa_d" placeholder="תיאור קצר בעברית" aria-label="תיאור קצר"></textarea>
         <div style="display:flex;gap:14px;flex-wrap:wrap;margin:6px 0"><label><input type="checkbox" id="sa_f"> מומלצת</label><label><input type="checkbox" id="sa_pop"> פופולרית</label><label><input type="checkbox" id="sa_h"> הסתרה / הסרה מהחנות</label></div>
-        <button id="sa_save">שמירה</button> <button class="sec" id="sa_seed">הוספת משחקים ראשוניים (ממתינים לבדיקה)</button>
+        <button id="sa_save">שמירה</button>
         <div class="msg" id="sa_msg"></div>
       </div>
       <div class="card"><h2>מאגר המשחקים</h2><p class="muted">שינוי סטטוס חל על כל הלקוחות שבחרו "משחקים מאושרים", בתוך כרבע שעה מהחיבור הבא של המכשיר. משחק שנמחק או חסום נחסם גם אם כבר מותקן.</p><div id="sa_games"><p class="muted">טוען…</p></div></div>
@@ -424,7 +437,7 @@ const app = initializeApp({
 const auth = getAuth(app), db = getFirestore(app);
 const $ = id => document.getElementById(id);
 const show = id => { ["login", "home", "device"].forEach(x => $(x).classList.toggle("hide", x !== id)); $("tabs").classList.toggle("hide", id === "login"); };
-const TABOF = { storeadm: "storeadm", reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", stores: "more", pair: "home", gifts: "more", code: "more" };
+const TABOF = { games: "storeadm", storeadm: "storeadm", reqs: "reqs", msgs: "msgs", devs: "devs", more: "more", store: "more", stores: "more", pair: "home", gifts: "more", code: "more" };
 function setTab(k) { document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === k)); }
 // מסך הבית: ריבועים. לחיצה על ריבוע פותחת רק את הקטגוריה שלו
 let curSec = null;
@@ -435,6 +448,7 @@ function secUI(key) {
   document.querySelectorAll("[data-sec]").forEach(x => x.classList.toggle("hide", x.dataset.sec !== key));
   window.scrollTo(0, 0);
   if (key === "storeadm") mountStoreTab();
+  if (key === "games") mountEasyGames();
 }
 // לשונית ניהול החנות נטענת רק כשפותחים אותה (קובץ נפרד: storeadm.js)
 let saMount = null;
@@ -728,7 +742,7 @@ function renderGames(rows) {
   adm.forEach(r => { const d = document.createElement("div"); d.style.cssText = "border-top:1px solid #E3E8F0;padding:6px 0"; d.textContent = (r.name || r.p) + " · " + r.p + (r.hidden ? " · מוסתרת" : ""); $("sa_admin").appendChild(d); });
 }
 const SEED_GAMES = [{"p": "jwtc.android.chess", "name": "שחמט לאנדרואיד", "c": "שחמט ודמקה", "desc": "שחמט נגד המחשב, בלי פרסומות, קוד פתוח. נבדק במסמכים בלבד."}, {"p": "org.secuso.privacyfriendlydame", "name": "דמקה (ידידותי לפרטיות)", "c": "שחמט ודמקה", "desc": "דמקה נגד המחשב או בשניים, ללא פרסומות וללא הרשאות."}, {"p": "io.github.choganhq.chogan", "name": "צ'וגן: מנקלה, רברסי וארבע בשורה", "c": "משחקי אסטרטגיה", "desc": "אוסף משחקי לוח נגד המחשב, ללא אינטרנט."}, {"p": "org.moire.opensudoku", "name": "סודוקו פתוח", "c": "סודוקו ותשבצים", "desc": "סודוקו קלאסי ללא פרסומות וללא אינטרנט."}, {"p": "io.github.munzzyy.puzzlepress", "name": "פאזל פרס: חידות יומיות", "c": "סודוקו ותשבצים", "desc": "שבע חידות מילים והיגיון, כולל תשבץ קטן, בלי פרסומות ובלי חשבון."}, {"p": "name.boyle.chris.sgtpuzzles", "name": "אוסף פאזלים של סיימון תת'ם", "c": "משחקי חשיבה והיגיון", "desc": "כ-40 חידות היגיון לשחקן יחיד, ללא פרסומות וללא אינטרנט."}, {"p": "org.secuso.privacyfriendlyminesweeper", "name": "שולה המוקשים (ידידותי לפרטיות)", "c": "משחקי חשיבה והיגיון", "desc": "שולה המוקשים קלאסי, בלי פרסומות ובלי הרשאות."}, {"p": "com.joeld.minesweeper", "name": "שולה המוקשים (joeld)", "c": "משחקי חשיבה והיגיון", "desc": "שולה המוקשים, ללא רשת, ללא פרסומות וללא רכישות."}, {"p": "dev.obfusk.sokobang", "name": "סוקובן", "c": "משחקי חשיבה והיגיון", "desc": "דחיפת קופסאות בחידות מבוך. לבדוק: מופיעה הרשאת רשת."}, {"p": "org.quentin_bettoum.librememorygame", "name": "משחק זיכרון חופשי", "c": "משחקי זיכרון", "desc": "התאמת קלפים עם כמה רמות קושי."}, {"p": "com.sidhant.match3", "name": "התאמת שלושה", "c": "פאזלים", "desc": "משחק התאמה, ללא פרסומות וללא אינטרנט."}, {"p": "com.sidhant.triplematch", "name": "טריפל מאץ'", "c": "פאזלים", "desc": "משחק התאמת שלישיות, עובד לגמרי ללא אינטרנט."}, {"p": "com.sidhant.blockblast", "name": "בלוק בלאסט", "c": "פאזלים", "desc": "פאזל בלוקים, ללא פרסומות, ללא מעקב, ללא אינטרנט."}, {"p": "com.blockdrop.game", "name": "בלוק דרופ (טטריס)", "c": "פאזלים", "desc": "משחק בלוקים נופלים בסגנון טטריס."}, {"p": "org.andstatus.game2048", "name": "2048", "c": "משחקי מספרים", "desc": "2048 פתוח, ללא פרסומות."}, {"p": "com.helddertierwelt.mentalmath", "name": "חשבון בראש", "c": "משחקי מספרים", "desc": "תרגול חשבון בעל פה עם תשע רמות קושי, בלי מעקב ובלי פרסומות."}, {"p": "com.sidhant.learnmath", "name": "ללמוד חשבון", "c": "משחקים לימודיים", "desc": "אימון חשבון במשחק, 60 שלבים, ללא אינטרנט וללא מעקב."}, {"p": "net.gcompris.full", "name": "GCompris", "c": "משחקים לימודיים", "desc": "חבילת פעילויות לימודיות לילדים בני 2 עד 10. לבדוק את גודל האפליקציה והרשאות."}, {"p": "com.agateau.tinywheels.android", "name": "פיקסל וילס", "c": "משחקי מכוניות ומרוצים", "desc": "מרוצי מכוניות מלמעלה, קוד פתוח."}, {"p": "org.asafonov.accelerace", "name": "אקסלרייס", "c": "משחקי מכוניות ומרוצים", "desc": "משחק מרוצים פשוט. לבדוק אם הוא רץ בתוך דפדפן פנימי (WebView)."}, {"p": "com.simondalvai.pocketbroomball", "name": "פוקט ברומבול", "c": "משחקי ספורט", "desc": "משחק ספורט עם מעל 100 קבוצות, בלי פרסומות ובלי הרשאות."}, {"p": "org99managers.futsal_edition", "name": "99 מנג'רס: פוטסל", "c": "משחקי ספורט", "desc": "ניהול קבוצת פוטסל עם מנוע משחק דו-ממדי."}];
-$("sa_seed").onclick = async () => {
+if ($("sa_seed")) $("sa_seed").onclick = async () => {
   const m = $("sa_msg"); m.className = "msg";
   if (!confirm("להוסיף " + SEED_GAMES.length + " משחקים לבדיקה? כולם ייכנסו בסטטוס \"ממתין לבדיקה\" וייחסמו עד שתאשר כל אחד אחרי בדיקה. משחק שכבר קיים לא יידרס.")) return;
   try {
@@ -738,6 +752,74 @@ $("sa_seed").onclick = async () => {
     }
     await bumpStoreRev(); m.textContent = "✓ נוספו. הם ממתינים לבדיקה ולא מופיעים ללקוחות."; m.classList.add("ok");
   } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+};
+
+// ===== משחקים: מסך פשוט (הדבקה אחת, מתג לטלפון, אשר/בטל) =====
+let gmUnsubG = null, gmUnsubD = null, gmGames = [], gmDevs = [];
+function mountEasyGames() {
+  if (gmUnsubG) return;
+  gmUnsubG = onSnapshot(collection(db, "storeApps"), snap => {
+    gmGames = []; snap.forEach(d => { const r = d.data(); if (r && r.kind === "game") gmGames.push({ ...r, id: d.id }); });
+    renderEasyGames();
+  }, e => { $("gm_list").innerHTML = '<p class="err">לא הצלחתי לטעון: ' + e.message + "</p>"; });
+  gmUnsubD = onSnapshot(query(collection(db, "devices"), where("paired", "==", true)), snap => {
+    gmDevs = []; snap.forEach(d => gmDevs.push({ ...d.data(), id: d.id })); renderEasyDevices();
+  }, e => { $("gm_devs").innerHTML = '<p class="err">לא הצלחתי לטעון: ' + e.message + "</p>"; });
+}
+const gmRow = () => { const el = document.createElement("div"); el.style.cssText = "border-top:1px solid #E3E8F0;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"; return el; };
+function renderEasyDevices() {
+  const box = $("gm_devs"); box.innerHTML = "";
+  if (!gmDevs.length) { box.innerHTML = '<p class="muted">אין טלפונים מחוברים.</p>'; return; }
+  gmDevs.sort((a, b) => (a.name || "").localeCompare(b.name || "", "he")).forEach(d => {
+    const eff = d.gamesMode || d.gamesChoice || "", on = eff === "approved";
+    const el = gmRow(); el.innerHTML = '<div><b></b><div class="muted" style="font-size:13px"></div></div><button></button>';
+    el.querySelector("b").textContent = d.name || d.id;
+    el.querySelector(".muted").textContent = on ? "משחקים מאושרים: דלוק" : "ללא משחקים";
+    const b = el.querySelector("button"); b.textContent = on ? "כיבוי משחקים" : "הפעלת משחקים"; if (on) b.className = "sec";
+    b.onclick = async () => {
+      b.disabled = true;
+      try { await updateDoc(doc(db, "devices", d.id), { gamesMode: on ? "none" : "approved", gamesAt: Date.now(), settingsBy: "admin", settingsAt: Date.now() }); }
+      catch (e) { alert("השמירה לא הצליחה: " + e.message); b.disabled = false; }
+    };
+    box.appendChild(el);
+  });
+}
+function renderEasyGames() {
+  const box = $("gm_list"); box.innerHTML = "";
+  if (!gmGames.length) { box.innerHTML = '<p class="muted">עדיין אין משחקים. הדבק קישור למעלה.</p>'; return; }
+  gmGames.sort((a, b) => (a.status === "approved" ? 0 : 1) - (b.status === "approved" ? 0 : 1) || (a.name || "").localeCompare(b.name || "", "he")).forEach(r => {
+    const ok = r.status === "approved", blocked = r.status === "blocked";
+    const el = gmRow(); el.innerHTML = '<div style="min-width:0"><b></b> <span class="chip"></span><div class="muted" style="font-size:13px"></div></div><button></button>';
+    el.querySelector("b").textContent = r.name || r.p;
+    const ch = el.querySelector(".chip"); ch.textContent = ok ? "מאושר" : blocked ? "חסום" : "לא מאושר"; ch.className = "chip " + (ok ? "ok" : blocked ? "bad" : "warn");
+    el.querySelector(".muted").textContent = (r.c || "") ;
+    const b = el.querySelector("button"); b.textContent = ok ? "בטל אישור" : "אשר"; if (ok) b.className = "sec";
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        if (ok) await updateDoc(doc(db, "storeApps", r.p), { status: "pending" });
+        else await updateDoc(doc(db, "storeApps", r.p), { status: "approved", checked: new Date().toISOString().slice(0, 10), notes: ((r.notes || "") + " אושר בלחיצה בניהול הפשוט, בלי חתימה.").trim() });
+        await bumpStoreRev();
+      } catch (e) { alert("השמירה לא הצליחה: " + e.message); b.disabled = false; }
+    };
+    box.appendChild(el);
+  });
+}
+$("gm_add").onclick = async () => {
+  const m = $("gm_msg"); m.className = "msg"; m.textContent = "";
+  const { pkgFromInput, fetchPlay } = await import("./storemeta.js");
+  const pkg = pkgFromInput($("gm_in").value);
+  if (!pkg) { m.textContent = "לא זיהיתי. הדבק קישור מ-Google Play או שם חבילה."; m.classList.add("err"); return; }
+  $("gm_add").disabled = true; m.textContent = "מחפש את המשחק…";
+  try {
+    if ((await getDoc(doc(db, "storeApps", pkg))).exists()) { m.textContent = "המשחק כבר ברשימה."; m.classList.add("err"); return; }
+    let meta = {}; try { meta = await fetchPlay(pkg) || {}; } catch (e) {}
+    await setDoc(doc(db, "storeApps", pkg), { p: pkg, name: meta.name || pkg, c: meta.category || "משחקים", desc: "", icon: meta.icon || "", kind: "game", status: "pending",
+      sig: "", ver: "", vc: 0, checked: "", lock: false, hidden: false, featured: false, popular: false, addedAt: Date.now() });
+    await bumpStoreRev();
+    m.textContent = "✓ " + (meta.name || pkg) + " נוסף. כדי לאפשר אותו – לחץ \"אשר\" ברשימה למטה."; m.classList.add("ok"); $("gm_in").value = "";
+  } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+  finally { $("gm_add").disabled = false; }
 };
 
 // בקשות הצטרפות: קוד הזיהוי מצורף אוטומטית

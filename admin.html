@@ -510,6 +510,8 @@ const SETTINGS = [
   { k: "waUpdates", t: "וואטסאפ: לחסום \"עדכונים\"", d: "סטטוסים וערוצים.", customer: true, def: false },
   { k: "waPhotos", t: "וואטסאפ: להסתיר תמונות פרופיל", d: "", customer: true, def: false },
   { k: "foodShops", t: "קניות מזון: פחות טשטוש תמונות", d: "באתרי סופר מאושרים (רמי לוי, שופרסל, ויקטורי ועוד) בודקים רק צניעות במקום לטשטש כל תמונה עם אדם. לא חל על אתרי בגדים. רק אתה קובע, הלקוח לא יכול לשנות. חל כש-\"Chrome עם טשטוש\" דלוק.", def: false },
+  { k: "cnameCheck", t: "זיהוי פרסומות מוסוות", d: "חוסם שם שנראה תמים אבל בפועל מפנה לשרת פרסומות ידוע. דלוק כברירת מחדל מגרסה 1.0.163. לכיבוי לטלפון מסוים – כבה כאן. נתמך מגרסה 1.0.162.", def: true },
+  { k: "adsPlus", t: "פרסומות מורחב", d: "חוסם כ-224 אלף דומיינים פרסומיים נוספים בכל הטלפון, מעבר לרשימה הרגילה. עלול לשבור אפליקציה או אתר שתלויים בפרסומות. דלוק כברירת מחדל מגרסה 1.0.163. אם אפליקציה מפסיקה לעבוד – כבה כאן לטלפון הזה. נתמך מגרסה 1.0.162.", def: true },
   { k: "chromeReal", t: "Chrome עם טשטוש", d: "גלישה ב-Chrome הרגיל עם טשטוש תמונות. נכנס לתוקף רק אם התעודה של מבצר מותקנת בטלפון. כבוי = דפדפן מבצר.", customer: true, def: false },
 ];
 // בחירות עם כמה אפשרויות. אותן אפשרויות קיימות גם במסך הניהול בטלפון, וההגדרה מסתנכרנת לשני הכיוונים
@@ -1277,7 +1279,8 @@ function watchRequests() {
         };
         el.querySelector("button[data-no]").before(ok);
         el.querySelector(".w").textContent = (r.reason ? "מהלקוח: " + r.reason + " · " : "") + "שליחת תשובה לא משנה שום הגדרה במכשיר. את השינוי עצמו אתה עושה בכרטיס הלקוח (לחץ על השם)."
-        if (r.label === "קוד תמיכה" && window.scDecodeText) { // קוד תמיכה שנשלח מהמכשיר: מפוענח אוטומטית
+        if (r.label === "אבחון חסימות") el.querySelector(".w").style.cssText = "white-space:pre-wrap;word-break:break-all;font-size:12px";
+        if ((r.label === "קוד תמיכה" || r.label === "אבחון חסימות") && window.scDecodeText) { // קוד תמיכה שנשלח מהמכשיר: מפוענח אוטומטית
           const pre = document.createElement("div"); pre.style.cssText = "white-space:pre-wrap;margin-top:8px;font-size:13px;background:#f3f6fb;border-radius:10px;padding:8px";
           pre.textContent = window.scDecodeText(r.reason || ""); el.querySelector(".w").after(pre);
         };

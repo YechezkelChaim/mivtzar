@@ -356,6 +356,14 @@
         <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח משנה הגדרות"><span></span></label></div>
     </div>
 
+    <div class="card" id="clapp">
+      <h2>הוספת אפליקציה ללקוח הזה בלבד</h2>
+      <p class="muted">הדבק קישור מ-Google Play או שם חבילה. האפליקציה תופיע בחנות רק אצל הלקוח הזה. לכולם – ממסך הבית, "אפליקציות לחנות".</p>
+      <input type="text" id="cl_in" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=…" aria-label="קישור או שם חבילה של אפליקציה ללקוח" style="width:100%">
+      <button id="cl_add">הוסף ללקוח</button>
+      <div class="msg" id="cl_msg"></div>
+      <div id="cl_list"></div>
+    </div>
     <details class="card tmp">
       <summary><h2 style="margin:0">פתיחה זמנית</h2></summary>
       <p class="muted">אישור חד-פעמי. הלקוח לוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים, וההגנה מפני הסרה נשארת פעילה.</p>
@@ -892,6 +900,62 @@ $("ea_add").onclick = async () => {
     m.textContent = easyRisk === "ok" ? "✓ " + (meta.name || pkg) + " נוספה כטיוטה ומוכנה לפרסום. לחץ \"פרסם\" ברשימה." : "✓ נוספה כטיוטה, אבל לא מוכנה לפרסום: " + easyWhy[0]; m.classList.add("ok"); $("ea_in").value = "";
   } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
   finally { $("ea_add").disabled = false; }
+};
+
+// ===== אפליקציה ללקוח אחד בלבד (בכרטיס הלקוח): הרשאה אישית ב-storeGrants =====
+let clUnsub = null, clId = "", clApps = [];
+function mountClientApps(id) {
+  if (clUnsub) clUnsub(); clId = id; clApps = []; $("cl_list").innerHTML = ""; $("cl_msg").textContent = "";
+  clUnsub = onSnapshot(doc(db, "storeGrants", id), async snap => {
+    const list = snap.exists() ? (snap.data().apps || []) : [];
+    const rows = [];
+    for (const p of list) { let n = p; try { const d = await getDoc(doc(db, "storeApps", p)); if (d.exists() && d.data().name) n = d.data().name; } catch (e) {} rows.push({ p, n }); }
+    clApps = list; renderClientApps(rows);
+  }, e => { $("cl_list").innerHTML = '<p class="err">לא הצלחתי לטעון: ' + e.message + "</p>"; });
+}
+function renderClientApps(rows) {
+  const box = $("cl_list"); box.innerHTML = rows.length ? '<h3 class="gh">אפליקציות שנוספו ללקוח הזה</h3>' : "";
+  rows.forEach(r => {
+    const el = gmRow(); el.innerHTML = '<div style="min-width:0"><b></b><div class="muted" style="font-size:13px"></div></div><button class="sec">הסר מהלקוח</button>';
+    el.querySelector("b").textContent = r.n; el.querySelector(".muted").textContent = r.p;
+    el.querySelector("button").onclick = async () => {
+      try { await setDoc(doc(db, "storeGrants", clId), { apps: clApps.filter(x => x !== r.p), updatedAt: Date.now() }, { merge: true }); await bumpStoreRev(); }
+      catch (e) { alert("השמירה לא הצליחה: " + e.message); }
+    };
+    box.appendChild(el);
+  });
+}
+$("cl_add").onclick = async () => {
+  const m = $("cl_msg"); m.className = "msg"; m.textContent = "";
+  const { pkgFromInput, fetchPlay } = await import("./storemeta.js");
+  const pkg = pkgFromInput($("cl_in").value);
+  if (!pkg) { m.textContent = "לא זיהיתי. הדבק קישור מ-Google Play או שם חבילה."; m.classList.add("err"); return; }
+  const id = clId; $("cl_add").disabled = true; m.textContent = "מחפש את האפליקציה…";
+  try {
+    const ref = doc(db, "storeApps", pkg), ex = await getDoc(ref);
+    let name = pkg;
+    if (ex.exists()) {
+      const d = ex.data(); name = d.name || pkg;
+      if (d.kind === "game") { m.textContent = "זה משחק. משחקים מנוהלים ממסך \"משחקים\"."; m.classList.add("err"); return; }
+      if (d.access === "open" && d.pub === "published" && !d.disabled) { m.textContent = "האפליקציה כבר פתוחה לכולם בחנות."; m.classList.add("err"); return; }
+      if (d.access !== "clients" || d.pub !== "published" || d.disabled) { m.textContent = "האפליקציה קיימת בחנות בהגדרה אחרת (חסומה, מושבתת או למסלולים). טפל בה ב\"ניהול חנות האפליקציות\"."; m.classList.add("err"); return; }
+    } else {
+      let meta = {}; try { meta = await fetchPlay(pkg) || {}; } catch (e) {}
+      const cat = meta.category || "שונות", now = Date.now();
+      const { assessRisks } = await import("./apprisk.js");
+      const found = !!meta.onPlay, risks = found ? assessRisks({ p: pkg, name: meta.name, cats: [cat], onPlay: true }).filter(x => x.level !== "info") : [];
+      if (!found) { m.textContent = "לא מצאתי אותה ב-Google Play, ולכן לא הוספתי."; m.classList.add("err"); return; }
+      if (risks.length) { m.textContent = "נדרשת בדיקה נוספת: " + risks[0].text + " טפל בה ב\"ניהול חנות האפליקציות\"."; m.classList.add("err"); return; }
+      name = meta.name || pkg;
+      await setDoc(ref, { v: 2, p: pkg, name, c: cat, cats: [cat], desc: "", icon: meta.icon || "", dev: meta.dev || "", verName: meta.verName || "", vc: 0, size: 0, minSdk: Number(meta.minSdk) || 0,
+        perms: [], sig: "", apkSha: "", flags: {}, warnings: [], kind: "", access: "clients", tracks: [], grant: [], vis: "shown", pub: "published", disabled: false, hidden: true,
+        featured: false, popular: false, src: "easy-client", addedAt: now, updatedAt: now, updatedBy: "easy" });
+    }
+    await setDoc(doc(db, "storeGrants", id), { apps: [...new Set([...clApps, pkg])], updatedAt: Date.now() }, { merge: true });
+    await bumpStoreRev();
+    m.textContent = "✓ " + name + " נוספה ללקוח הזה בלבד."; m.classList.add("ok"); $("cl_in").value = "";
+  } catch (e) { m.textContent = "לא הצליח: " + e.message; m.classList.add("err"); }
+  finally { $("cl_add").disabled = false; }
 };
 
 // בקשות הצטרפות: קוד הזיהוי מצורף אוטומטית
@@ -1549,7 +1613,7 @@ function showDevice(id) {
     const first = !cur || cur.id !== id;
     cur = { id, ...snap.data() };
     render();
-    if (first) loadConsents(id);
+    if (first) { loadConsents(id); mountClientApps(id); }
   });
 }
 $("back").onclick = goBack;

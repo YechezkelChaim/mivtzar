@@ -364,6 +364,26 @@
       <div class="msg" id="cl_msg"></div>
       <div id="cl_list"></div>
     </div>
+    <details class="card" id="sendmsgcard" open>
+      <summary><h2 style="margin:0">שליחת הודעה ללקוח</h2></summary>
+      <p class="muted">הודעה חופשית, גם בלי שהלקוח שאל משהו. הלקוח מקבל התראה בטלפון, והיא מופיעה אצלו במסך ההודעות. אפשר להשתמש בזה כדי לעדכן אותו שבקשה קודמת טופלה.</p>
+      <textarea id="smText" rows="3" maxlength="500" aria-label="הודעה ללקוח" placeholder="למשל: האתר שביקשת נפתח, אפשר לרענן את הדף." style="width:100%"></textarea>
+      <button id="smSend" class="cta" style="margin:6px 0">שליחת הודעה</button>
+      <p class="muted" id="smMsg"></p>
+    </details>
+
+    <details class="card" id="siteallowcard" open>
+      <summary><h2 style="margin:0">הוסף אתר ללקוח</h2></summary>
+      <p class="muted">האתר נפתח בטלפון של הלקוח הזה בלבד, בלי שהוא צריך לבקש. מתעדכן לבד בטלפון תוך דקות, אצל לקוחות שעודכנו לגרסה 1.0.180 ומעלה (אצל גרסה ישנה יותר האתר ייפתח רק אחרי העדכון). אתרי מבוגרים, הימורים, היכרויות, וידאו וחיפוש חלופי נשארים חסומים תמיד.</p>
+      <div class="field"><span class="fl">כתובת האתר</span><input id="saHost" type="text" dir="ltr" placeholder="למשל ynet.co.il" autocomplete="off" style="width:100%"></div>
+      <div class="field"><span class="fl">לכמה זמן</span><div class="chips" data-for="saDur"></div></div>
+      <select id="saDur" hidden aria-label="משך"><option value="168">שבוע</option><option value="720">חודש</option><option value="-1" selected>לתמיד</option></select>
+      <button id="saAdd" class="cta" style="margin-bottom:6px">הוספת האתר ללקוח</button>
+      <p class="muted" id="saMsg"></p>
+      <h3 class="gh">אתרים שהוספת</h3>
+      <div id="saList"></div>
+    </details>
+
     <details class="card tmp">
       <summary><h2 style="margin:0">פתיחה זמנית</h2></summary>
       <p class="muted">אישור חד-פעמי. הלקוח לוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים, וההגנה מפני הסרה נשארת פעילה.</p>
@@ -1626,7 +1646,7 @@ function showDevice(id) {
     if (!snap.exists()) { goBack(); return; }
     const first = !cur || cur.id !== id;
     cur = { id, ...snap.data() };
-    render();
+    render(); renderSiteAllow();
     if (first) { loadConsents(id); mountClientApps(id); }
   });
 }
@@ -1822,6 +1842,53 @@ function chipify() {
   $("gsum").textContent = lab("gtype") + " · " + lab("gmins") + " · להפעלה תוך " + lab("gredeem");
 }
 chipify();
+// ----- הוספת אתר ללקוח ישירות (בלי בקשה): device.siteAllow.<rid> = {host, durationMs, createdAt, cancelled} -----
+const SA_NEVER = ["youtube.com","youtu.be","youtube-nocookie.com","youtubekids.com","googlevideo.com","tiktok.com","twitch.tv","kick.com","duckduckgo.com","yandex.com","yandex.ru","baidu.com","google.com","bing.com"];
+function saHost(v) {
+  let h = String(v || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").split(/[\/?#]/)[0].replace(/^www\./, "").replace(/:\d+$/, "");
+  return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h) ? h : "";
+}
+function renderSiteAllow() {
+  const box = $("saList"); if (!box || !cur) return;
+  const m = cur.siteAllow || {}; box.innerHTML = "";
+  const rows = Object.entries(m).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+  if (!rows.length) { box.innerHTML = '<p class="muted">עוד לא הוספת אתרים.</p>'; return; }
+  rows.forEach(([rid, g]) => {
+    const row = document.createElement("div"); row.style.cssText = "display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e3e7ef";
+    const left = g.durationMs > 0 ? " · " + (g.durationMs / 3600000 >= 24 ? Math.round(g.durationMs / 86400000) + " ימים" : Math.round(g.durationMs / 3600000) + " שעות") : " · לתמיד";
+    const t = document.createElement("span"); t.dir = "ltr"; t.textContent = g.host + (g.cancelled ? " (הוסר)" : "") + left;
+    row.appendChild(t);
+    if (!g.cancelled) { const b = document.createElement("button"); b.textContent = "הסרה"; b.onclick = async () => {
+      if (!confirm("להסיר את " + g.host + " מהלקוח?")) return;
+      try { await updateDoc(doc(db, "devices", cur.id), { ["siteAllow." + rid + ".cancelled"]: true }); } catch (e) { alert("לא הצליח: " + e.message); } }; row.appendChild(b); }
+    box.appendChild(row);
+  });
+}
+$("smSend").onclick = async () => {
+  const out = $("smMsg"); out.textContent = "";
+  const text = $("smText").value.trim();
+  if (!text) { out.textContent = "כתוב את ההודעה."; return; }
+  if (!confirm("לשלוח את ההודעה ל\"" + (cur.name || "המכשיר") + "\"?")) return;
+  try {
+    const now = Date.now();
+    await setDoc(doc(collection(db, "messages")), { deviceId: cur.id, from: "admin", text: text.slice(0, 500), createdAt: now });
+    await updateDoc(doc(db, "devices", cur.id), { msgReplyAt: now });
+    $("smText").value = ""; out.textContent = "✓ נשלח. הלקוח יקבל התראה.";
+  } catch (e) { out.textContent = "השליחה לא הצליחה: " + e.message; }
+};
+$("saAdd").onclick = async () => {
+  const msg = $("saMsg"); msg.textContent = "";
+  const host = saHost($("saHost").value);
+  if (!host) { msg.textContent = "כתובת לא תקינה. למשל ynet.co.il"; return; }
+  if (SA_NEVER.some(d => host === d || host.endsWith("." + d))) { msg.textContent = "האתר הזה חסום תמיד במבצר ואי אפשר להוסיף אותו."; return; }
+  const hours = Number($("saDur").value), lab = $("saDur").selectedOptions[0].textContent;
+  if (!confirm("לפתוח את " + host + " ב\"" + (cur.name || "המכשיר") + "\" ל" + lab + "?")) return;
+  const rid = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  try {
+    await updateDoc(doc(db, "devices", cur.id), { ["siteAllow." + rid]: { host, durationMs: hours < 0 ? -1 : hours * 3600000, createdAt: Date.now(), cancelled: false } });
+    msg.textContent = "✓ נשלח. האתר ייפתח בטלפון תוך דקות."; $("saHost").value = "";
+  } catch (e) { msg.textContent = "לא הצליח: " + e.message; }
+};
 $("ggive").onclick = async () => {
   const m = $("dmsg"); m.className = "msg";
   try { await giveGrant(cur.id, $("gtype").value, Number($("gmins").value), Number($("gredeem").value)); m.textContent = "✓ האישור נשלח. הלקוח יקבל הודעה."; m.classList.add("ok"); }

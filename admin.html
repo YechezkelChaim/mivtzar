@@ -144,6 +144,21 @@
   details.tmp summary::after, details.sub summary::after, details.dz summary::after { content:"▾"; color:var(--muted); transition:.15s; }
   details[open] > summary::after { transform:rotate(180deg); }
   details[open] > summary { margin-bottom:8px; }
+  details.acc { padding-top:14px; padding-bottom:14px; margin-bottom:10px; }
+  details.acc > summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:10px; min-height:30px; }
+  details.acc > summary::-webkit-details-marker { display:none; }
+  details.acc > summary h2 { margin:0; font-size:17px; flex:1; }
+  details.acc > summary::after { content:"▾"; color:var(--muted); transition:.15s; }
+  details.acc[open] > summary { margin-bottom:10px; }
+  .cnt2 { min-width:24px; height:24px; border-radius:12px; background:var(--red); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .cnt2:empty { display:none; }
+  .fix { border:1px solid #F0D3CF; background:#FFFBFA; border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .fix p { margin:4px 0 8px; }
+  .steps { margin:6px 0 10px; padding-inline-start:20px; line-height:1.6; }
+  .devf { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:4px; }
+  .devf.hide { display:none; }
+  .devwhy { color:var(--red); font-size:14px; font-weight:600; }
+  .devwhy:empty { display:none; }
   details.dz { border-color:#F0D3CF; background:#FFFBFA; }
   details.dz summary { color:var(--red); }
   details.dz h3 { font-size:16px; margin:16px 0 4px; padding-top:12px; border-top:1px solid #F0D3CF; }
@@ -188,7 +203,7 @@
     <div id="tilesView">
       <div class="hello"><h2>שלום 👋</h2><p class="muted">מה דורש אותך היום?</p></div>
       <div id="notifBox" class="card hide" style="display:flex;align-items:center;gap:12px;justify-content:space-between">
-        <div><b>התראה על כל בקשה חדשה</b><div class="muted" id="notifTxt" style="margin:2px 0 0">צליל והודעה בטלפון או במחשב, כשהאתר פתוח (גם ברקע).</div></div>
+        <div><b>התראה על בקשה חדשה ועל תקלת הגנה</b><div class="muted" id="notifTxt" style="margin:2px 0 0">צליל והודעה בטלפון או במחשב, כשהאתר פתוח (גם ברקע).</div></div>
         <button id="notifOn" style="width:auto;margin:0;flex:none">הפעלה</button>
       </div>
       <div id="attn" class="card hide" aria-live="polite"><h2 style="margin:0 0 6px;font-size:18px">דורש טיפול עכשיו</h2><div id="attnList"></div></div>
@@ -207,9 +222,9 @@
     <div class="card" id="reqcard">
             <div id="reqs"><p>אין בקשות.</p></div>
     </div>
-    <div class="card"><h2>היסטוריית בקשות</h2>
+    <details class="card acc"><summary><h2>היסטוריית בקשות</h2></summary>
       <p class="muted">"נכנס לתוקף במכשיר" מופיע רק אחרי שהמכשיר עצמו אישר שקיבל והחיל את ההרשאה. "אושר, ממתין למכשיר" אומר שהמכשיר עוד לא דיווח (כבוי, בלי אינטרנט או שלא התעדכן).</p>
-      <div id="reqhist"><p class="muted">טוען…</p></div></div>
+      <div id="reqhist"><p class="muted">טוען…</p></div></details>
     </section>
     <section class="hide" data-sec="msgs">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>הודעות מלקוחות</h2></div>
@@ -218,6 +233,7 @@
     <section class="hide" data-sec="devs">
       <div class="secbar"><button class="sec" data-home>→ חזרה</button><h2>המכשירים שלי</h2></div>
     <div class="card">
+      <div id="devf" class="devf hide"><b></b><button class="sec" id="devfall">הצג את כל המכשירים</button></div>
             <div id="list"><p>טוען…</p></div>
     </div>
     </section>
@@ -336,10 +352,34 @@
       <button class="sec" id="dedit" style="margin-top:6px">עריכת שם הלקוח</button>
       <div class="muted" id="dinfo"></div>
       <p id="healthst" class="health"></p>
+      <button id="gofix" class="cta hide">לפתרון התקלה</button>
     </div>
 
-    <div class="card">
-      <h2>מה הלקוח מקבל</h2>
+    <details class="card acc" name="dacc" id="acc_fix">
+      <summary><h2>תקלות ופתרון</h2><span class="cnt2" id="fixn"></span></summary>
+      <div id="fixlist"></div>
+      <details class="sub" id="stuck"><summary>אפליקציה לא עובדת אצל הלקוח</summary>
+        <ol class="steps"><li>שולחים ללקוח את ההוראות (הכפתור כאן).</li><li>הלקוח שולח דוח תקלה, והוא מגיע אליך ל"בקשות".</li><li>אם הדוח מציין שרת חסום: מוסיפים את שמו למטה. בגרסה 1.0.184 מגיעה גם בקשת פתיחה, ומספיק לאשר אותה.</li></ol>
+        <div class="btns"><button id="copystuck">העתקת הוראות ללקוח</button><button class="sec" id="goreqs">לבקשות</button></div>
+        <p class="muted">בחירת אפליקציה בדוח בקשת פתיחה אוטומטית ותיבת "שרתים מותרים" פועלות רק מגרסת הבדיקה 1.0.184, שעוד לא פורסמה.</p>
+      </details>
+      <details class="sub"><summary>תיקון אפליקציה שנתקעה (שרתים מותרים ללקוח הזה)</summary>
+        <p class="muted">מעתיקים לכאן את שם השרת שדוח התקלה מציין כחסום. נפתח רק השם הזה, וכל שאר הסינון נשאר.</p>
+        <textarea id="allowhosts" aria-label="שרתים מותרים, שם בכל שורה" placeholder="למשל api.example.com" dir="ltr"></textarea>
+        <button id="saveah">שמירה</button>
+      </details>
+    <details class="sub" id="sccard">
+      <summary>פענוח קוד תמיכה</summary>
+      <p style="font-size:13px;color:#59657a;margin:8px 0">הלקוח שולח לך את הקוד מהמסך הראשי ("קוד תמיכה"). הדבק אותו כאן ותראה מה התקלה ומה לעשות. אין בקוד מידע אישי.</p>
+      <input id="scin" dir="ltr" placeholder="למשל 1-02139-11553-7" aria-label="קוד תמיכה" style="width:100%;padding:10px;border:1px solid #cfd6e4;border-radius:10px;font-size:16px">
+      <button id="scbtn" class="cta" style="margin-top:8px">פענוח</button>
+      <div id="scout" style="margin-top:10px;font-size:14px;line-height:1.7"></div>
+    </details>
+
+    </details>
+
+    <details class="card acc" name="dacc" id="acc_plan">
+      <summary><h2>מה הלקוח מקבל</h2></summary>
       <div class="opt"><div class="ot"><b>חבילה</b><small>פלוס: חיפוש בגוגל, וואטסאפ, בקשות אישור ובחירת מצב תמונות</small></div>
         <div class="seg"><button data-plus="0">בסיס</button><button data-plus="-1">פלוס</button></div></div>
       <p id="plusst" class="hint"></p>
@@ -354,26 +394,26 @@
       <p id="gamesst" class="hint"></p>
       <div class="opt"><div class="ot"><b>הלקוח משנה הגדרות</b><small>כבוי: אי אפשר לשנות כלום במכשיר (למשל מכשיר של ילד)</small></div>
         <label class="sw"><input type="checkbox" data-top="customerCanManage" aria-label="הלקוח משנה הגדרות"><span></span></label></div>
-    </div>
+    </details>
 
-    <div class="card" id="clapp">
-      <h2>הוספת אפליקציה ללקוח הזה בלבד</h2>
+    <details class="card acc" name="dacc" id="clapp">
+      <summary><h2>הוספת אפליקציה ללקוח הזה בלבד</h2></summary>
       <p class="muted">הדבק קישור מ-Google Play או שם חבילה. האפליקציה תופיע בחנות רק אצל הלקוח הזה. לכולם – ממסך הבית, "אפליקציות לחנות".</p>
       <input type="text" id="cl_in" dir="ltr" placeholder="https://play.google.com/store/apps/details?id=…" aria-label="קישור או שם חבילה של אפליקציה ללקוח" style="width:100%">
       <button id="cl_add">הוסף ללקוח</button>
       <div class="msg" id="cl_msg"></div>
       <div id="cl_list"></div>
-    </div>
-    <details class="card" id="sendmsgcard" open>
-      <summary><h2 style="margin:0">שליחת הודעה ללקוח</h2></summary>
+    </details>
+    <details class="card acc" name="dacc" id="sendmsgcard">
+      <summary><h2>שליחת הודעה ללקוח</h2></summary>
       <p class="muted">הודעה חופשית, גם בלי שהלקוח שאל משהו. הלקוח מקבל התראה בטלפון, והיא מופיעה אצלו במסך ההודעות. אפשר להשתמש בזה כדי לעדכן אותו שבקשה קודמת טופלה.</p>
       <textarea id="smText" rows="3" maxlength="500" aria-label="הודעה ללקוח" placeholder="למשל: האתר שביקשת נפתח, אפשר לרענן את הדף." style="width:100%"></textarea>
       <button id="smSend" class="cta" style="margin:6px 0">שליחת הודעה</button>
       <p class="muted" id="smMsg"></p>
     </details>
 
-    <details class="card" id="siteallowcard" open>
-      <summary><h2 style="margin:0">הוסף אתר ללקוח</h2></summary>
+    <details class="card acc" name="dacc" id="siteallowcard">
+      <summary><h2>הוסף אתר ללקוח</h2></summary>
       <p class="muted">האתר נפתח בטלפון של הלקוח הזה בלבד, בלי שהוא צריך לבקש. מתעדכן לבד בטלפון תוך דקות, אצל לקוחות שעודכנו לגרסה 1.0.180 ומעלה (אצל גרסה ישנה יותר האתר ייפתח רק אחרי העדכון). אתרי מבוגרים, הימורים, היכרויות, וידאו וחיפוש חלופי נשארים חסומים תמיד.</p>
       <div class="field"><span class="fl">כתובת האתר</span><input id="saHost" type="text" dir="ltr" placeholder="למשל ynet.co.il" autocomplete="off" style="width:100%"></div>
       <div class="field"><span class="fl">לכמה זמן</span><div class="chips" data-for="saDur"></div></div>
@@ -384,8 +424,8 @@
       <div id="saList"></div>
     </details>
 
-    <details class="card tmp">
-      <summary><h2 style="margin:0">פתיחה זמנית</h2></summary>
+    <details class="card acc tmp" name="dacc" id="acc_tmp">
+      <summary><h2>פתיחה זמנית</h2></summary>
       <p class="muted">אישור חד-פעמי. הלקוח לוחץ "הפעל עכשיו", ורק אז הזמן מתחיל. אתרים למבוגרים והימורים נשארים חסומים, וההגנה מפני הסרה נשארת פעילה.</p>
       <div class="field"><span class="fl">מה לפתוח</span><div class="chips" data-for="gtype"></div></div>
       <div class="field"><span class="fl">לכמה זמן</span><div class="chips" data-for="gmins"></div></div>
@@ -399,16 +439,8 @@
       <div id="grants"></div>
     </details>
 
-    <details class="card" id="sccard">
-      <summary><b>פענוח קוד תמיכה</b></summary>
-      <p style="font-size:13px;color:#59657a;margin:8px 0">הלקוח שולח לך את הקוד מהמסך הראשי ("קוד תמיכה"). הדבק אותו כאן ותראה מה התקלה ומה לעשות. אין בקוד מידע אישי.</p>
-      <input id="scin" dir="ltr" placeholder="למשל 1-02139-11553-7" aria-label="קוד תמיכה" style="width:100%;padding:10px;border:1px solid #cfd6e4;border-radius:10px;font-size:16px">
-      <button id="scbtn" class="cta" style="margin-top:8px">פענוח</button>
-      <div id="scout" style="margin-top:10px;font-size:14px;line-height:1.7"></div>
-    </details>
-
-    <div class="card">
-      <h2>סינון והגבלות</h2>
+    <details class="card acc" name="dacc" id="acc_sets">
+      <summary><h2>סינון והגבלות</h2></summary>
       <div id="sets"></div>
       <details class="sub" style="display:none" hidden><summary>אתרים חסומים ידנית</summary>
         <textarea id="mblock" aria-label="אתרים חסומים ידנית, כתובת בכל שורה" placeholder="כתובת בכל שורה, למשל example.com"></textarea>
@@ -420,16 +452,16 @@
         <textarea id="extraapps" dir="ltr" aria-label="אפליקציות נוספות לחסימה, שם חבילה בכל שורה"></textarea>
         <button id="saveapps">שמירה</button>
       </details>
-    </div>
+    </details>
 
-    <div class="card">
-      <h2>הקוד האישי של הלקוח</h2>
+    <details class="card acc" name="dacc" id="acc_pin">
+      <summary><h2>הקוד האישי של הלקוח</h2></summary>
       <p id="cpinst"></p>
       <div class="btns"><button class="sec" id="cpinset">קביעת קוד חדש</button><button class="danger" id="cpindel">מחיקת הקוד</button></div>
-    </div>
+    </details>
 
-    <details class="card dz">
-      <summary>פעולות מתקדמות</summary>
+    <details class="card acc dz" name="dacc">
+      <summary><h2>פעולות מתקדמות</h2></summary>
       <h3>מבצר אישי</h3>
       <p>קובע מי מנהל את הרשאות האפליקציות: "אני" (המנהל) או "הלקוח". הרשאה חריגה, שמיועדת ללקוחות מעטים.</p>
       <div class="seg"><button data-track="standard">אני</button><button data-track="personal">הלקוח</button></div>
@@ -510,6 +542,7 @@ function applyNav(st) {
   if (st.dev) { showDevice(st.dev); return; }
   if (unsubDev) { unsubDev(); unsubDev = null; }
   show("home");
+  devFilter = st.f || null; renderDevList();
   secUI(st.sec || null);
 }
 function goBack() {
@@ -527,9 +560,10 @@ document.querySelectorAll("[data-open]").forEach(t => {
   t.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSec(t.dataset.open); } };
 });
 document.querySelectorAll("[data-home]").forEach(b => b.onclick = goBack);
+$("devfall").onclick = () => openSec("devs");
 document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => {
   const k = b.dataset.tab, inDevice = !$("device").classList.contains("hide");
-  if (!inDevice && (curSec || "home") === k) { window.scrollTo(0, 0); return; }
+  if (!inDevice && (curSec || "home") === k && !devFilter) { window.scrollTo(0, 0); return; }
   if (k === "home") { history.pushState({}, ""); applyNav({}); } else openSec(k);
 });
 // "דורש טיפול עכשיו": מסכם בראש מסך הבית מה מחכה, לפי דחיפות. מתעדכן מאותם נתונים שכבר נטענים.
@@ -544,7 +578,8 @@ function paintAttention() {
     const n = ATT[key] || 0; if (!n) return; any = true;
     const r = document.createElement("div"); r.className = "arow2 " + cls; r.setAttribute("role", "button"); r.tabIndex = 0;
     r.innerHTML = "<span></span><span class='n'></span>"; r.children[0].textContent = label; r.children[1].textContent = n;
-    r.onclick = () => openSec(sec); r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSec(sec); } };
+    const go = () => IS[key] ? openDevs(key) : openSec(sec);
+    r.onclick = go; r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
     list.append(r);
   });
   box.classList.toggle("hide", !any);
@@ -556,6 +591,56 @@ function setTile(key, text, count) {
   if (c) { c.textContent = count || ""; t.classList.toggle("has", !!count); }
   const tb = $("tb-" + key); if (tb) { tb.textContent = count || ""; tb.classList.toggle("has", !!count); }
 }
+
+// סינון רשימת המכשירים: לחיצה על "תקלת הגנה" או "לא דיווחו" מציגה רק אותם
+const inactive = r => ["removed", "unknown"].includes(devStatus(r).k);
+const IS = { problem: r => !inactive(r) && r.healthOk === false && !r.released, silent: r => devStatus(r).k === "offline" };
+const FILTER_NAME = { problem: "מכשירים עם תקלת הגנה", silent: "מכשירים שלא דיווחו מעל 45 דקות" };
+let devFilter = null, lastRows = [];
+// התראה כשנוצרת תקלת הגנה חדשה (לא על מה שכבר היה בזמן פתיחת האתר)
+let knownProblems = null;
+function alertProblems(rows) {
+  const fresh = knownProblems ? rows.filter(r => !knownProblems.has(r.id)) : [];
+  knownProblems = new Set(rows.map(r => r.id));
+  fresh.forEach(r => {
+    beep();
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        const n = new Notification("תקלת הגנה אצל לקוח", { body: (r.name || "מכשיר") + " – " + (healthCodes(r).map(c => HEALTH[c] || c).join(" · ") || "תקלה"), tag: "prob-" + r.id });
+        n.onclick = () => { window.focus(); openDevice(r.id); n.close(); };
+      } catch (e) {}
+    }
+  });
+}
+function openDevs(f) { history.pushState({ sec: "devs", f }, ""); applyNav({ sec: "devs", f }); }
+function renderDevList() {
+  const list = $("list"), rows = devFilter ? lastRows.filter(IS[devFilter]) : lastRows;
+  $("devf").classList.toggle("hide", !devFilter);
+  if (devFilter) $("devf").querySelector("b").textContent = "מוצגים רק: " + FILTER_NAME[devFilter] + " (" + rows.length + ")";
+  list.innerHTML = rows.length ? "" : (devFilter ? "<p>אין כרגע מכשירים כאלה.</p>" : "<p>עוד אין מכשירים מחוברים.</p>");
+  let lastGroup = null;
+  rows.forEach(r => {
+    const group = inactive(r) ? "inactive" : "active";
+    if (group !== lastGroup && group === "inactive") {
+      const h = document.createElement("div");
+      h.className = "muted"; h.style.cssText = "margin:14px 0 4px;font-weight:700";
+      h.textContent = "לא פעילים / הוסרו (לא נמחקו – הנתונים והחשבונאות נשמרים)";
+      list.appendChild(h);
+    }
+    lastGroup = group;
+    const el = document.createElement("div");
+    el.className = "dev"; el.setAttribute("role", "button"); el.tabIndex = 0;
+    const stt = devStatus(r);
+    el.innerHTML = `<div><span class="dot" style="background:${stt.c}"></span><b></b><div class="muted" style="margin:2px 0 0"></div><div class="devwhy"></div></div><span>›</span>`;
+    el.querySelector("b").textContent = r.name || "מכשיר";
+    el.querySelector(".muted").textContent = `${r.model || ""} · גרסה ${r.version || "?"} · ${stt.t}${r.trackActive === "personal" ? " · מבצר אישי" : ""}${r.customerCanManage ? " · הלקוח מנהל" : ""} · ${planLabel(r)}`;
+    el.querySelector(".devwhy").textContent = r.healthOk === false && !r.released ? "⚠ " + (healthCodes(r).map(c => HEALTH[c] || c).join(" · ") || "תקלה בהגנה") : "";
+    el.onclick = () => openDevice(r.id);
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDevice(r.id); } };
+    list.appendChild(el);
+  });
+}
+const healthCodes = r => (r.healthNote || "").split(",").filter(x => x && x !== "ok" && !ADVICE[x]);
 
 // הגדרות. customer = גם הלקוח יכול לשנות (כשמותר לו)
 const SETTINGS = [
@@ -649,36 +734,18 @@ onAuthStateChanged(auth, user => {
     snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
     // ניקוי חד-פעמי (15.12.2026): קודים אישיים של לקוחות כבר לא נשמרים בשרת. מוחקים את מה שנשמר בגרסאות קודמות.
     snap.forEach(d => { if (d.data().customerPin && !pinCleaned.has(d.id)) { pinCleaned.add(d.id); updateDoc(d.ref, { customerPin: deleteField() }).catch(() => pinCleaned.delete(d.id)); } });
-    const inactive = r => ["removed", "unknown"].includes(devStatus(r).k);
     rows.sort((a, b) => (inactive(a) - inactive(b)) || (a.name || "").localeCompare(b.name || "", "he"));
-    $("list").innerHTML = rows.length ? "" : "<p>עוד אין מכשירים מחוברים.</p>";
     const plusN = rows.filter(r => plusActive(r)).length, inN = rows.filter(inactive).length;
-    ATT.silent = rows.filter(r => devStatus(r).k === "offline").length;
-    ATT.problem = rows.filter(r => !inactive(r) && r.healthOk === false && !r.released).length;
+    ATT.silent = rows.filter(IS.silent).length;
+    ATT.problem = rows.filter(IS.problem).length;
+    alertProblems(rows.filter(IS.problem));
     paintAttention();
     setTile("devs", rows.length ? (rows.length - inN) + " פעילים · " + plusN + " בפלוס" + (inN ? " · " + inN + " לא פעילים" : "") : "עוד אין מכשירים");
-    let lastGroup = null;
     rows.forEach(r => { devNames[r.id] = r.name || r.model || "מכשיר"; devRows[r.id] = r; });
     if (typeof rerenderThreads === "function") rerenderThreads();
     if (!namesReady) { namesReady = true; watchRequests(); watchStores(); watchPromos(); watchMessages(); watchStore(); }
-    rows.forEach(r => {
-      const group = inactive(r) ? "inactive" : "active";
-      if (group !== lastGroup && group === "inactive") {
-        const h = document.createElement("div");
-        h.className = "muted"; h.style.cssText = "margin:14px 0 4px;font-weight:700";
-        h.textContent = "לא פעילים / הוסרו (לא נמחקו – הנתונים והחשבונאות נשמרים)";
-        $("list").appendChild(h);
-      }
-      lastGroup = group;
-      const el = document.createElement("div");
-      el.className = "dev";
-      const stt = devStatus(r);
-      el.innerHTML = `<div><span class="dot" style="background:${stt.c}"></span><b></b><div class="muted" style="margin:2px 0 0"></div></div><span>›</span>`;
-      el.querySelector("b").textContent = r.name || "מכשיר";
-      el.querySelector(".muted").textContent = `${r.model || ""} · גרסה ${r.version || "?"} · ${stt.t}${r.healthOk === false ? " · ⚠ תקלה בהגנה" : ""}${r.trackActive === "personal" ? " · מבצר אישי" : ""}${r.customerCanManage ? " · הלקוח מנהל" : ""} · ${planLabel(r)}`;
-      el.onclick = () => openDevice(r.id);
-      $("list").appendChild(el);
-    });
+    lastRows = rows;
+    renderDevList();
   }, e => { $("list").innerHTML = '<p class="err">אין הרשאה. רק חשבון המנהל יכול להיכנס.</p>'; });
 });
 
@@ -697,6 +764,46 @@ function devStatus(r) {
 const ADVICE = { guard_one: "🔁 ההגנה הופעלה מחדש אוטומטית פעם אחת ב-24 השעות האחרונות (אחרי קריסה)", guard_few: "🔁 ההגנה הופעלה מחדש אוטומטית כמה פעמים ב-24 השעות האחרונות (קריסות חוזרות)", guard_many: "⚠ ההגנה הופעלה מחדש אוטומטית 5 פעמים ויותר ב-24 השעות האחרונות: כדאי לבדוק את המכשיר", battery_opt: "🔋 חיסכון בסוללה פעיל לאפליקציה: אחרי קריסה ההגנה עלולה לא לחזור מיד. הלקוח צריך ללחוץ \"אפשר עבודה ברקע\"",
     ca_pending: "⏳ ממתין להתקנת תעודה אצל הלקוח: Chrome עם טשטוש עוד לא פעיל", do_on: "🛡️ מסלול \"מבצר מוגן\" (Device Owner): אי אפשר לעצור או להסיר בכוח", aon_off: "מומלץ להפעיל במערכת \"VPN תמיד פעיל\" (הגדרות > רשת > VPN > מבצר)", lockdown_off: "מומלץ להפעיל גם \"חסום חיבורים בלי VPN\"" };
 const HEALTH = { vpn_off: "סינון האתרים כבוי", vpn_unreliable: "סינון האתרים לא אמין", acc_off: "חסימת האפליקציות כבויה", admin_off: "ההגנה מפני הסרה כבויה" };
+
+// ----- תקלות ופתרון: לכל תקלה – מה היא, מה עושים, והוראות מוכנות לשליחה ללקוח -----
+const FIXES = {
+  vpn_off: ["סינון האתרים כבוי", "הלקוח צריך לפתוח את מבצר ולאשר את חיבור ה-VPN.", "שלום, סינון האתרים במבצר כבוי אצלך. פתח בבקשה את מבצר ואשר את חיבור ה-VPN כשהטלפון שואל."],
+  vpn_unreliable: ["סינון האתרים לא יציב", "להפעיל מחדש את הטלפון. אם זה חוזר – לבקש דוח תקלה.", "שלום, כדי לתקן את הסינון במבצר הפעל בבקשה מחדש את הטלפון, ואחר כך פתח את מבצר."],
+  acc_off: ["חסימת האפליקציות כבויה", "הלקוח צריך להפעיל את מבצר בהגדרות הנגישות.", "שלום, חסימת האפליקציות במבצר כבויה אצלך. היכנס להגדרות הטלפון, נגישות, בחר במבצר והפעל. אם לא מוצא – תתקשר אליי."],
+  admin_off: ["ההגנה מפני הסרה כבויה", "הלקוח צריך לפתוח את מבצר ולאשר את ההגנה מפני הסרה.", "שלום, ההגנה מפני הסרה של מבצר כבויה אצלך. פתח בבקשה את מבצר ואשר אותה."],
+  offline: ["הטלפון לא מדווח", "ייתכן שהוא כבוי או בלי אינטרנט. לבקש מהלקוח לפתוח את מבצר. אם לא חוזר לדווח – להתקשר.", "שלום, הטלפון שלך לא מתחבר למבצר. ודא שיש אינטרנט ופתח בבקשה את מבצר."]
+};
+const STUCK_TEXT = "שלום, כדי שאוכל לתקן: פתח את מבצר, גלול עד למטה, לחץ \"דוח תקלה למנהל\" ושלח. אם מופיעה רשימת אפליקציות, בחר את זו שלא עובדת.";
+function copyText(btn, text) {
+  const was = btn.textContent;
+  const done = ok => { btn.textContent = ok ? "✓ הועתק" : "ההעתקה לא הצליחה"; setTimeout(() => { btn.textContent = was; }, 2000); };
+  if (!navigator.clipboard) { done(false); return; }
+  navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+}
+function renderFix() {
+  const st = devStatus(cur).k;
+  const codes = st === "released" ? [] : healthCodes(cur).filter(c => FIXES[c] && cur.healthOk === false);
+  if (st === "offline" || st === "unknown") codes.unshift("offline");
+  const box = $("fixlist"); box.innerHTML = codes.length ? "" : '<p class="muted">לא ידוע על תקלה בהגנה.</p>';
+  codes.forEach(c => {
+    const [title, how, msg] = FIXES[c];
+    const el = document.createElement("div"); el.className = "fix";
+    el.innerHTML = '<b></b><p></p><button class="sec">העתקת הוראות ללקוח</button>';
+    el.querySelector("b").textContent = "⚠ " + title;
+    el.querySelector("p").textContent = how;
+    const bt = el.querySelector("button"); bt.onclick = () => copyText(bt, msg);
+    box.appendChild(el);
+  });
+  $("fixn").textContent = codes.length || "";
+  $("gofix").classList.toggle("hide", !codes.length);
+}
+$("gofix").onclick = () => { $("acc_fix").open = true; $("acc_fix").scrollIntoView({ behavior: "smooth" }); };
+$("copystuck").onclick = e => copyText(e.currentTarget, STUCK_TEXT);
+$("goreqs").onclick = () => openSec("reqs");
+// רק חלון אחד פתוח בכל רגע
+document.querySelectorAll('#device details[name="dacc"]').forEach(d => d.addEventListener("toggle", () => {
+  if (d.open) document.querySelectorAll('#device details[name="dacc"][open]').forEach(o => { if (o !== d) o.open = false; });
+}));
 
 // ----- ניהול חנות האפליקציות (storeApps) -----
 let unsubStore = null;
@@ -1646,6 +1753,7 @@ function showDevice(id) {
     if (!snap.exists()) { goBack(); return; }
     const first = !cur || cur.id !== id;
     cur = { id, ...snap.data() };
+    if (first) document.querySelectorAll("#device details").forEach(d => { d.open = false; });
     render(); renderSiteAllow();
     if (first) { loadConsents(id); mountClientApps(id); }
   });
@@ -1783,6 +1891,7 @@ function render() {
   const CH = { online: ["מחובר", "ok"], offline: ["לא מחובר", "warn"], released: ["משוחרר", ""], removed: ["הוסר", "bad"], never: ["טרם התחבר", ""], unknown: ["לא ידוע", "bad"] }[st.k] || ["", ""];
   $("dchip").textContent = CH[0]; $("dchip").className = "chip " + CH[1];
   $("healthst").style.color = cur.healthAt && cur.healthOk === false ? "var(--red)" : (healthStale ? "#F59E0B" : "var(--green)");
+  renderFix();
   // אישורים זמניים
   const gs = cur.grants || {}, gst = cur.grantStates || {};
   $("grants").innerHTML = "";
@@ -1793,8 +1902,8 @@ function render() {
     el.innerHTML = "<div class='gi'><b></b><small></small></div><span class='gst'></span>";
     el.querySelector("b").textContent = (g.label || g.type) + " · " + durLabel(Math.round((g.durationMs || 0) / 60000));
     el.querySelector("small").textContent = state === "ממתין להפעלה" && g.redeemBy ? "אפשר להפעיל עד " + new Date(g.redeemBy).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) : "";
-    const gst = el.querySelector(".gst"); gst.textContent = state;
-    gst.className = "gst " + (state === "פעיל עכשיו" ? "ok" : state === "ממתין להפעלה" ? "warn" : "");
+    const chip = el.querySelector(".gst"); chip.textContent = state;
+    chip.className = "gst " + (state === "פעיל עכשיו" ? "ok" : state === "ממתין להפעלה" ? "warn" : "");
     if (state === "ממתין להפעלה") {
       const b = document.createElement("button");
       b.className = "danger"; b.textContent = "ביטול";

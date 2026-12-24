@@ -154,6 +154,7 @@
   .cnt2:empty { display:none; }
   .fix { border:1px solid #F0D3CF; background:#FFFBFA; border-radius:12px; padding:10px 12px; margin-bottom:8px; }
   .fix p { margin:4px 0 8px; }
+  .fix button { display:block; width:100%; margin-top:6px; }
   .steps { margin:6px 0 10px; padding-inline-start:20px; line-height:1.6; }
   .devf { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:4px; }
   .devf.hide { display:none; }
@@ -358,6 +359,9 @@
     <details class="card acc" name="dacc" id="acc_fix">
       <summary><h2>תקלות ופתרון</h2><span class="cnt2" id="fixn"></span></summary>
       <div id="fixlist"></div>
+      <div id="fixactive"></div>
+      <button id="askrep" class="cta">בקש דוח תקלה מהלקוח</button>
+      <p class="muted" id="askst"></p>
       <details class="sub" id="stuck"><summary>אפליקציה לא עובדת אצל הלקוח</summary>
         <ol class="steps"><li>שולחים ללקוח את ההוראות (הכפתור כאן).</li><li>הלקוח שולח דוח תקלה, והוא מגיע אליך ל"בקשות".</li><li>אם הדוח מציין שרת חסום: מוסיפים את שמו למטה. בגרסה 1.0.184 מגיעה גם בקשת פתיחה, ומספיק לאשר אותה.</li></ol>
         <div class="btns"><button id="copystuck">העתקת הוראות ללקוח</button><button class="sec" id="goreqs">לבקשות</button></div>
@@ -780,7 +784,57 @@ function copyText(btn, text) {
   if (!navigator.clipboard) { done(false); return; }
   navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
 }
+// ----- "תקן" מתוך הדוח: רק תיקון שמחזיר דבר לעבוד ומשאיר את הסינון. אין כאן כפתורים שמכבים הגנה -----
+const FIX_DAYS = 7, FIX_NAME = { gscreen: "מסך Gemini מותר" };
+const listedNames = (report, title) => ((report.match(new RegExp(title + ": ([^\\n]*)")) || [])[1] || "")
+  .split(", ").map(x => x.split(" ")[0].trim().toLowerCase()).filter(x => /^[a-z0-9.-]+\.[a-z0-9-]+$/.test(x));
+function reportFixes(report) {
+  const out = [];
+  const failed = listedNames(report, "שרתים שנכשלו"), blocked = new Set(listedNames(report, "שמות שנחסמו \\(בכל הטלפון\\)"));
+  failed.filter(h => blocked.has(h)).slice(0, 3).forEach(h => out.push({ label: "פתח את השרת " + h,
+    warn: "לפתוח ללקוח הזה את " + h + "?", note: "פועל מגרסה 1.0.184", settings: s => ({ "settings.allowHosts": [...new Set([...(s.allowHosts || []), h])] }) }));
+  const g = report.match(/חבילה: com\.google\.android\.googlequicksearchbox\nמסך: (com\.[\w.$]+)\nקוד חסימה: GOOGLE/);
+  if (g) out.push({ label: "אפשר את מסך Gemini שנחסם", kind: "gscreen", key: g[1],
+    warn: "לאפשר ללקוח לשבוע את המסך " + g[1] + " בזמן שיחה עם Gemini?", note: "פועל מגרסה 1.0.184" });
+  return out;
+}
+function repairPanel(report, deviceId) {
+  const box = document.createElement("div"); box.className = "fix";
+  const list = reportFixes(report);
+  box.innerHTML = "<b></b>";
+  box.querySelector("b").textContent = list.length ? "תיקון בלחיצה" : "אין תיקון בלחיצה. צריך תיקון בקוד: להעביר את הדוח לטיפול, והוא יגיע ללקוח בעדכון.";
+  list.forEach(f => {
+    const b = document.createElement("button"); b.className = "sec"; b.textContent = f.label + (f.note ? " (" + f.note + ")" : "");
+    b.onclick = async () => {
+      if (!devRows[deviceId]) { alert("המכשיר לא נמצא ברשימה."); return; }
+      if (!confirm(f.warn)) return;
+      b.disabled = true;
+      try {
+        const change = f.settings ? f.settings(devRows[deviceId].settings || {})
+          : { ["fixes.f" + Date.now().toString(36)]: { kind: f.kind, key: f.key, until: Date.now() + FIX_DAYS * 86400000 } };
+        await updateDoc(doc(db, "devices", deviceId), change);
+        b.textContent = "✓ נשלח. נכנס לתוקף תוך כרבע שעה";
+      } catch (e) { alert("לא הצליח: " + e.message); b.disabled = false; }
+    };
+    box.appendChild(b);
+  });
+  return box;
+}
+function renderActiveFixes() {
+  const box = $("fixactive"); box.innerHTML = "";
+  Object.entries(cur.fixes || {}).filter(([, f]) => f.until > Date.now()).forEach(([id, f]) => {
+    const row = document.createElement("div"); row.className = "grow";
+    row.innerHTML = "<div class='gi'><b></b><small></small></div><button class='danger'>ביטול</button>";
+    row.querySelector("b").textContent = FIX_NAME[f.kind] || f.kind;
+    row.querySelector("small").textContent = (f.key ? f.key + " · " : "") + "עד " + new Date(f.until).toLocaleDateString("he-IL");
+    row.querySelector("button").onclick = async () => {
+      try { await updateDoc(doc(db, "devices", cur.id), { ["fixes." + id]: deleteField() }); } catch (e) { alert("לא הצליח: " + e.message); }
+    };
+    box.appendChild(row);
+  });
+}
 function renderFix() {
+  renderActiveFixes();
   const st = devStatus(cur).k;
   const codes = st === "released" ? [] : healthCodes(cur).filter(c => FIXES[c] && cur.healthOk === false);
   if (st === "offline" || st === "unknown") codes.unshift("offline");
@@ -795,9 +849,15 @@ function renderFix() {
     box.appendChild(el);
   });
   $("fixn").textContent = codes.length || "";
+  const asked = cur.reportReqAt || 0;
+  $("askst").textContent = (asked ? "בקשה אחרונה: " + new Date(asked).toLocaleString("he-IL", { dateStyle: "short", timeStyle: "short" }) + ". " : "")
+    + "הלקוח מקבל התראה תוך כרבע שעה ושולח בלחיצה. פועל רק מגרסה שתכלול את התכונה (עוד לא פורסמה).";
   $("gofix").classList.toggle("hide", !codes.length);
 }
 $("gofix").onclick = () => { $("acc_fix").open = true; $("acc_fix").scrollIntoView({ behavior: "smooth" }); };
+$("askrep").onclick = async () => {
+  try { await updateDoc(doc(db, "devices", cur.id), { reportReqAt: Date.now() }); } catch (e) { $("askst").textContent = "לא הצליח: " + e.message; }
+};
 $("copystuck").onclick = e => copyText(e.currentTarget, STUCK_TEXT);
 $("goreqs").onclick = () => openSec("reqs");
 // רק חלון אחד פתוח בכל רגע
@@ -1638,7 +1698,10 @@ function watchRequests() {
         };
         el.querySelector("button[data-no]").before(ok);
         el.querySelector(".w").textContent = (r.reason ? "מהלקוח: " + r.reason + " · " : "") + "שליחת תשובה לא משנה שום הגדרה במכשיר. את השינוי עצמו אתה עושה בכרטיס הלקוח (לחץ על השם)."
-        if (r.label === "אבחון חסימות") el.querySelector(".w").style.cssText = "white-space:pre-wrap;word-break:break-all;font-size:12px";
+        if (r.label === "אבחון חסימות") {
+          el.querySelector(".w").style.cssText = "white-space:pre-wrap;word-break:break-all;font-size:12px";
+          el.querySelector(".w").before(repairPanel(r.reason || "", r.deviceId));
+        }
         if ((r.label === "קוד תמיכה" || r.label === "אבחון חסימות") && window.scDecodeText) { // קוד תמיכה שנשלח מהמכשיר: מפוענח אוטומטית
           const pre = document.createElement("div"); pre.style.cssText = "white-space:pre-wrap;margin-top:8px;font-size:13px;background:#f3f6fb;border-radius:10px;padding:8px";
           pre.textContent = window.scDecodeText(r.reason || ""); el.querySelector(".w").after(pre);
@@ -1840,6 +1903,7 @@ function render() {
     });
     box.appendChild(row);
   });
+  if (document.activeElement !== $("allowhosts")) $("allowhosts").value = (s.allowHosts || []).join("\n");
   if (document.activeElement !== $("mblock")) $("mblock").value = (s.manualBlocked || []).join("\n");
   const blocked = new Set(s.blockedApps || []);
   loadCatalog().then(cat => {
@@ -2035,6 +2099,7 @@ async function save(fields) {
   catch (e) { m.textContent = "השמירה לא הצליחה: " + e.message; m.classList.add("err"); }
 }
 document.querySelector('[data-top="customerCanManage"]').onchange = e => save({ customerCanManage: e.target.checked });
+$("saveah").onclick = () => save({ "settings.allowHosts": $("allowhosts").value.split(/\s+/).map(x => x.trim().toLowerCase()).filter(x => /^[a-z0-9.-]+\.[a-z0-9-]+$/.test(x)) });
 $("savemb").onclick = () => save({ "settings.manualBlocked": $("mblock").value.split(/\s+/).map(x => x.trim().toLowerCase()).filter(Boolean) });
 $("saveapps").onclick = () => save({ "settings.blockedApps": [...new Set([
   ...[...document.querySelectorAll("#apps input:checked")].map(x => x.dataset.p),
